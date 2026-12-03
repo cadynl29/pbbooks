@@ -1,0 +1,13 @@
+{
+  "name": "pixel-bloom-books",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pixel Bloom bookkeeping app with its own database and logins",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

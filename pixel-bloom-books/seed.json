@@ -1,0 +1,2625 @@
+{
+ "txns": {
+  "t001": {
+   "id": "PB-REQ-001",
+   "date": "2026-10-12",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Sophie Crabble",
+   "proj": "",
+   "desc": "Purchases and transportation",
+   "inv": "Txn ID: 02754246xb488",
+   "amt": 416,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "Request EXP-001. GH₵500 given; GH₵416 spent; GH₵84 returned. Advance fully settled. Aslo there was a transaction fee GH₵2.60",
+   "by": "Fredrick D Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 6,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "t002": {
+   "id": "TRF-001-OUT",
+   "date": "2026-10-12",
+   "div": "Marketing Agency",
+   "type": "Transfer out",
+   "cat": "Other",
+   "party": "Internal transfer",
+   "proj": "",
+   "desc": "Transfer from Bank to MoMo",
+   "inv": "",
+   "amt": 416,
+   "acct": "ABSA",
+   "method": "Bank transfer",
+   "ref": "Txn ID: 02754246xb488",
+   "by": "Fredrick D Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 7,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "t003": {
+   "id": "TRF-001-IN",
+   "date": "2026-10-12",
+   "div": "Marketing Agency",
+   "type": "Transfer in",
+   "cat": "Other",
+   "party": "Internal transfer",
+   "proj": "",
+   "desc": "Transfer from Bank to MoMo",
+   "inv": "",
+   "amt": 416,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "Txn ID: 02754246xb488",
+   "by": "Fredrick D Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  },
+  "t004": {
+   "id": "PB-REQ-002",
+   "date": "2026-10-20",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Best-Style Carpentry",
+   "proj": "",
+   "desc": "Purchases of Two Coffe Table",
+   "inv": "",
+   "amt": 1100,
+   "acct": "Expresspay",
+   "method": "Card",
+   "ref": "TXN ID: FCA54434XAAF5… SHOP NO: 0000194",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 9,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 9
+    }
+   ]
+  },
+  "t005": {
+   "id": "PB-TXN-001",
+   "date": "2026-10-26",
+   "div": "Media & Studio",
+   "type": "Income",
+   "cat": "Photography",
+   "party": "Wendy Shay",
+   "proj": "PB-JOB-001",
+   "desc": "Photoshoot and Editing",
+   "inv": "PB-2026-0001",
+   "amt": 1000,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "PB-RCT-2026-0001",
+   "by": "Fredrick .D. Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 10,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 10
+    }
+   ]
+  },
+  "t006": {
+   "id": "PB-REQ-003",
+   "date": "2026-11-26",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Sophie Crassle",
+   "proj": "",
+   "desc": "Water,Milk,Transpotation, Coke and Ceres",
+   "inv": "",
+   "amt": 354,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "GH₵400 given; GH₵354 spent; GH₵46 returned. Advance fully settled.",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 11,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 11
+    }
+   ]
+  },
+  "t007": {
+   "id": "PB-REQ-004",
+   "date": "2026-11-26",
+   "div": "Marketing Agency",
+   "type": "Expense",
+   "cat": "Videography",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Transpotation for M&g Video shoot",
+   "inv": "",
+   "amt": 195,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "GH₵300 given; GH₵195 spent; GH₵105 returned. Advance fully settled.",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Client / Project expenses",
+   "sal": "",
+   "_seq": 12,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 12
+    }
+   ]
+  },
+  "t008": {
+   "id": "PB-REQ-005-01",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 7000,
+   "acct": "ECOBANK",
+   "method": "Bank transfer",
+   "ref": "TXN ID: 1ab7412x362d and 5762b3a5xee78 ( Expresspay) ",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-001",
+   "_seq": 13,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 13
+    }
+   ]
+  },
+  "t009": {
+   "id": "PB-REQ-005-02",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Fredrick .D. Oppong",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 2591,
+   "acct": "STANIC",
+   "method": "Bank transfer",
+   "ref": "TXN ID: 2b011c8bxb49e",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-002",
+   "_seq": 14,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 14
+    }
+   ]
+  },
+  "t010": {
+   "id": "PB-REQ-005-03",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Faithfuless Chukwurah",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 3000,
+   "acct": "GCB",
+   "method": "Bank transfer",
+   "ref": "TXN ID: 3fd12165xf3b4",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-003",
+   "_seq": 15,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 15
+    }
+   ]
+  },
+  "t011": {
+   "id": "PB-REQ-005-04",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Ruhaina Mutari",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 1364,
+   "acct": "GT BANK",
+   "method": "Bank transfer",
+   "ref": "TXN ID: 92d41724x5ce7",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-004",
+   "_seq": 16,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 16
+    }
+   ]
+  },
+  "t012": {
+   "id": "PB-REQ-005-05",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Sophia Crabble",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 2000,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "TXN ID: 3022c3f9x80d9",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-005",
+   "_seq": 17,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 17
+    }
+   ]
+  },
+  "t013": {
+   "id": "PB-REQ-005-06",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Samuel Yankson",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 2046,
+   "acct": "TELECEL",
+   "method": "Mobile money",
+   "ref": "TXN ID: 84b4f1ax6316",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-006",
+   "_seq": 18,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 18
+    }
+   ]
+  },
+  "t014": {
+   "id": "PB-REQ-005-07",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Godson Kanor Obodai",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 2500,
+   "acct": "OMIBSIC",
+   "method": "Bank transfer",
+   "ref": "TXN ID: b5af9a5bx47cf",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-007",
+   "_seq": 19,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 19
+    }
+   ]
+  },
+  "t015": {
+   "id": "PB-REQ-005-08",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Prince Kweku Mawuli Gbewonyo",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 2000,
+   "acct": "TELECEL",
+   "method": "Mobile money",
+   "ref": "TXN ID: 2b162a24x7b2c",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-008",
+   "_seq": 20,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 20
+    }
+   ]
+  },
+  "t016": {
+   "id": "PB-REQ-005-09",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Emmanuel Kofi Mawuli Agbofoatsi",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 2000,
+   "acct": "GT BANK",
+   "method": "Bank transfer",
+   "ref": "TXN ID: d8606aa2x7ada",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-009",
+   "_seq": 21,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 21
+    }
+   ]
+  },
+  "t017": {
+   "id": "PB-REQ-005-10",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Promise Asiedu (INTERN)",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 1500,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "TXN ID: 52344969x4bf6",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-010",
+   "_seq": 22,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 22
+    }
+   ]
+  },
+  "t018": {
+   "id": "PB-REQ-005-11",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Joseph Tetteh (INTERN)",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 1500,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "TXN ID: a1c12184xb544",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-011",
+   "_seq": 23,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 23
+    }
+   ]
+  },
+  "t019": {
+   "id": "PB-REQ-005-12",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Micheal Shonde",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 1500,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "TXN ID:  d24a3647xaf64",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-012",
+   "_seq": 24,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 24
+    }
+   ]
+  },
+  "t020": {
+   "id": "PB-REQ-005-13",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Joseph Okafor",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 1500,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "TXN ID: c3be2c48x8c17",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-013",
+   "_seq": 25,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 25
+    }
+   ]
+  },
+  "t021": {
+   "id": "PB-REQ-005-14",
+   "date": "2026-11-02",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Salaries",
+   "party": "Anastacia Otu",
+   "proj": "",
+   "desc": "October 2026 salary",
+   "inv": "",
+   "amt": 1500,
+   "acct": "ACCESS BANL",
+   "method": "Bank transfer",
+   "ref": "TXN ID: 591ea4f8x32d2",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "PB-SAL-014",
+   "_seq": 26,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 26
+    }
+   ]
+  },
+  "t022": {
+   "id": "PB-REQ-006",
+   "date": "2026-11-02",
+   "div": "Marketing Agency",
+   "type": "Expense",
+   "cat": "Office errands",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Transpotation to visit client (ED_BENGZ) to lapaz to board vehicle home ",
+   "inv": "",
+   "amt": 111,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "Cash",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 27,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 27
+    }
+   ]
+  },
+  "t023": {
+   "id": "PB-TXN-002",
+   "date": "2026-11-02",
+   "div": "Marketing Agency",
+   "type": "Income",
+   "cat": "Social media management",
+   "party": "S2 Sports Club",
+   "proj": "PB-JOB-002",
+   "desc": "Socia Media Management",
+   "inv": "PB-2026-0002",
+   "amt": 3800,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "PB-RCT-2026-0002 ",
+   "by": "Fredrick .D. Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 28,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 28
+    }
+   ]
+  },
+  "t024": {
+   "id": "PB-REQ-007",
+   "date": "2026-11-03",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Equipment",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Purchase of office mobile phone device",
+   "inv": "",
+   "amt": 1495,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "FILLED",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 29,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 29
+    }
+   ]
+  },
+  "t025": {
+   "id": "PB-TXN-003",
+   "date": "2026-11-04",
+   "div": "Marketing Agency",
+   "type": "Income",
+   "cat": "Branding and design",
+   "party": "The Chosen Hospital",
+   "proj": "",
+   "desc": "Videos production/ brand firm",
+   "inv": "",
+   "amt": 1000,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": " PB-RCT-2026-0003 ",
+   "by": "Fredrick .D. Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 30,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 30
+    }
+   ]
+  },
+  "t026": {
+   "id": "PB-REQ-008",
+   "date": "2026-11-04",
+   "div": "Marketing Agency",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Transpotation to visit client (ED_BENGZ) to lapaz to board vehicle home ",
+   "inv": "",
+   "amt": 108,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Client / Project expenses",
+   "sal": "",
+   "_seq": 31,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 31
+    }
+   ]
+  },
+  "t027": {
+   "id": "PB-REQ-009",
+   "date": "2026-11-05",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Joseph Tetteh (INTERN)",
+   "proj": "",
+   "desc": "Purchase of refill water",
+   "inv": "",
+   "amt": 90,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "FILLED",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 32,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 32
+    }
+   ]
+  },
+  "t028": {
+   "id": "PB-REQ-010",
+   "date": "2026-11-06",
+   "div": "Media & Studio",
+   "type": "Expense",
+   "cat": "Equipment",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Purchase of Make-up items for Unmute Shoot",
+   "inv": "",
+   "amt": 105,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 33,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 33
+    }
+   ]
+  },
+  "t029": {
+   "id": "PB-REQ-011",
+   "date": "2026-11-06",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Emmanuel Adjei",
+   "proj": "",
+   "desc": "Fuel for the company vehicle",
+   "inv": "",
+   "amt": 325,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 34,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 34
+    }
+   ]
+  },
+  "t030": {
+   "id": "PB-REQ-012",
+   "date": "2026-11-10",
+   "div": "Marketing Agency",
+   "type": "Expense",
+   "cat": "Digital marketing",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Company promotional campaign in collaboration with ECO House",
+   "inv": "",
+   "amt": 7600,
+   "acct": "MTN",
+   "method": "Mobile money",
+   "ref": "TXN ID: 93516239987 & TXN ID: 93809237504 ( Mr Tackie needs to bring Docment) ( Reciept added is 3,006) Petty cash 1080gh",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 35,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 35
+    }
+   ]
+  },
+  "t031": {
+   "id": "PB-REQ-013",
+   "date": "2026-11-12",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Transpotation to visit client (ED_BENGZ)",
+   "inv": "",
+   "amt": 59,
+   "acct": "Cash",
+   "method": "Cash",
+   "ref": "NOT FILLED",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 36,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 36
+    }
+   ]
+  },
+  "t032": {
+   "id": "PB-REQ-014",
+   "date": "2026-11-16",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Joseph Tetteh (INTERN)",
+   "proj": "",
+   "desc": "Purchase of refill water",
+   "inv": "",
+   "amt": 90,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "FILLED",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 37,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 37
+    }
+   ]
+  },
+  "t033": {
+   "id": "PB-REQ-015",
+   "date": "2026-11-16",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Sophie Crabble",
+   "proj": "",
+   "desc": "Purchase of office cleaning supplies and Transportation",
+   "inv": "",
+   "amt": 1643,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "CASH",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 38,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 38
+    }
+   ]
+  },
+  "t034": {
+   "id": "PB-REQ-016",
+   "date": "2026-11-16",
+   "div": "Marketing Agency",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Transportation for sound recording (Kofi)",
+   "inv": "",
+   "amt": 113,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "Document needed ( Mr Tackie) ",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 39,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 39
+    }
+   ]
+  },
+  "t035": {
+   "id": "PB-REQ-017",
+   "date": "2026-11-19",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Fuel for the company vehicle",
+   "inv": "",
+   "amt": 300,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 40,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 40
+    }
+   ]
+  },
+  "t036": {
+   "id": "PB-REQ-018",
+   "date": "2026-11-21",
+   "div": "Media & Studio",
+   "type": "Expense",
+   "cat": "Videography",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "welfare for Crew Member for wendy shay concert",
+   "inv": "",
+   "amt": 300,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "Document needed ( Mr Tackie) ",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 41,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 41
+    }
+   ]
+  },
+  "t037": {
+   "id": "PB-REQ-019",
+   "date": "2026-11-23",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Fuel for the company vehicle",
+   "inv": "",
+   "amt": 500,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 42,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 42
+    }
+   ]
+  },
+  "t038": {
+   "id": "PB-TXN-004",
+   "date": "2026-11-24",
+   "div": "Marketing Agency",
+   "type": "Income",
+   "cat": "Campaign management",
+   "party": "M&G Diagnostic",
+   "proj": "PB-JOB-003",
+   "desc": "Video & Photo Content Shoot.(Event Coverage)",
+   "inv": "PB-2026-0003",
+   "amt": 2000,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "PB-RCT-2026-0004",
+   "by": "Fredrick .D. Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 43,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 43
+    }
+   ]
+  },
+  "t039": {
+   "id": "PB-REQ-020",
+   "date": "2026-11-26",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Office supplies",
+   "party": "Sophia Crabble",
+   "proj": "",
+   "desc": "Refill of water and cups",
+   "inv": "",
+   "amt": 197,
+   "acct": "CASH",
+   "method": "cash",
+   "ref": "NO-0006064",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 44,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 44
+    }
+   ]
+  },
+  "t040": {
+   "id": "PB-REQ-021",
+   "date": "2026-11-26",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Fuel for the company vehicle( Full Tank)",
+   "inv": "",
+   "amt": 740,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 45,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 45
+    }
+   ]
+  },
+  "t041": {
+   "id": "PB-REQ-022",
+   "date": "2026-11-28",
+   "div": "Media & Studio",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Fuel into Ulta Dharma Car for a weeding shoot",
+   "inv": "",
+   "amt": 400,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "online filling",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 46,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 46
+    }
+   ]
+  },
+  "t042": {
+   "id": "PB-TXN-005",
+   "date": "2026-11-28",
+   "div": "Media & Studio",
+   "type": "Income",
+   "cat": "Other",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "token for the weeding shoot",
+   "inv": "",
+   "amt": 200,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "PB-RCT-2026-0005",
+   "by": "Fredrick .D. Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 47,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 47
+    }
+   ]
+  },
+  "t043": {
+   "id": "PB-TXN-006",
+   "date": "2026-11-29",
+   "div": "Marketing Agency",
+   "type": "Income",
+   "cat": "Campaign management",
+   "party": "M&G Diagnostic",
+   "proj": "PB-JOB-003",
+   "desc": "Second payment for Video & Photo Content Shoot.(Event Coverage)",
+   "inv": "PB-2026-0003",
+   "amt": 1000,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "PB-RCT-2026-0006",
+   "by": "Fredrick .D. Oppong",
+   "cls": "",
+   "sal": "",
+   "_seq": 48,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 48
+    }
+   ]
+  },
+  "t044": {
+   "id": "PB-REQ-023",
+   "date": "2026-11-30",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Utility bills",
+   "party": "Emmanuel Adjei",
+   "proj": "",
+   "desc": "Prepaid (ECG)",
+   "inv": "",
+   "amt": 200,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 49,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 49
+    }
+   ]
+  },
+  "t045": {
+   "id": "PB-REQ-024",
+   "date": "2026-12-01",
+   "div": "Shared / Both Divisions",
+   "type": "Expense",
+   "cat": "Travel",
+   "party": "Samuel Mark-Tackie",
+   "proj": "",
+   "desc": "Fuel into Ulta Dharma Car",
+   "inv": "",
+   "amt": 300,
+   "acct": "CASH",
+   "method": "Cash",
+   "ref": "",
+   "by": "Fredrick .D. Oppong",
+   "cls": "Internal / Office expenses",
+   "sal": "",
+   "_seq": 50,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 50
+    }
+   ]
+  }
+ },
+ "docs": {
+  "d001": {
+   "id": "PB-2026-0001",
+   "div": "Media & Studio",
+   "kind": "Client invoice",
+   "party": "Wendy Shay",
+   "proj": "PB-JOB-001",
+   "issue": "2026-10-26",
+   "due": "2026-10-26",
+   "desc": "Photoshoot and Editing",
+   "total": 1000,
+   "_seq": 6,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "d002": {
+   "id": "PB-2026-0002",
+   "div": "Marketing Agency",
+   "kind": "Client invoice",
+   "party": "S2 Sports Club",
+   "proj": "PB-JOB-002",
+   "issue": "2026-11-02",
+   "due": "2026-11-02",
+   "desc": "Socia Media Management",
+   "total": 3800,
+   "_seq": 7,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "d003": {
+   "id": "PB-2026-0003",
+   "div": "Marketing Agency",
+   "kind": "Client invoice",
+   "party": "M&G Diagnostic",
+   "proj": "PB-JOB-003",
+   "issue": "2026-11-13",
+   "due": "2026-11-23",
+   "desc": "Video & Photo Content Shoot.(Event Coverage)",
+   "total": 3700,
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  }
+ },
+ "projects": {
+  "p001": {
+   "id": "PB-JOB-001",
+   "div": "Media & Studio",
+   "client": "PB-CL-004",
+   "title": "Photoshoot and Editing",
+   "service": "Photography",
+   "start": "2026-10-26",
+   "target": "",
+   "status": "Completed",
+   "budget": 1000,
+   "notes": "",
+   "_seq": 6,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "p002": {
+   "id": "PB-JOB-002",
+   "div": "Marketing Agency",
+   "client": "PB-CL-001",
+   "title": "Socia Media Management",
+   "service": "Social media management",
+   "start": "2026-11-01",
+   "target": "",
+   "status": "Completed",
+   "budget": 3800,
+   "notes": "",
+   "_seq": 7,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "p003": {
+   "id": "PB-JOB-003",
+   "div": "Marketing Agency",
+   "client": "PB-CL-002",
+   "title": "Video & Photo Content Shoot.(Event Coverage)",
+   "service": "Other",
+   "start": "2026-11-13",
+   "target": "2026-11-29",
+   "status": "Completed",
+   "budget": 3700,
+   "notes": "Balance of 700 need to be paid.",
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  }
+ },
+ "clients": {
+  "c001": {
+   "id": "PB-CL-001",
+   "name": "S2 Sports Club",
+   "contact": "Alvaro ",
+   "job": "Manager",
+   "phone": "0535819544",
+   "email": "s2sportscomplex@gmail.com",
+   "addr": "Orca Deco, Spintex",
+   "service": "Social media management",
+   "start": "2026-11-01",
+   "terms": "",
+   "staff": "Godson Kanor Obodai",
+   "status": "Completed",
+   "follow": "",
+   "notes": "Free for the Month of October, payment is then made in the first week of every month",
+   "_seq": 6,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "c002": {
+   "id": "PB-CL-002",
+   "name": "M&G Diagnostic",
+   "contact": "Kimora",
+   "job": "Head lab scientist",
+   "phone": "0244251376",
+   "email": "info@mgdiagnostic.com",
+   "addr": "Korle-Bu, near the polyclinic, 29 Ebenezer Cres, Accra",
+   "service": "Social media management",
+   "start": "2026-10-12",
+   "terms": "",
+   "staff": "Ruhaina Mutari",
+   "status": "Active",
+   "follow": "",
+   "notes": "Currently offering free social media management (TikTok) for them ",
+   "_seq": 7,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "c003": {
+   "id": "PB-CL-003",
+   "name": "The Chosen Hospital",
+   "contact": "Kate",
+   "job": "Administrator",
+   "phone": "0546708916",
+   "email": "info@thechosenhospital.com",
+   "addr": "Opposite Redeemer Academy School Weija, Tetegu Rd",
+   "service": "Branding and design",
+   "start": "2026-11-19",
+   "terms": "",
+   "staff": "Samuel Mark-Tackie",
+   "status": "Active",
+   "follow": "",
+   "notes": "Currently offering free Service",
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  },
+  "c004": {
+   "id": "PB-CL-004",
+   "name": "Wendy Shay",
+   "contact": "Wendy Shay",
+   "job": "Musician",
+   "phone": "0546307040",
+   "email": "",
+   "addr": "",
+   "service": "Photography",
+   "start": "2026-10-26",
+   "terms": "",
+   "staff": "Emmanuel Adjei",
+   "status": "Completed",
+   "follow": "",
+   "notes": "Done",
+   "_seq": 9,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 9
+    }
+   ]
+  }
+ },
+ "staff": {
+  "s001": {
+   "id": "PB-STF-001",
+   "name": "Gilbert Allotey",
+   "role": "Chief Executive Officer",
+   "dept": "Management",
+   "phone": "",
+   "email": "",
+   "joined": "2026-01-12",
+   "status": "Active",
+   "method": "",
+   "provider": "",
+   "acctno": "",
+   "salary": "",
+   "notes": "NO payment is assign yet",
+   "_seq": 6,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "s002": {
+   "id": "PB-STF-002",
+   "name": "Samuel Mark-Tackie",
+   "role": "Chief Operating Officer (Sales and Strategy/Account Management & Operations)",
+   "dept": "Management",
+   "phone": "0548534018",
+   "email": "samaapp782@gmail.com",
+   "joined": "2026-07-13",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "ECOBANK",
+   "acctno": "1441000569827",
+   "salary": 7000,
+   "notes": "",
+   "_seq": 7,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "s003": {
+   "id": "PB-STF-003",
+   "name": "Emmanuel Adjei",
+   "role": "Video Director/Creative Lead",
+   "dept": "Creative",
+   "phone": "0591298549",
+   "email": "qwakuicetee@gmail.com",
+   "joined": "2026-01-12",
+   "status": "Active",
+   "method": "",
+   "provider": "",
+   "acctno": "",
+   "salary": "",
+   "notes": "NO payment is assign yet",
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  },
+  "s004": {
+   "id": "PB-STF-004",
+   "name": "Fredrick .D. Oppong",
+   "role": "Accounting Officer",
+   "dept": "Finance",
+   "phone": "0550266877",
+   "email": "fredrickoppong56@gmail.com",
+   "joined": "2026-10-06",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "STANBIC",
+   "acctno": "9040010724311",
+   "salary": 3000,
+   "notes": "",
+   "_seq": 9,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 9
+    }
+   ]
+  },
+  "s005": {
+   "id": "PB-STF-005",
+   "name": "Faithfuless Chukwurah",
+   "role": "Graphic Designer",
+   "dept": "Creative",
+   "phone": "",
+   "email": "",
+   "joined": "2026-03-24",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "GCB",
+   "acctno": "1721120002848",
+   "salary": 3000,
+   "notes": "",
+   "_seq": 10,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 10
+    }
+   ]
+  },
+  "s006": {
+   "id": "PB-STF-006",
+   "name": "Ruhaina Mutari",
+   "role": "Account Manager",
+   "dept": "Client Services",
+   "phone": "",
+   "email": "",
+   "joined": "2026-10-12",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "GT BANK",
+   "acctno": "1205001173704",
+   "salary": 2000,
+   "notes": "",
+   "_seq": 11,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 11
+    }
+   ]
+  },
+  "s007": {
+   "id": "PB-STF-007",
+   "name": "Sophia Crabble",
+   "role": "Receptionist/Media Host",
+   "dept": "Customer Service",
+   "phone": "0550400785/0539977873",
+   "email": "akuakhisis@gmail.com",
+   "joined": "2026-03-16",
+   "status": "Active",
+   "method": "Mobile money",
+   "provider": "MTN",
+   "acctno": "0539977873",
+   "salary": 2000,
+   "notes": "",
+   "_seq": 12,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 12
+    }
+   ]
+  },
+  "s008": {
+   "id": "PB-STF-008",
+   "name": "Samuel Yankson",
+   "role": "Photographer",
+   "dept": "Creative",
+   "phone": "0508160050/0530823396",
+   "email": "samuelyankson81@gmail.com",
+   "joined": "2026-10-12",
+   "status": "Active",
+   "method": "Mobile money",
+   "provider": "TELECEL",
+   "acctno": "0508160050",
+   "salary": 3000,
+   "notes": "",
+   "_seq": 13,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 13
+    }
+   ]
+  },
+  "s009": {
+   "id": "PB-STF-009",
+   "name": "Godson Kanor Obodai",
+   "role": "Director of Photography/ Editor",
+   "dept": "Creative",
+   "phone": "0242569984",
+   "email": "Nfonistydios@gmail.com",
+   "joined": "2026-02-01",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "OmiBSIC",
+   "acctno": "0010272973014",
+   "salary": 2500,
+   "notes": "",
+   "_seq": 14,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 14
+    }
+   ]
+  },
+  "s010": {
+   "id": "PB-STF-010",
+   "name": "Prince Kweku Mawuli Gbewonyo",
+   "role": "Presenter/Host",
+   "dept": "Creative",
+   "phone": "0555109960/0208755530",
+   "email": "pricemawulik69@gmail.com",
+   "joined": "2026-08-23",
+   "status": "Active",
+   "method": "Mobile money",
+   "provider": "TELECEL",
+   "acctno": "0506992780",
+   "salary": 2000,
+   "notes": "",
+   "_seq": 15,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 15
+    }
+   ]
+  },
+  "s011": {
+   "id": "PB-STF-011",
+   "name": "Emmanuel Kofi Mawuli Agbofoatsi",
+   "role": "Graphic Designer/ Animator",
+   "dept": "Creative",
+   "phone": "",
+   "email": "",
+   "joined": "2026-09-29",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "GT BANK",
+   "acctno": "1213001015597",
+   "salary": 2000,
+   "notes": "",
+   "_seq": 16,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 16
+    }
+   ]
+  },
+  "s012": {
+   "id": "PB-STF-012",
+   "name": "Promise Asiedu (INTERN)",
+   "role": "Ag. Media Head",
+   "dept": "Creative",
+   "phone": "",
+   "email": "",
+   "joined": "2026-06-01",
+   "status": "Active",
+   "method": "Mobile money",
+   "provider": "MTN",
+   "acctno": "0599137466",
+   "salary": 1500,
+   "notes": "",
+   "_seq": 17,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 17
+    }
+   ]
+  },
+  "s013": {
+   "id": "PB-STF-013",
+   "name": "Joseph Tetteh (INTERN)",
+   "role": "Gaffer",
+   "dept": "Creative",
+   "phone": "0592870665",
+   "email": "joseph22tetteh@gmail.com",
+   "joined": "2026-06-01",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "GCB BANK",
+   "acctno": "1011103857523",
+   "salary": 1500,
+   "notes": "",
+   "_seq": 18,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 18
+    }
+   ]
+  },
+  "s014": {
+   "id": "PB-STF-014",
+   "name": "Micheal Shonde",
+   "role": "Security",
+   "dept": "Administration",
+   "phone": "0538892535",
+   "email": "",
+   "joined": "2026-02-02",
+   "status": "Active",
+   "method": "Mobile money",
+   "provider": "MTN",
+   "acctno": "0538892535",
+   "salary": 1500,
+   "notes": "",
+   "_seq": 19,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 19
+    }
+   ]
+  },
+  "s015": {
+   "id": "PB-STF-015",
+   "name": "Joseph Okafor",
+   "role": "Security",
+   "dept": "Administration",
+   "phone": "0245961819",
+   "email": "",
+   "joined": "2026-07-01",
+   "status": "Active",
+   "method": "Mobile money",
+   "provider": "MTN",
+   "acctno": "0245961819",
+   "salary": 1500,
+   "notes": "",
+   "_seq": 20,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 20
+    }
+   ]
+  },
+  "s016": {
+   "id": "PB-STF-016",
+   "name": "Anastacia Otu",
+   "role": "Cleaning Services",
+   "dept": "Administration",
+   "phone": "",
+   "email": "",
+   "joined": "2026-05-04",
+   "status": "Active",
+   "method": "Bank transfer",
+   "provider": "ACCESS",
+   "acctno": "1032000005467",
+   "salary": 1500,
+   "notes": "",
+   "_seq": 21,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 21
+    }
+   ]
+  },
+  "s017": {
+   "id": "PB-STF-017",
+   "name": "Caleb Asante",
+   "role": "Video Editor",
+   "dept": "Creative",
+   "phone": "0535186762",
+   "email": "karlbrandsford@gmail.com",
+   "joined": "2026-11-23",
+   "status": "Active",
+   "method": "",
+   "provider": "",
+   "acctno": "",
+   "salary": 2000,
+   "notes": "",
+   "_seq": 22,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 22
+    }
+   ]
+  }
+ },
+ "salaries": {
+  "sp001": {
+   "id": "PB-SAL-001",
+   "month": "2026-10-01",
+   "staff": "PB-STF-002",
+   "due": 7000,
+   "notes": "",
+   "_seq": 6,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "sp002": {
+   "id": "PB-SAL-002",
+   "month": "2026-10-01",
+   "staff": "PB-STF-004",
+   "due": 2591,
+   "notes": "",
+   "_seq": 7,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "sp003": {
+   "id": "PB-SAL-003",
+   "month": "2026-10-01",
+   "staff": "PB-STF-005",
+   "due": 3000,
+   "notes": "",
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  },
+  "sp004": {
+   "id": "PB-SAL-004",
+   "month": "2026-10-01",
+   "staff": "PB-STF-006",
+   "due": 1364,
+   "notes": "",
+   "_seq": 9,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 9
+    }
+   ]
+  },
+  "sp005": {
+   "id": "PB-SAL-005",
+   "month": "2026-10-01",
+   "staff": "PB-STF-007",
+   "due": 2000,
+   "notes": "",
+   "_seq": 10,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 10
+    }
+   ]
+  },
+  "sp006": {
+   "id": "PB-SAL-006",
+   "month": "2026-10-01",
+   "staff": "PB-STF-008",
+   "due": 2046,
+   "notes": "",
+   "_seq": 11,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 11
+    }
+   ]
+  },
+  "sp007": {
+   "id": "PB-SAL-007",
+   "month": "2026-10-01",
+   "staff": "PB-STF-009",
+   "due": 2500,
+   "notes": "",
+   "_seq": 12,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 12
+    }
+   ]
+  },
+  "sp008": {
+   "id": "PB-SAL-008",
+   "month": "2026-10-01",
+   "staff": "PB-STF-010",
+   "due": 2000,
+   "notes": "",
+   "_seq": 13,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 13
+    }
+   ]
+  },
+  "sp009": {
+   "id": "PB-SAL-009",
+   "month": "2026-10-01",
+   "staff": "PB-STF-011",
+   "due": 2000,
+   "notes": "",
+   "_seq": 14,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 14
+    }
+   ]
+  },
+  "sp010": {
+   "id": "PB-SAL-010",
+   "month": "2026-10-01",
+   "staff": "PB-STF-012",
+   "due": 1500,
+   "notes": "",
+   "_seq": 15,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 15
+    }
+   ]
+  },
+  "sp011": {
+   "id": "PB-SAL-011",
+   "month": "2026-10-01",
+   "staff": "PB-STF-013",
+   "due": 1500,
+   "notes": "",
+   "_seq": 16,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 16
+    }
+   ]
+  },
+  "sp012": {
+   "id": "PB-SAL-012",
+   "month": "2026-10-01",
+   "staff": "PB-STF-014",
+   "due": 1500,
+   "notes": "",
+   "_seq": 17,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 17
+    }
+   ]
+  },
+  "sp013": {
+   "id": "PB-SAL-013",
+   "month": "2026-10-01",
+   "staff": "PB-STF-015",
+   "due": 1500,
+   "notes": "",
+   "_seq": 18,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 18
+    }
+   ]
+  },
+  "sp014": {
+   "id": "PB-SAL-014",
+   "month": "2026-10-02",
+   "staff": "PB-STF-016",
+   "due": 1500,
+   "notes": "",
+   "_seq": 19,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 19
+    }
+   ]
+  },
+  "sp015": {
+   "id": "PB-SAL-015",
+   "month": "2026-11-01",
+   "staff": "PB-STF-002",
+   "due": 7000,
+   "notes": "",
+   "_seq": 20,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 20
+    }
+   ]
+  },
+  "sp016": {
+   "id": "PB-SAL-016",
+   "month": "2026-11-01",
+   "staff": "PB-STF-004",
+   "due": 3000,
+   "notes": "",
+   "_seq": 21,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 21
+    }
+   ]
+  },
+  "sp017": {
+   "id": "PB-SAL-017",
+   "month": "2026-11-01",
+   "staff": "PB-STF-005",
+   "due": 3000,
+   "notes": "",
+   "_seq": 22,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 22
+    }
+   ]
+  },
+  "sp018": {
+   "id": "PB-SAL-018",
+   "month": "2026-11-01",
+   "staff": "PB-STF-006",
+   "due": 2000,
+   "notes": "",
+   "_seq": 23,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 23
+    }
+   ]
+  },
+  "sp019": {
+   "id": "PB-SAL-019",
+   "month": "2026-11-01",
+   "staff": "PB-STF-007",
+   "due": 2000,
+   "notes": "",
+   "_seq": 24,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 24
+    }
+   ]
+  },
+  "sp020": {
+   "id": "PB-SAL-020",
+   "month": "2026-11-01",
+   "staff": "PB-STF-008",
+   "due": 3000,
+   "notes": "",
+   "_seq": 25,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 25
+    }
+   ]
+  },
+  "sp021": {
+   "id": "PB-SAL-021",
+   "month": "2026-11-01",
+   "staff": "PB-STF-009",
+   "due": 2500,
+   "notes": "",
+   "_seq": 26,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 26
+    }
+   ]
+  },
+  "sp022": {
+   "id": "PB-SAL-022",
+   "month": "2026-11-01",
+   "staff": "PB-STF-010",
+   "due": 2000,
+   "notes": "",
+   "_seq": 27,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 27
+    }
+   ]
+  },
+  "sp023": {
+   "id": "PB-SAL-023",
+   "month": "2026-11-01",
+   "staff": "PB-STF-011",
+   "due": 2000,
+   "notes": "",
+   "_seq": 28,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 28
+    }
+   ]
+  },
+  "sp024": {
+   "id": "PB-SAL-024",
+   "month": "2026-11-01",
+   "staff": "PB-STF-012",
+   "due": 1500,
+   "notes": "",
+   "_seq": 29,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 29
+    }
+   ]
+  },
+  "sp025": {
+   "id": "PB-SAL-025",
+   "month": "2026-11-01",
+   "staff": "PB-STF-013",
+   "due": 1500,
+   "notes": "",
+   "_seq": 30,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 30
+    }
+   ]
+  },
+  "sp026": {
+   "id": "PB-SAL-026",
+   "month": "2026-11-01",
+   "staff": "PB-STF-014",
+   "due": 1500,
+   "notes": "",
+   "_seq": 31,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 31
+    }
+   ]
+  },
+  "sp027": {
+   "id": "PB-SAL-027",
+   "month": "2026-11-01",
+   "staff": "PB-STF-015",
+   "due": 1500,
+   "notes": "",
+   "_seq": 32,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 32
+    }
+   ]
+  },
+  "sp028": {
+   "id": "PB-SAL-028",
+   "month": "2026-11-01",
+   "staff": "PB-STF-016",
+   "due": 1500,
+   "notes": "",
+   "_seq": 33,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 33
+    }
+   ]
+  }
+ },
+ "batches": {
+  "b001": {
+   "month": "2026-10-01",
+   "prep": "Fredrick .D. Oppong",
+   "appr": "Gilbert Allotey",
+   "notes": "There was a charge fees of 321",
+   "_seq": 10,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 10
+    }
+   ]
+  }
+ },
+ "accounts": {
+  "a001": {
+   "name": "Cash",
+   "type": "Cash",
+   "open": "2026-11-03",
+   "opening": 4140,
+   "stmt": 1375,
+   "rev": "Fredrick .D. Oppong",
+   "notes": "Gilbert Loan 560",
+   "_seq": 10,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 10
+    }
+   ]
+  },
+  "a002": {
+   "name": "MTN",
+   "type": "Mobile money",
+   "open": "2026-11-10",
+   "opening": 8638.18,
+   "stmt": 1038.18,
+   "rev": "Fredrick .D. Oppong",
+   "notes": "",
+   "_seq": 11,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 11
+    }
+   ]
+  }
+ },
+ "recon": {
+  "r001": {
+   "asat": "2026-11-03",
+   "recv": "2026-11-03",
+   "acct": "Cash",
+   "reported": 2645,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 3-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 8,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  },
+  "r002": {
+   "asat": "2026-11-04",
+   "recv": "2026-11-04",
+   "acct": "Cash",
+   "reported": 3537,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 4-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 9,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 9
+    }
+   ]
+  },
+  "r003": {
+   "asat": "2026-11-05",
+   "recv": "2026-11-05",
+   "acct": "Cash",
+   "reported": 3447,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 5-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 10,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 10
+    }
+   ]
+  },
+  "r004": {
+   "asat": "2026-11-06",
+   "recv": "2026-11-06",
+   "acct": "Cash",
+   "reported": 3017,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 6-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 11,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 11
+    }
+   ]
+  },
+  "r005": {
+   "asat": "2026-11-10",
+   "recv": "2026-11-10",
+   "acct": "Cash",
+   "reported": 3017,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 10-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 12,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 12
+    }
+   ]
+  },
+  "r006": {
+   "asat": "2026-11-16",
+   "recv": "2026-11-16",
+   "acct": "Cash",
+   "reported": 1112,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 16-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 13,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 13
+    }
+   ]
+  },
+  "r007": {
+   "asat": "2026-11-16",
+   "recv": "2026-11-16",
+   "acct": "MTN",
+   "reported": 1038.18,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 16-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 14,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 14
+    }
+   ]
+  },
+  "r008": {
+   "asat": "2026-11-19",
+   "recv": "2026-11-19",
+   "acct": "Cash",
+   "reported": 812,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 19-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 15,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 15
+    }
+   ]
+  },
+  "r009": {
+   "asat": "2026-11-24",
+   "recv": "2026-11-24",
+   "acct": "Cash",
+   "reported": 2012,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 24-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 16,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 16
+    }
+   ]
+  },
+  "r010": {
+   "asat": "2026-11-26",
+   "recv": "2026-11-26",
+   "acct": "Cash",
+   "reported": 1075,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 26-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 17,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 17
+    }
+   ]
+  },
+  "r011": {
+   "asat": "2026-11-27",
+   "recv": "2026-11-27",
+   "acct": "Cash",
+   "reported": 1075,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 26-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 18,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 18
+    }
+   ]
+  },
+  "r012": {
+   "asat": "2026-11-30",
+   "recv": "2026-11-30",
+   "acct": "Cash",
+   "reported": 1675,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 30-Nov-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "CEO OWE 560",
+   "_seq": 19,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 19
+    }
+   ]
+  },
+  "r013": {
+   "asat": "2026-12-01",
+   "recv": "2026-12-01",
+   "acct": "Cash",
+   "reported": 1375,
+   "ev": "Cash count",
+   "evref": "Physical cash count — 1-Dec-2026",
+   "cmp": "Completed",
+   "rev": "F.O",
+   "notes": "",
+   "_seq": 20,
+   "_c": "2026-12-03T14:00:00Z",
+   "_h": [
+    {
+     "t": "2026-12-03T14:00:00Z",
+     "a": "import",
+     "row": 20
+    }
+   ]
+  }
+ }
+}
