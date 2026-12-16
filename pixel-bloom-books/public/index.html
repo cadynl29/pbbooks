@@ -1031,13 +1031,13 @@ const PRINT_CSS = `#printArea{font:10.5px/1.35 "Schibsted Grotesk","Helvetica Ne
 #printArea .sumry b{display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap}
 #printArea .stamp{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 8px;margin-top:3px}
 #printArea .stamp.ok{background:#dff2ec;color:#0f6f5c}#printArea .stamp.due{background:#fff0d6;color:#8f5400}
-#printArea table.ptab{width:100%;border-collapse:separate;border-spacing:0}
-#printArea .ptab th{box-shadow:2px 0 0 #844F75;background:#844F75;color:#fff;font-size:9px;font-weight:700;text-align:left;padding:7px 8px}
-#printArea .ptab th:first-child{border-radius:6px 0 0 6px}#printArea .ptab th:last-child{border-radius:0 6px 6px 0}
+#printArea table.ptab{width:100%;border-collapse:separate;border-spacing:0;border-radius:6px 6px 0 0;overflow:hidden}
+#printArea .ptab th{background:#844F75;color:#fff;font-size:9px;font-weight:700;text-align:left;padding:7px 8px}
+
 #printArea .ptab td{padding:6px 8px;border-bottom:1px solid #ece2e8;vertical-align:middle}
 #printArea .ptab tbody tr:nth-child(even) td{background:#fbf7fa}
 #printArea .ptab .m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-#printArea .ptab .n{color:#7a6e77;width:22px}#printArea .ptab th.n{color:#fff}#printArea .ptab th:last-child{box-shadow:none}#printArea .ptab .nw{white-space:nowrap}
+#printArea .ptab .n{color:#7a6e77;width:22px}#printArea .ptab th.n{color:#fff}#printArea .ptab .nw{white-space:nowrap}
 #printArea .ptab b{font-weight:700}#printArea .ptab small{display:block;color:#7a6e77;font-size:8.5px;margin-top:1px}
 #printArea .ptab .none{color:#a898a3}
 #printArea .ptab tr.tot td{background:#f4e9f0!important;font-weight:800;font-size:11.5px;border-bottom:0;border-top:2px solid #844F75}
