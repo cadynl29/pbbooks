@@ -164,6 +164,19 @@ h1.ceo{font-size:clamp(28px,3.6vw,40px);max-width:26ch}
 .plainrows tbody tr{cursor:default}.plainrows tbody tr:hover{background:none}
 .ledger select{min-height:40px;border:1px solid var(--fline);background:var(--field);border-radius:8px;padding:6px 8px;font-size:15px}
 .gloss summary{font-size:22px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:0 0 28px}
+.steps3>div{background:var(--soft);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.steps3 b{font-size:17px}.steps3 p{margin:0;font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.chips .chip{font-weight:500}
+.chip.mine{background:var(--goodbg);color:var(--good);font-weight:600}
+.chip .x{border:0;background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 4px;min-height:24px}
+.addl{margin:8px 0 12px}.addl input,.addl select{min-height:44px;border:1px solid var(--fline);background:var(--field);border-radius:10px;padding:8px 12px;font-size:16px}.addl input{flex:1 1 220px}
+.linkbtn{border:0;background:none;color:var(--exp);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 4px;min-height:24px}
+.addrow{display:flex;gap:6px;margin-top:6px}.addrow input{flex:1}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bpamt{width:120px;min-height:40px;border:1px solid var(--fline);background:var(--field);border-radius:8px;padding:6px 8px;text-align:right;font-size:15px}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}html,body{background:#fff!important}}
 .fg.one{grid-template-columns:minmax(0,1fr);margin:16px 0 4px}
 .addbox{background:var(--soft)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
@@ -171,6 +184,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 @media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}dialog{width:100vw;max-height:100vh;height:100vh;border-radius:0}.ledger{font-size:14px}.period label{flex:1 1 40%}.period select,.period input{width:100%}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
+<style id="pageSize"></style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -430,13 +444,13 @@ const F = {
   txns: [
     { f: 'id', l: 'Transaction ID / Request No.', req: 1 }, { f: 'date', l: 'Date', t: 'date', req: 1 },
     { f: 'div', l: 'Division', t: 'sel', o: () => L.div, req: 1 }, { f: 'type', l: 'Type', t: 'sel', o: () => L.type, req: 1 },
-    { f: 'cat', l: 'Category', t: 'sel', o: r => L.cat[r.div] || [], dep: 'div' },
+    { f: 'cat', l: 'Category', t: 'sel', o: r => listFor('cat', r.div), dep: 'div', lst: 'cat' },
     { f: 'party', l: 'Client / Supplier', t: 'combo', o: () => uniq([...list('clients').map(c => c.name), ...staffNames(), ...list('txns').map(t => t.party)]), req: 1 },
     { f: 'proj', l: 'Project / Campaign / Job ID', t: 'sel', o: r => list('projects').filter(p => !r.div || eq(p.div, r.div)).map(p => [p.id, p.id + ' · ' + p.title]), dep: 'div' },
     { f: 'desc', l: 'Description', t: 'area' },
     { f: 'inv', l: 'Invoice / Bill ID', t: 'combo', o: r => list('docs').filter(d => !r.div || eq(d.div, r.div)).map(d => d.id), dep: 'div' },
     { f: 'amt', l: 'Amount (GHS)', t: 'num', req: 1 }, { f: 'acct', l: 'Account', t: 'combo', o: accNames, req: 1 },
-    { f: 'method', l: 'Payment method', t: 'sel', o: () => L.method }, { f: 'ref', l: 'Receipt reference', t: 'area' },
+    { f: 'method', l: 'Payment method', t: 'sel', o: () => listFor('method'), lst: 'method' }, { f: 'ref', l: 'Receipt reference', t: 'area' },
     { f: 'by', l: 'Entered by', t: 'combo', o: staffNames }, { f: 'cls', l: 'Expense classification', t: 'sel', o: () => L.cls },
     { f: 'sal', l: 'Salary Payment ID', t: 'sel', o: () => list('salaries').map(s => [s.id, `${s.id} · ${model().salaries.get(s._k)?.name || s.staff} · ${fdate(s.month)}`]) }],
   docs: [
@@ -449,18 +463,18 @@ const F = {
   projects: [
     { f: 'id', l: 'Project / Job ID', req: 1 }, { f: 'div', l: 'Division', t: 'sel', o: () => L.div, req: 1 },
     { f: 'client', l: 'Client ID', t: 'sel', o: () => list('clients').map(c => [c.id, c.id + ' · ' + c.name]) },
-    { f: 'title', l: 'Project / Campaign / Job title', req: 1 }, { f: 'service', l: 'Service', t: 'sel', o: r => L.svc[r.div] || [], dep: 'div' },
+    { f: 'title', l: 'Project / Campaign / Job title', req: 1 }, { f: 'service', l: 'Service', t: 'sel', o: r => listFor('svc', r.div), dep: 'div', lst: 'svc' },
     { f: 'start', l: 'Start date', t: 'date' }, { f: 'target', l: 'Target date (optional)', t: 'date' },
     { f: 'status', l: 'Status', t: 'sel', o: () => L.prjStatus }, { f: 'budget', l: 'Budget (GHS)', t: 'num' }, { f: 'notes', l: 'Notes', t: 'area' }],
   clients: [
     { f: 'id', l: 'Client ID', req: 1 }, { f: 'name', l: 'Client / Company name', req: 1 }, { f: 'contact', l: 'Contact person', req: 1 },
     { f: 'job', l: 'Job title' }, { f: 'phone', l: 'Phone number' }, { f: 'email', l: 'Email address' }, { f: 'addr', l: 'Billing address', t: 'area' },
-    { f: 'service', l: 'Primary service', t: 'sel', o: () => L.cliSvc }, { f: 'start', l: 'Start date', t: 'date' },
+    { f: 'service', l: 'Primary service', t: 'sel', o: () => listFor('cliSvc'), lst: 'cliSvc' }, { f: 'start', l: 'Start date', t: 'date' },
     { f: 'terms', l: 'Payment terms (days)', t: 'num' }, { f: 'staff', l: 'Responsible staff name / staff no.', t: 'combo', o: staffNames, req: 1 },
     { f: 'status', l: 'Client status', t: 'sel', o: () => L.cliStatus, req: 1 }, { f: 'follow', l: 'Next follow-up', t: 'date' }, { f: 'notes', l: 'Notes', t: 'area' }],
   staff: [
     { f: 'id', l: 'Staff ID', req: 1 }, { f: 'name', l: 'Staff name', req: 1 }, { f: 'role', l: 'Role / Position' },
-    { f: 'dept', l: 'Department', t: 'sel', o: () => L.dept }, { f: 'phone', l: 'Phone' }, { f: 'email', l: 'Email' },
+    { f: 'dept', l: 'Department', t: 'sel', o: () => listFor('dept'), lst: 'dept' }, { f: 'phone', l: 'Phone' }, { f: 'email', l: 'Email' },
     { f: 'joined', l: 'Date joined', t: 'date' }, { f: 'status', l: 'Staff status', t: 'sel', o: () => L.stfStatus },
     { f: 'method', l: 'Payment method', t: 'sel', o: () => L.stfMethod }, { f: 'provider', l: 'Bank / MoMo provider' },
     { f: 'acctno', l: 'Account / MoMo number' }, { f: 'salary', l: 'Agreed monthly salary (GHS)', t: 'num' }, { f: 'notes', l: 'Notes', t: 'area' }],
@@ -481,7 +495,7 @@ const F = {
     { f: 'ev', l: 'Evidence type', t: 'sel', o: () => L.ev }, { f: 'evref', l: 'Evidence reference' },
     { f: 'cmp', l: 'Transactions compared?', t: 'sel', o: () => L.cmp }, { f: 'rev', l: 'Reviewed by' }, { f: 'notes', l: 'Notes / difference explanation', t: 'area' }] };
 const KEYF = { txns: 'id', docs: 'id', projects: 'id', clients: 'id', staff: 'id', salaries: 'id', accounts: 'name' };
-const SEC = { txns: 'transaction', docs: 'invoice / bill', projects: 'project', clients: 'client', staff: 'staff member', salaries: 'salary record', batches: 'payroll batch', accounts: 'account', recon: 'balance update' };
+const SEC = { txns: 'transaction', docs: 'invoice / bill', projects: 'project', clients: 'client', staff: 'staff member', salaries: 'salary record', batches: 'payroll batch', accounts: 'account', recon: 'balance update', lists: 'list' };
 const VIEW_OF = { txns: 'transactions', docs: 'invoices', projects: 'projects', clients: 'clients', staff: 'staff', salaries: 'payroll', batches: 'payroll', accounts: 'accounts', recon: 'accounts' };
 const label = (c, r) => ({ projects: `${r.id} ${r.title || ''}`, clients: r.name || r.id, staff: r.name || r.id, batches: model().batchOf(r.month), accounts: r.name, recon: `${r.acct} · ${fdate(r.asat)}` }[c] ?? r.id) || '(blank)';
 const CALC = {
@@ -538,7 +552,7 @@ function attention() {
 }
 
 /* ---------- views ---------- */
-const TABS = [['ceo', 'CEO summary'], ['overview', 'Dashboard'], ['transactions', 'Transactions'], ['invoices', 'Invoices & bills'], ['projects', 'Projects'], ['clients', 'Clients'], ['staff', 'Staff'], ['payroll', 'Payroll'], ['accounts', 'Accounts'], ['activity', 'Activity'], ['team', 'Team & access'], ['guide', 'Guide']];
+const TABS = [['ceo', 'CEO summary'], ['overview', 'Dashboard'], ['transactions', 'Transactions'], ['invoices', 'Invoices & bills'], ['projects', 'Projects'], ['clients', 'Clients'], ['staff', 'Staff'], ['payroll', 'Payroll'], ['accounts', 'Accounts'], ['activity', 'Activity'], ['team', 'Team & access'], ['lists', 'Categories'], ['guide', 'Guide']];
 const tabsFor = () => TABS.filter(([k]) => role === 'ceo' || (k !== 'team' && !(role === 'officer' && k === 'ceo')));
 const homeView = () => role === 'officer' ? 'overview' : 'ceo';
 let view = location.hash.slice(1);
@@ -643,8 +657,14 @@ V.payroll = () => {
   const emp = list('salaries').filter(s => X.salaries.get(s._k).batch === P.batch);
   const due = emp.reduce((a, s) => a + (+s.due || 0), 0), paid = emp.reduce((a, s) => a + (+X.salaries.get(s._k).paid || 0), 0);
   const xs = r => X.salaries.get(r._k);
-  return `<h1>Payroll</h1><p class="sub">One batch per salary month groups each employee's salary record. Pay each employee separately as an Expense / Salaries transaction linked to their Salary Payment ID.</p>
-  <div class="tools row"><select id="pBatch" aria-label="Payroll batch">${ids.map(i => `<option${i === P.batch ? ' selected' : ''}>${esc(i)}</option>`).join('')}</select><span class="sp"></span>${ro() ? '' : '<button class="btn" id="prep">Prepare a month’s payroll</button>'}</div>
+  const owe = emp.reduce((a, s) => a + (+xs(s).out > 0 ? +xs(s).out : 0), 0);
+  return `<h1>Payroll</h1><p class="sub">Each month: generate the salary list, print it for signing, then record the payments once the money has gone out.</p>
+  <div class="steps3">
+    <div><b>1. Generate</b><p>Create a month’s salary list from the staff register, using each person’s agreed salary.</p>${ro() ? '' : '<button class="btn" id="prep">Generate payroll</button>'}</div>
+    <div><b>2. Print</b><p>Print the payroll sheet for signing and a payslip for each person.${SELF ? '' : ' Here the page downloads as a file: open it and it prints.'}</p><span class="row"><button class="btn" data-print="sheet"${emp.length ? '' : ' disabled'}>Print payroll sheet</button><button class="btn" data-print="slips"${emp.length ? '' : ' disabled'}>Print payslips</button></span></div>
+    <div><b>3. Pay</b><p>Record everyone’s salary payment in one go. Each one is linked to their salary record.</p>${ro() ? '' : `<button class="btn pri" id="bpay"${owe > 0 ? '' : ' disabled'}>Record salary payments</button>`}</div>
+  </div>
+  <div class="tools row"><label class="sr" for="pBatch">Payroll month</label><select id="pBatch" aria-label="Payroll batch">${ids.map(i => `<option${i === P.batch ? ' selected' : ''}>${esc(i)}</option>`).join('')}</select></div>
   <div class="kpis">${[['Salary due', due], ['Paid', paid], ['Outstanding', due - paid]].map(([l, v]) => `<div class="kpi"><span>${l}</span><b class="${l === 'Outstanding' && v > 0 ? 'neg' : ''}">${cedi(Math.round(v * 100) / 100)}</b><small>${esc(P.batch)}</small></div>`).join('')}<div class="kpi"><span>Status</span><b style="font-size:24px">${bx ? chip(bx.status) : chip('No batch row')}</b><small>${bx ? 'Prepared by ' + esc(b.prep || '—') + ' · approved by ' + esc(b.appr || '—') : 'Add this month to the batch register below'}</small></div></div>
   <h2>Employee breakdown</h2>
   ${ledger('salaries', emp, [['Salary Payment ID', r => r.id], ['Staff ID', r => r.staff], ['Staff name', r => xs(r).name], ['Salary month', r => r.month, 'd'], ['Salary due', r => r.due, 'm', 'sum'], ['Paid', r => xs(r).paid, 'm', 'sum'], ['Outstanding', r => xs(r).out, 'm', 'sum'], ['Status', r => chip(xs(r).status), 'h'], ['Latest payment', r => xs(r).latest, 'd'], ['Pay by', r => xs(r).method], ['Provider', r => xs(r).provider], ['Account no.', r => mask(xs(r).acctno), 'h']], { empty: 'No salary rows for this batch.' })}
@@ -673,6 +693,7 @@ V.accounts = () => {
 function entries() {
   const out = [];
   for (const c of COLS) for (const [k, r] of raw[c]) for (const h of (r._h || [])) if (h.a !== 'import') out.push({ c, k, r, h });
+  if (listsDoc) for (const h of (listsDoc._h || [])) out.push({ c: 'lists', k: 'custom', r: listsDoc, h });
   return out.sort((a, b) => (b.h.t || '').localeCompare(a.h.t || ''));
 }
 function newCount() { if (!lastSeen || !uid) return 0; return entries().filter(e => e.h.t > lastSeen && e.h.by !== uid).length; }
@@ -688,6 +709,7 @@ V.activity = () => {
   for (const e of rows) {
     const d = new Date(e.h.t), dk = d.toDateString();
     if (dk !== day) { day = dk; const y = new Date(Date.now() - 864e5).toDateString(); html += (html ? '</ul>' : '') + `<p class="day">${dk === new Date().toDateString() ? 'Today' : dk === y ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p><ul class="feed">`; }
+    if (e.c === 'lists') { const isN = prevSeen && e.h.t > prevSeen && e.h.by !== uid; html += `<li class="${isN ? 'new' : ''}"><time>${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</time><div><b>${esc(who(e.h.by))}</b> ${listText(e.h)}${isN ? ' <span class="chip warn">New</span>' : ''}</div></li>`; continue; }
     const ch = e.h.ch ? Object.entries(e.h.ch).map(([f, [o, nn]]) => `${esc(fieldLabel(e.c, f))}: ${esc(fval(e.c, f, o))} → ${esc(fval(e.c, f, nn))}`).join(' · ') : '';
     const isNew = prevSeen && e.h.t > prevSeen && e.h.by !== uid;
     html += `<li class="${isNew ? 'new' : ''}"><time>${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</time><div><b>${esc(who(e.h.by))}</b> ${VERB[e.h.a] || esc(e.h.a)} ${esc(SEC[e.c])} <a href="#" data-open="${e.c}" data-k="${esc(e.k)}">${esc(label(e.c, e.r))}</a>${isNew ? ' <span class="chip warn">New</span>' : ''}${ch ? `<span class="ch">${ch}</span>` : ''}</div></li>`;
@@ -707,7 +729,9 @@ V.guide = () => `<h1>How to keep the books</h1><p class="sub">The rules from the
   <dt>Forms instead of cells</dt><dd>Click any row to open it. Dropdowns follow the division, just like the workbook. Required fields must be filled before saving, and duplicate IDs are refused.</dd>
   <dt>Every change is recorded</dt><dd>Activity lists who added, edited or deleted what, and when, with the old and new values. Deleted records can be restored.</dd>
   <dt>All formulas carried over</dt><dd>Record checks, outstanding balances, payment status, salary tracking, payroll batch totals, account balances and reconciliation differences calculate exactly as in the workbook.</dd>
-  <dt>Shortcuts</dt><dd>Record a transfer writes both the Transfer out and Transfer in rows. Prepare a month's payroll creates the batch and one salary row per active staff member. Open an invoice or a salary row to record a payment against it.</dd>
+  <dt>Shortcuts</dt><dd>Record a transfer writes both the Transfer out and Transfer in rows. Generate payroll creates the batch and one salary row per active staff member. Open an invoice or a salary row to record a payment against it.</dd>
+  <dt>Payroll printing</dt><dd>On the Payroll tab: generate the month, print the payroll sheet and payslips, then record everyone’s payment in one go.</dd>
+  <dt>Your own categories</dt><dd>The Categories tab lets you add categories, project and client services, departments and payment methods. You can also click “+ New” beside those dropdowns while filling in a form.</dd>
   <dt>Excel copy</dt><dd>Download Excel (top of the page) saves the current books as a workbook, one sheet per register.</dd></dl></section>
   <section class="section"><h2>Workbook guide</h2><dl class="guide">${GUIDE.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`;
 
@@ -741,6 +765,7 @@ function when(t) {
 }
 function sentence(e) {
   const r = e.r, w = esc(who(e.h.by)), a = e.h.a;
+  if (e.c === 'lists') return `${w} ${listText(e.h)}`;
   if (e.c === 'txns') {
     const amt = cedi(+r.amt || 0), ty = lc(r.type);
     const what = ty === 'income' ? `money received from ${esc(r.party)}` : ty === 'expense' ? `a payment to ${esc(r.party)}` : ty === 'transfer out' ? `money moved out of ${esc(r.acct)}` : ty === 'transfer in' ? `money moved into ${esc(r.acct)}` : 'company funding received';
@@ -944,6 +969,131 @@ function teamSelf() {
   <p><a class="btn" href="/api/backup">Download a backup of the database</a> <span class="note">Download Excel at the top of the page also gives you a readable copy.</span></p></section>`;
 }
 
+
+/* ---------- your own categories and list choices ---------- */
+let custom = {}, listsDoc = null;
+const LIST_DEFS = [
+  { k: 'cat', label: 'Transaction categories', one: 'category', perDiv: true, base: d => L.cat[d] || [], note: 'The Category dropdown on transactions. Each division has its own list.' },
+  { k: 'svc', label: 'Project services', one: 'service', perDiv: true, base: d => L.svc[d] || [], note: 'The Service dropdown on projects and jobs.' },
+  { k: 'cliSvc', label: 'Client primary services', one: 'service', base: () => L.cliSvc, note: 'The Primary service dropdown on the client register.' },
+  { k: 'dept', label: 'Staff departments', one: 'department', base: () => L.dept, note: 'The Department dropdown on the staff register.' },
+  { k: 'method', label: 'Payment methods', one: 'payment method', base: () => L.method, note: 'The Payment method dropdown on transactions and transfers.' }];
+const LDEF = k => LIST_DEFS.find(x => x.k === k);
+const extra = (k, d) => { const c = custom[k] || {}, o = (LDEF(k).perDiv ? c[d] : c) || {}; return Object.keys(o).filter(x => o[x] === true); };
+const listFor = (k, d) => uniq([...LDEF(k).base(d), ...extra(k, d)]);
+const listText = h => { const def = LDEF(h.k); return `${h.a === 'list-add' ? 'added' : 'removed'} the ${esc(def ? def.one : 'choice')} <b>“${esc(h.v)}”</b>${h.d ? ` (${esc(h.d)})` : ''} ${h.a === 'list-add' ? 'to' : 'from'} <a href="#lists">Categories &amp; lists</a>`; };
+async function listChange(k, divs, name, on) {
+  const def = LDEF(k), t = now(), h = { t, by: uid, a: on ? 'list-add' : 'list-remove', k, d: def.perDiv ? (divs.length === L.div.length ? 'all divisions' : divs.join(', ')) : '', v: name };
+  const val = {}; if (def.perDiv) for (const d of divs) val[d] = { [name]: on }; else val[name] = on;
+  const ref = db.doc('lists/custom');
+  if (!listsDoc) return write(() => ref.set({ [k]: val, _u: t, _ub: uid, _h: [h] }));
+  return write(() => ref.update({ [k]: val, _u: t, _ub: uid, _h: [...(listsDoc._h || []), h].slice(-300) }));
+}
+V.lists = () => {
+  const can = !ro();
+  const chipsFor = (k, d) => { const base = LDEF(k).base(d), ex = extra(k, d).filter(x => !base.some(b => eq(b, x)));
+    return `<div class="chips">${base.map(x => `<span class="chip">${esc(x)}</span>`).join('')}${ex.map(x => `<span class="chip mine">${esc(x)}${can ? `<button class="x" data-lrem="${k}" data-d="${esc(d || '')}" data-v="${esc(x)}" aria-label="Remove ${esc(x)}" title="Remove">×</button>` : ''}</span>`).join('')}</div>`; };
+  const addForm = def => can ? `<form class="row addl" data-ladd="${def.k}" novalidate><input name="v" maxlength="60" placeholder="New ${esc(def.one)}" aria-label="New ${esc(def.one)}" autocomplete="off">${def.perDiv ? `<select name="d" aria-label="Division"><option value="*">All three divisions</option>${L.div.map(d => `<option>${esc(d)}</option>`).join('')}</select>` : ''}<button class="btn">Add</button><span class="err" role="alert"></span></form>` : '';
+  const miss = new Map(), note = (k, d, v) => { if (bl(v) || !L.div.includes(d) || listFor(k, d).some(x => eq(x, v))) return; const key = k + '|' + d + '|' + lc(v); const o = miss.get(key) || { k, d, v, n: 0 }; o.n++; miss.set(key, o); };
+  for (const t of list('txns')) note('cat', t.div, t.cat);
+  for (const p of list('projects')) note('svc', p.div, p.service);
+  const ms = [...miss.values()];
+  return `<h1>Categories and lists</h1><p class="sub">Add your own choices to the dropdowns. The choices from the Excel workbook always stay; the ones you add are shown in green and can be removed. Removing a choice doesn’t change records that already use it.</p>
+  ${ms.length ? `<section class="pendbox"><h2>Already used, but not in the lists</h2><p>These were typed into records but aren’t in that division’s dropdown yet.</p><ul class="plain">${ms.map(m => `<li><span><b>${esc(m.v)}</b> · ${esc(LDEF(m.k).one)} for ${esc(m.d)} · used ${m.n} time${m.n === 1 ? '' : 's'}</span>${can ? `<button class="btn sm" data-luse="${m.k}" data-d="${esc(m.d)}" data-v="${esc(m.v)}">Add to list</button>` : ''}</li>`).join('')}</ul></section>` : ''}
+  ${LIST_DEFS.map(def => `<section class="section"><h2>${esc(def.label)}</h2><p class="note">${esc(def.note)}</p>${addForm(def)}${def.perDiv ? L.div.map(d => `<h3>${esc(d)}</h3>${chipsFor(def.k, d)}`).join('') : chipsFor(def.k)}</section>`).join('')}`;
+};
+
+/* ---------- payroll: print and pay ---------- */
+const PRINT_CSS = `#printArea{font:10px/1.3 Arial,Helvetica,sans-serif;color:#000}
+#printArea h1{font-size:18px;margin:0 0 2px;letter-spacing:0}#printArea .co{font-size:10px;font-weight:700;letter-spacing:.04em}
+#printArea .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
+#printArea .meta{text-align:right;font-size:10px}
+#printArea table{width:100%;border-collapse:collapse}
+#printArea th,#printArea td{border:1px solid #777;padding:3px 4px;text-align:left;vertical-align:top}
+#printArea th{background:#eee;font-size:9.5px}#printArea td.m,#printArea th.m{text-align:right;white-space:nowrap}
+#printArea tr.tot td{font-weight:700;border-top:2px solid #000}#printArea thead{display:table-header-group}#printArea tr{page-break-inside:avoid}
+#printArea .sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}#printArea .sig div{border-top:1px solid #000;padding-top:4px;margin-top:26px}
+#printArea .slip{height:132mm;box-sizing:border-box;padding:4mm 0;border-bottom:1px dashed #999;page-break-inside:avoid;overflow:hidden}
+#printArea .slip:nth-child(2n){page-break-after:always;border-bottom:0}
+#printArea .grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 24px;margin:8px 0}
+#printArea .note{font-size:9px;color:#444;margin-top:6px}`;
+function payrollData(bid) {
+  const X = model(), tx = list('txns'), staff = list('staff');
+  const rows = list('salaries').filter(s => X.salaries.get(s._k).batch === bid).map(s => ({ s, x: X.salaries.get(s._k), st: staff.find(z => eq(z.id, s.staff)) || {}, pays: tx.filter(t => eq(t.sal, s.id) && eq(t.type, 'Expense') && eq(t.cat, 'Salaries')).sort((a, b) => (a.date || '').localeCompare(b.date || '')) }));
+  const b = list('batches').find(z => X.batchOf(z.month) === bid), m = (b && b.month) || (rows[0] && rows[0].s.month) || '';
+  return { rows, b, period: m ? `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}` : bid };
+}
+function sheetHtml(bid) {
+  const { rows, b, period } = payrollData(bid), sum = f => r2(rows.reduce((a, o) => a + (+f(o) || 0), 0));
+  const gen = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return `<div class="head"><div><div class="co">PIXEL BLOOM LTD · MARKETING AGENCY &amp; MEDIA STUDIO</div><h1>Payroll: ${esc(period)}</h1></div><div class="meta">Batch ${esc(bid)}<br>${rows.length} employee${rows.length === 1 ? '' : 's'} · amounts in GHS<br>Printed ${esc(gen)}</div></div>
+  <table><thead><tr><th>#</th><th>Staff ID</th><th>Name</th><th>Role</th><th>Pay by</th><th>Bank / MoMo</th><th>Account no.</th><th class="m">Salary due</th><th class="m">Paid</th><th class="m">Outstanding</th><th>Date paid</th><th style="width:13%">Signature</th></tr></thead><tbody>
+  ${rows.map((o, i) => `<tr><td>${i + 1}</td><td>${esc(o.s.staff)}</td><td>${esc(o.x.name)}</td><td>${esc(o.st.role || '')}</td><td>${esc(o.x.method)}</td><td>${esc(o.x.provider)}</td><td>${esc(o.x.acctno)}</td><td class="m">${money(+o.s.due || 0)}</td><td class="m">${money(+o.x.paid || 0)}</td><td class="m">${money(+o.x.out || 0)}</td><td>${esc(fdate(o.x.latest))}</td><td></td></tr>`).join('')}
+  <tr class="tot"><td colspan="7">Total</td><td class="m">${money(sum(o => o.s.due))}</td><td class="m">${money(sum(o => o.x.paid))}</td><td class="m">${money(sum(o => o.x.out))}</td><td colspan="2"></td></tr></tbody></table>
+  ${b && b.notes ? `<p class="note">Notes: ${esc(b.notes)}</p>` : ''}
+  <div class="sig"><div>Prepared by: ${esc((b && b.prep) || '')}<br>Signature and date</div><div>Approved by: ${esc((b && b.appr) || '')}<br>Signature and date</div></div>`;
+}
+function slipsHtml(bid) {
+  const { rows, period } = payrollData(bid);
+  return rows.map(o => `<div class="slip"><div class="head"><div><div class="co">PIXEL BLOOM LTD</div><h1>Payslip: ${esc(period)}</h1></div><div class="meta">${esc(o.s.id)}<br>Batch ${esc(bid)}</div></div>
+  <div class="grid"><div><b>Name:</b> ${esc(o.x.name)}</div><div><b>Staff ID:</b> ${esc(o.s.staff)}</div><div><b>Role:</b> ${esc(o.st.role || '')}</div><div><b>Department:</b> ${esc(o.st.dept || '')}</div><div><b>Paid by:</b> ${esc([o.x.method, o.x.provider].filter(Boolean).join(' · '))}</div><div><b>Account no.:</b> ${esc(o.x.acctno)}</div></div>
+  <table><tbody><tr><td>Salary for ${esc(period)}</td><td class="m">GHS ${money(+o.s.due || 0)}</td></tr>
+  ${o.pays.map(t => `<tr><td>Paid on ${esc(fdate(t.date))}${t.ref ? ' · ref ' + esc(String(t.ref).slice(0, 60)) : ''}</td><td class="m">GHS ${money(+t.amt || 0)}</td></tr>`).join('') || '<tr><td>No payment recorded yet</td><td class="m">—</td></tr>'}
+  <tr class="tot"><td>Still to pay</td><td class="m">GHS ${money(+o.x.out || 0)}</td></tr></tbody></table>
+  <p class="note">Deductions such as SSNIT and PAYE are not recorded in these books.</p>
+  <div class="sig"><div>Employee signature and date</div><div>Authorised by</div></div></div>`).join('');
+}
+function printDoc(kind) {
+  const bid = P.batch; if (!bid) { toast('Generate a payroll first.'); return; }
+  const inner = kind === 'slips' ? slipsHtml(bid) : sheetHtml(bid), land = kind !== 'slips', title = `${kind === 'slips' ? 'Payslips' : 'Payroll'} ${bid}`;
+  if (SELF) {
+    let pa = $('#printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); const st = document.createElement('style'); st.textContent = PRINT_CSS; document.head.appendChild(st); }
+    pa.innerHTML = inner; $('#pageSize').textContent = `@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:12mm}`;
+    const t0 = document.title; document.title = title; window.print(); document.title = t0; return;
+  }
+  if (!dl) { toast('Printing isn’t available in this view.'); return; }
+  const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:12mm}body{margin:0}${PRINT_CSS}</style></head><body><div id="printArea">${inner}</div><script>window.onload=function(){window.print()}<\/script></body></html>`;
+  dl.save({ filename: `${title}.html`, data: doc }).then(() => toast('Saved. Open the file and it prints.')).catch(e => { if (!e || e.code !== 'declined') toast('Couldn’t save the file.'); });
+}
+function openPayDialog() {
+  form = null; const X = model(), bid = P.batch;
+  const rows = list('salaries').filter(s => X.salaries.get(s._k).batch === bid && X.salaries.get(s._k).out > 0);
+  if (!rows.length) { toast('Everyone in this payroll has already been paid.'); return; }
+  dlg.innerHTML = `<form id="bpf" novalidate><div class="dh"><div><h2>Record salary payments: ${esc(bid)}</h2><p>Creates one Expense / Salaries transaction for each person ticked, linked to their salary record. Untick anyone who hasn’t been paid yet, and change an amount if they got part of it.</p></div><span class="sp"></span><button type="button" class="btn sm" id="bpclose">Close</button></div>
+  <div class="db"><div class="fg">
+    <label><span>Date paid <em>*</em></span><input type="date" id="bpd" value="${TODAY}"></label>
+    <label><span>Company account the money came from <em>*</em></span><input id="bpa" list="bpal" autocomplete="off"></label>
+    <label><span>Entered by</span><input id="bpb" list="bpbl" value="${esc(P.by)}" autocomplete="off"></label>
+    <label><span>Reference (optional, added to every payment)</span><input id="bpr" autocomplete="off"></label></div>
+    <datalist id="bpal">${accNames().map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist><datalist id="bpbl">${staffNames().map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist>
+    <div class="scroll" style="margin-top:16px"><table class="ledger plainrows"><thead><tr><th><input type="checkbox" id="bpall" checked aria-label="Tick everyone"></th><th>Name</th><th>Pay by</th><th class="m">Still to pay</th><th class="m">Amount paid now</th></tr></thead><tbody>
+    ${rows.map(s => { const x = X.salaries.get(s._k); return `<tr><td><input type="checkbox" class="bpc" data-k="${esc(s._k)}" checked aria-label="Pay ${esc(x.name)}"></td><td>${esc(x.name)}</td><td>${esc([x.method, x.provider].filter(Boolean).join(' · '))}</td><td class="m">${money(x.out)}</td><td class="m"><input type="number" step="any" min="0" class="bpamt" data-k="${esc(s._k)}" value="${x.out}" aria-label="Amount for ${esc(x.name)}"></td></tr>`; }).join('')}
+    </tbody></table></div><p class="sum" id="bptot"></p><p class="err" id="bperr" role="alert"></p></div>
+  <div class="df"><button class="btn pri" id="bpsave">Record payments</button></div></form>`;
+  if (!dlg.open) dlg.showModal();
+  const amtOf = k => dlg.querySelector(`.bpamt[data-k="${CSS.escape(k)}"]`);
+  const picked = () => [...dlg.querySelectorAll('.bpc')].filter(c => c.checked).map(c => ({ s: raw.salaries.has(c.dataset.k) ? { ...raw.salaries.get(c.dataset.k), _k: c.dataset.k } : null, amt: +amtOf(c.dataset.k).value })).filter(o => o.s);
+  const tot = () => { const p = picked(); $('#bptot').textContent = `${p.length} payment${p.length === 1 ? '' : 's'} · total ${cedi(r2(p.reduce((a, o) => a + (o.amt || 0), 0)))}`; };
+  tot();
+  $('#bpclose').onclick = () => dlg.close();
+  $('#bpf').addEventListener('input', e => { if (e.target.id === 'bpall') dlg.querySelectorAll('.bpc').forEach(c => { c.checked = e.target.checked; }); tot(); });
+  $('#bpf').onsubmit = async e => {
+    e.preventDefault(); const err = $('#bperr'), date = $('#bpd').value, acct = $('#bpa').value.trim(), by = $('#bpb').value.trim(), ref = $('#bpr').value.trim(), p = picked();
+    if (!date || !acct) { err.textContent = 'Fill in the date and the company account the money came from.'; return; }
+    if (!p.length) { err.textContent = 'Tick at least one person.'; return; }
+    if (p.some(o => !(o.amt > 0))) { err.textContent = 'Each ticked person needs an amount above zero.'; return; }
+    const btn = $('#bpsave'); btn.disabled = true;
+    const base = nextId('PB-REQ-', list('txns').map(t => t.id)), methods = listFor('method'); let made = 0;
+    for (const o of p) {
+      const x = X.salaries.get(o.s._k), m = o.s.month || '';
+      const ok = await createRec('txns', { id: `${base}-${pad(made + 1)}`, date, div: 'Shared / Both Divisions', type: 'Expense', cat: 'Salaries', party: x.name, proj: '', desc: m ? `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)} salary` : 'Salary', inv: '', amt: o.amt, acct, method: methods.includes(x.method) ? x.method : '', ref, by, cls: 'Internal / Office expenses', sal: o.s.id });
+      if (!ok) break; made++; err.textContent = `Recorded ${made} of ${p.length}…`;
+    }
+    if (by) { P.by = by; saveP(); }
+    if (made === p.length) { dlg.close(); toast(`Recorded ${made} salary payment${made === 1 ? '' : 's'} (${base}-01 onwards)`); } else { btn.disabled = false; err.textContent = `Recorded ${made} of ${p.length}. The rest weren’t saved; try again.`; }
+  };
+}
+
 /* ---------- chart ---------- */
 let chartRO = null;
 function drawChart() {
@@ -1047,7 +1197,7 @@ function drawForm() {
     if (col === 'salaries') { const x = X.salaries.get(k); if (typeof x.out === 'number' && x.out > 0) extra.push(`<button type="button" class="btn" data-act="pay-sal">Record salary payment of ${money(x.out)}</button>`); }
   }
   dlg.innerHTML = `<form method="dialog" id="rf" novalidate><div class="dh"><div><h2>${esc(title)}</h2><p>${prev ? 'Changes are saved for everyone and recorded in Activity.' : 'Fill the fields marked * and save.'}</p></div><span class="sp"></span><button type="button" class="btn sm" data-act="close" aria-label="Close">Close</button></div>
-  <div class="db"><div class="fg">${defs.map(d => `<label class="${d.t === 'area' ? 'wide' : ''}" id="w-${d.f}"><span>${esc(d.l)}${d.req ? ' <em>*</em>' : ''}</span>${control(d, draft[d.f], rec)}</label>`).join('')}</div>
+  <div class="db"><div class="fg">${defs.map(d => `<label class="${d.t === 'area' ? 'wide' : ''}" id="w-${d.f}"><span>${esc(d.l)}${d.req ? ' <em>*</em>' : ''}${d.lst && !ro() ? ` <button type="button" class="linkbtn" data-act="addopt" data-for="${d.f}">+ New</button>` : ''}</span>${control(d, draft[d.f], rec)}</label>`).join('')}</div>
   <div class="calc" id="calcbox"></div><p class="err" id="ferr" role="alert"></p>
   ${hist ? `<h3>History</h3><ul class="hist">${hist}</ul>` : ''}</div>
   <div class="df">${ro() ? '' : `<button type="submit" class="btn pri" id="fsave">${prev ? 'Save changes' : 'Save'}</button>`}${extra.join('')}<span class="sp"></span>${prev && !ro() ? `<button type="button" class="btn danger" data-act="del">${form.confirmDel ? 'Confirm delete' : 'Delete'}</button>` : ''}</div></form>`;
@@ -1071,6 +1221,19 @@ dlg.addEventListener('input', e => {
 dlg.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || !form) return; const a = b.dataset.act;
   if (a === 'close') { dlg.close(); return; }
+  if (a === 'addopt') { const f = b.dataset.for, w = $('#w-' + f); if (!w.querySelector('.addrow')) { w.insertAdjacentHTML('beforeend', `<span class="addrow"><input id="newopt" maxlength="60" placeholder="New ${esc(LDEF(F[form.col].find(x => x.f === f).lst).one)}" autocomplete="off"><button type="button" class="btn sm" data-act="addopt-save" data-for="${f}">Add</button></span>`); } $('#newopt').focus(); return; }
+  if (a === 'addopt-save') {
+    const f = b.dataset.for, fd = F[form.col].find(x => x.f === f), def = LDEF(fd.lst), name = ($('#newopt').value || '').trim(), err = $('#ferr');
+    if (!name) { err.textContent = `Type the new ${def.one} first.`; return; }
+    if (/^_/.test(name)) { err.textContent = 'A choice can’t start with “_”.'; return; }
+    if (def.perDiv && !form.draft.div) { err.textContent = 'Choose the division first, then add the ' + def.one + '.'; return; }
+    const cur = listFor(fd.lst, form.draft.div), hit = cur.find(x => eq(x, name));
+    b.disabled = true;
+    if (!hit && !(await listChange(fd.lst, def.perDiv ? [form.draft.div] : [], name, true))) { b.disabled = false; return; }
+    err.textContent = ''; form.draft[f] = hit || name;
+    const w = $('#w-' + f); w.querySelectorAll('[data-f],datalist,.addrow').forEach(n => n.remove()); w.insertAdjacentHTML('beforeend', control(fd, form.draft[f], { ...form.draft }));
+    toast(hit ? `“${hit}” was already in the list` : `Added “${name}” to the ${def.label.toLowerCase()}`); drawCalc(); return;
+  }
   if (a === 'del') { if (!form.confirmDel) { form.confirmDel = true; b.textContent = 'Confirm delete'; return; } b.disabled = true; if (await flagRec(form.col, form.k, true)) { dlg.close(); toast('Deleted. It can be restored from Activity.'); } else b.disabled = false; return; }
   if (a === 'pay-doc') { const d = form.prev, x = model().docs.get(form.k), cli = eq(d.kind, 'Client invoice'); dlg.close(); openForm('txns', null, { type: cli ? 'Income' : 'Expense', id: nextId(cli ? 'PB-TXN-' : 'PB-REQ-', list('txns').map(t => t.id)), div: d.div, party: d.party, proj: d.proj, inv: d.id, desc: d.desc, amt: x.out, date: TODAY, cat: '' }); return; }
   if (a === 'pay-sal') { const s = form.prev, x = model().salaries.get(form.k); dlg.close(); openForm('txns', null, { type: 'Expense', div: 'Shared / Both Divisions', cat: 'Salaries', party: x.name, sal: s.id, amt: x.out, desc: `${MONTHS[+s.month.slice(5, 7) - 1]} ${s.month.slice(0, 4)} salary`, cls: 'Internal / Office expenses', method: x.method === 'Bank transfer' || x.method === 'Mobile money' ? x.method : '' }); return; }
@@ -1094,6 +1257,7 @@ dlg.addEventListener('submit', async e => {
   if (r) { dlg.close(); toast(k ? 'Changes saved' : 'Saved'); }
 });
 dlg.addEventListener('close', () => { form = null; });
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newopt') { e.preventDefault(); const sv = dlg.querySelector('[data-act="addopt-save"]'); if (sv) sv.click(); } });
 
 /* ---------- transfer and payroll helpers ---------- */
 function openTransfer() {
@@ -1101,8 +1265,8 @@ function openTransfer() {
   dlg.innerHTML = `<form id="tf" novalidate><div class="dh"><div><h2>Record a transfer</h2><p>Writes the Transfer out row for the sending account and the Transfer in row for the receiving account.</p></div><span class="sp"></span><button type="button" class="btn sm" id="tclose">Close</button></div>
   <div class="db"><div class="fg">
   <label><span>Date <em>*</em></span><input type="date" name="date" value="${TODAY}"></label><label><span>Division <em>*</em></span><select name="div">${optHtml(L.div, 'Shared / Both Divisions')}</select></label>
-  <label><span>From account <em>*</em></span><input name="from" list="tacc" autocomplete="off"></label><label>Sent by<select name="m1">${optHtml(L.method, 'Bank transfer')}</select></label>
-  <label><span>To account <em>*</em></span><input name="to" list="tacc" autocomplete="off"></label><label>Received as<select name="m2">${optHtml(L.method, 'Mobile money')}</select></label>
+  <label><span>From account <em>*</em></span><input name="from" list="tacc" autocomplete="off"></label><label>Sent by<select name="m1">${optHtml(listFor('method'), 'Bank transfer')}</select></label>
+  <label><span>To account <em>*</em></span><input name="to" list="tacc" autocomplete="off"></label><label>Received as<select name="m2">${optHtml(listFor('method'), 'Mobile money')}</select></label>
   <label><span>Amount (GHS) <em>*</em></span><input type="number" step="any" name="amt"></label><label>Entered by<input name="by" list="tby" value="${esc(P.by)}" autocomplete="off"></label>
   <label class="wide">Description<input name="desc" placeholder="e.g. Transfer from Bank to MoMo"></label><label class="wide">Transfer reference<input name="ref"></label></div>
   <datalist id="tacc">${accs.map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist><datalist id="tby">${sn.map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist>
@@ -1132,9 +1296,9 @@ function openPayroll() {
     $('#psave').disabled = !todo.length && hasBatch; return { month, todo, hasBatch };
   };
   const nm = new Date(td.getFullYear(), td.getMonth(), 1), dm = `${nm.getFullYear()}-${pad(nm.getMonth() + 1)}`;
-  dlg.innerHTML = `<form id="pf"><div class="dh"><div><h2>Prepare a month’s payroll</h2><p>Creates the batch and one salary row per active staff member, using each person’s agreed monthly salary.</p></div><span class="sp"></span><button type="button" class="btn sm" id="pclose">Close</button></div>
+  dlg.innerHTML = `<form id="pf"><div class="dh"><div><h2>Generate payroll</h2><p>Creates the month’s payroll batch and one salary row per active staff member, using each person’s agreed monthly salary.</p></div><span class="sp"></span><button type="button" class="btn sm" id="pclose">Close</button></div>
   <div class="db"><div class="fg"><label>Salary month<input type="month" id="pm" value="${dm}"></label><label>Prepared by<input id="pby" list="pbl" value="${esc(P.by)}" autocomplete="off"></label></div><datalist id="pbl">${staffNames().map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist><div id="pprev"></div><p class="err" id="perr" role="alert"></p></div>
-  <div class="df"><button class="btn pri" id="psave">Create rows</button></div></form>`;
+  <div class="df"><button class="btn pri" id="psave">Generate payroll</button></div></form>`;
   if (!dlg.open) dlg.showModal();
   let st = draw(dm);
   $('#pm').oninput = e => { if (e.target.value) st = draw(e.target.value); };
@@ -1202,6 +1366,10 @@ main.addEventListener('click', e => {
   const fl = e.target.closest('a[data-flag]'); if (fl) { ui.tf = fl.dataset.flag || ''; if (fl.getAttribute('href') === '#' + view) render(); return; }
   if (e.target.closest('#trf')) { openTransfer(); return; }
   if (e.target.closest('#prep')) { openPayroll(); return; }
+  if (e.target.closest('#bpay')) { openPayDialog(); return; }
+  const pr = e.target.closest('[data-print]'); if (pr) { printDoc(pr.dataset.print); return; }
+  const lr = e.target.closest('[data-lrem]'); if (lr) { lr.disabled = true; listChange(lr.dataset.lrem, lr.dataset.d ? [lr.dataset.d] : [], lr.dataset.v, false).then(ok => ok && toast(`Removed “${lr.dataset.v}”`)); return; }
+  const lu = e.target.closest('[data-luse]'); if (lu) { lu.disabled = true; listChange(lu.dataset.luse, [lu.dataset.d], lu.dataset.v, true).then(ok => ok && toast(`Added “${lu.dataset.v}”`)); return; }
   const tr = e.target.closest('tr[data-k]'); if (tr) openForm(tr.dataset.col, tr.dataset.k);
 });
 main.addEventListener('submit', async e => {
@@ -1209,6 +1377,16 @@ main.addEventListener('submit', async e => {
   const b = e.target.querySelector('button'); b.disabled = true;
   try { await PB_SELF.createUser({ name: $('#an').value.trim(), username: $('#au').value.trim(), role: $('#ar').value, password: $('#ap').value }); toast('Added. Give them their username and temporary password.'); await syncUsers(); render(); }
   catch (x) { $('#aerr').textContent = x.message || 'Couldn’t add them.'; b.disabled = false; }
+});
+main.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-ladd]'); if (!f) return; e.preventDefault();
+  const k = f.dataset.ladd, def = LDEF(k), name = f.v.value.trim(), divs = def.perDiv ? (f.d.value === '*' ? L.div : [f.d.value]) : [], err = f.querySelector('.err');
+  if (!name) { err.textContent = `Type the new ${def.one}.`; return; }
+  if (/^_/.test(name)) { err.textContent = 'A choice can’t start with “_”.'; return; }
+  const todo = def.perDiv ? divs.filter(d => !listFor(k, d).some(x => eq(x, name))) : (listFor(k).some(x => eq(x, name)) ? [] : ['-']);
+  if (!todo.length) { err.textContent = `“${name}” is already in this list.`; return; }
+  f.querySelector('button').disabled = true;
+  if (await listChange(k, def.perDiv ? todo : [], name, true)) toast(`Added “${name}”`); else f.querySelector('button').disabled = false;
 });
 main.addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-k]'); if (tr) openForm(tr.dataset.col, tr.dataset.k); } });
 main.addEventListener('input', e => {
@@ -1272,6 +1450,7 @@ async function setRole(id, val) {
 }
 function startData() {
   dataStarted = true;
+  db.collection('lists').onSnapshot(sn => { const d = sn.docs.find(x => x.id === 'custom'); listsDoc = d ? d.data() : null; custom = listsDoc || {}; M = null; schedule(); }, () => {});
   const timer = setTimeout(() => { if (COLS.some(c => !ready[c])) { stalled = true; $('#sync').className = 'pill bad'; $('#sync span').textContent = 'Not reachable'; schedule(); } }, 10000);
   for (const c of COLS) db.collection(c).onSnapshot(snap => {
     const m = new Map(); for (const d of snap.docs) m.set(d.id, d.data()); raw[c] = m; M = null;
