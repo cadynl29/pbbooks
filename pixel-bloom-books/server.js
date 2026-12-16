@@ -274,6 +274,13 @@ async function api(req, res, url) {
     const buf = fs.readFileSync(tmp); fs.unlinkSync(tmp);
     return send(res, 200, buf, { 'Content-Type': 'application/octet-stream', 'Content-Disposition': `attachment; filename="pixel-bloom-books-${new Date().toISOString().slice(0, 10)}.db"` });
   }
+  if (p === '/api/template' && m === 'GET') {
+    /* the company's original Excel workbook, used by Download Excel as the template it fills in */
+    const co = url.searchParams.get('co'); if (!COMPANIES.includes(co)) return fail(res, 400, 'Unknown company.');
+    if (!hasCo(user, co)) return fail(res, 403, 'Not allowed.');
+    const f = path.join(__dirname, 'templates', co + '.xlsx'); if (!fs.existsSync(f)) return fail(res, 404, 'No workbook template.');
+    return send(res, 200, fs.readFileSync(f), { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
   if (p === '/api/events' && m === 'GET') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
     res.write(': connected\n\n');
@@ -307,6 +314,7 @@ const STATIC = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/ud': ['ud.html', 'text/html; charset=utf-8'], '/ud.html': ['ud.html', 'text/html; charset=utf-8'],
   '/pb-client.js': ['pb-client.js', 'text/javascript; charset=utf-8'],
+  '/jszip.min.js': ['jszip.min.js', 'text/javascript; charset=utf-8', 1],
   '/ud-logo.webp': ['ud-logo.webp', 'image/webp', 1], '/ud-emblem.webp': ['ud-emblem.webp', 'image/webp', 1], '/ud-fav.png': ['ud-fav.png', 'image/png', 1] };
 const server = http.createServer(async (req, res) => {
   try {

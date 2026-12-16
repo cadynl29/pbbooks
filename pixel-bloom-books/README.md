@@ -9,6 +9,8 @@ This folder is the complete bookkeeping app, with its own database and its own l
 
 **Two companies, one sign-in.** The app holds the books of **Pixel Bloom** and **Ulta Dharma** (the record label, loaded from `ud-seed.json` the first time this version starts; its pages are at `/ud`). After signing in, anyone who can open both chooses which books to work on, and a button at the top switches between them. In Team & access the CEO ticks which company's books each person can open.
 
+**Download Excel gives you your own workbook.** It starts from the company's original Excel file (in `templates/`), fills in today's records and keeps every formula, dropdown, colour, table and chart; Excel recalculates it when you open it. Only signed-in people with access to that company can get the template.
+
 There's nothing to install for the app itself: it only needs Node.js 22.13 or newer, which the hosting service provides.
 
 ---
