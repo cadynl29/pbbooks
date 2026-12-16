@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Pixel Bloom Books — self-hosted server.
+ * Pixel Bloom Books — self-hosted server (Pixel Bloom and Ulta Dharma, one sign-in).
  * Needs only Node.js 22.13 or newer: no other packages to install.
  *   - SQLite database file in DATA_DIR (default ./data), one daily backup copy kept for 30 days
  *   - Username + password logins (scrypt-hashed), roles checked on the server
@@ -23,7 +23,11 @@ const { DatabaseSync } = require('node:sqlite');
 const PORT = +process.env.PORT || 3000;
 const DATA = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const PUB = path.join(__dirname, 'public');
-const BOOKS = ['txns', 'docs', 'projects', 'clients', 'staff', 'salaries', 'batches', 'accounts', 'recon', 'lists'];
+const PB_BOOKS = ['txns', 'docs', 'projects', 'clients', 'staff', 'salaries', 'batches', 'accounts', 'recon', 'lists'];
+const UD_BOOKS = ['artists', 'contracts', 'projects', 'funding', 'recoup', 'txns', 'docs', 'accounts', 'recon', 'staff', 'settings', 'lists'].map(c => 'ud.' + c);
+const BOOKS = [...PB_BOOKS, ...UD_BOOKS];
+const COMPANIES = ['pb', 'ud'];
+const coOf = col => col.startsWith('ud.') ? 'ud' : 'pb';
 const ROLES = ['ceo', 'officer', 'viewer'];
 const WRITERS = new Set(['ceo', 'officer']);
 const SESSION_DAYS = 14;
@@ -41,6 +45,8 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 `);
+/* which companies' books each person can open (NULL = both); added when Ulta Dharma joined */
+if (!db.prepare('PRAGMA table_info(users)').all().some(c => c.name === 'cos')) db.exec('ALTER TABLE users ADD COLUMN cos TEXT');
 const q = {
   colGet: db.prepare('SELECT id, data FROM docs WHERE col = ? ORDER BY id'),
   docGet: db.prepare('SELECT data FROM docs WHERE col = ? AND id = ?'),
@@ -78,6 +84,18 @@ if (!q.metaGet.get('seeded') && q.docCount.get().n === 0) {
     console.log(`Loaded ${n} records from seed.json`);
   }
   q.metaPut.run('seeded', nowIso());
+}
+/* Ulta Dharma's books are loaded once, into their own collections; Pixel Bloom's records are not touched */
+if (!q.metaGet.get('seeded_ud')) {
+  const udFile = path.join(__dirname, 'ud-seed.json'), have = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE col LIKE 'ud.%'").get().n;
+  if (!have && fs.existsSync(udFile)) {
+    const seed = JSON.parse(fs.readFileSync(udFile, 'utf8')); let n = 0;
+    db.exec('BEGIN');
+    for (const [col, docs] of Object.entries(seed)) if (UD_BOOKS.includes('ud.' + col)) for (const [id, data] of Object.entries(docs)) { q.docPut.run('ud.' + col, id, JSON.stringify(data), nowIso()); n++; }
+    db.exec('COMMIT');
+    console.log(`Loaded ${n} Ulta Dharma records from ud-seed.json`);
+  }
+  q.metaPut.run('seeded_ud', nowIso());
 }
 function ensureCeo() {
   const { CEO_NAME, CEO_USERNAME, CEO_PASSWORD, CEO_RESET_PASSWORD } = process.env;
@@ -118,9 +136,11 @@ function parsePath(p, wantDoc) {
   const col = wantDoc ? s.slice(0, -1).join('/') : s.join('/'), id = wantDoc ? s[s.length - 1] : null;
   return { col, id, seg: s };
 }
+const hasCo = (user, co) => user.role === 'ceo' || !user.cos || user.cos.split(',').includes(co);
+function parseCos(v) { if (!Array.isArray(v)) return null; const c = [...new Set(v.map(String))]; return c.length && c.every(x => COMPANIES.includes(x)) ? COMPANIES.filter(x => c.includes(x)).join(',') : null; }
 function access(user, col) {
   const s = col.split('/');
-  if (s.length === 1 && BOOKS.includes(s[0])) return { read: true, write: WRITERS.has(user.role) };
+  if (s.length === 1 && BOOKS.includes(s[0])) return hasCo(user, coOf(s[0])) ? { read: true, write: WRITERS.has(user.role) } : { read: false, write: false };
   if (s.length === 3 && s[0] === 'data' && s[1] === 'users' && s[2] === user.id) return { read: true, write: true, private: user.id };
   return { read: false, write: false };
 }
@@ -129,7 +149,7 @@ function merge(base, patch) {
   for (const [k, v] of Object.entries(patch)) out[k] = v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) ? merge(base[k], v) : v;
   return out;
 }
-const publicUser = (u, full) => ({ id: u.id, name: u.name, role: u.role, active: !!u.active, first: u.first, last: u.last, ...(full ? { username: u.username } : {}) });
+const publicUser = (u, full) => ({ id: u.id, name: u.name, role: u.role, active: !!u.active, first: u.first, last: u.last, ...(full ? { username: u.username, cos: u.cos ? u.cos.split(',') : null } : {}) });
 function cookies(req) { const o = {}; for (const part of (req.headers.cookie || '').split(';')) { const i = part.indexOf('='); if (i > 0) o[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); } return o; }
 const isHttps = req => req.headers['x-forwarded-proto'] === 'https' || !!req.socket.encrypted;
 function setCookie(req, res, val, maxAge) { res.setHeader('Set-Cookie', `pb_sid=${val}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${isHttps(req) ? '; Secure' : ''}`); }
@@ -163,7 +183,7 @@ function currentUser(req) {
 const streams = new Set();
 function broadcast(col, id, data, privateTo) {
   const msg = `data: ${JSON.stringify({ type: 'doc', col, id, data })}\n\n`;
-  for (const c of streams) if (!privateTo || c.user.id === privateTo) c.res.write(msg);
+  for (const c of streams) if (privateTo ? c.user.id === privateTo : hasCo(c.user, coOf(col))) c.res.write(msg);
 }
 function broadcastUsers() { for (const c of streams) c.res.write(`data: ${JSON.stringify({ type: 'users' })}\n\n`); }
 function kick(userId) { for (const c of [...streams]) if (c.user.id === userId) { c.res.write(`data: ${JSON.stringify({ type: 'signout' })}\n\n`); c.res.end(); streams.delete(c); } }
@@ -224,8 +244,9 @@ async function api(req, res, url) {
     if (!['officer', 'viewer'].includes(role)) return fail(res, 400, 'Choose their access.');
     const pr = pwProblem(b.password); if (pr) return fail(res, 400, 'Temporary password: ' + pr.toLowerCase());
     if (q.userByName.get(username)) return fail(res, 400, 'That username is already taken.');
+    const cos = b.cos === undefined ? COMPANIES.join(',') : parseCos(b.cos); if (!cos) return fail(res, 400, 'Tick at least one company.');
     const salt = newId(), id = newId(9);
-    db.prepare('INSERT INTO users (id, username, name, role, salt, hash, active, must_change, created) VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?)').run(id, username, name, role, salt, hashPw(b.password, salt), nowIso());
+    db.prepare('INSERT INTO users (id, username, name, role, salt, hash, active, must_change, created, cos) VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?, ?)').run(id, username, name, role, salt, hashPw(b.password, salt), nowIso(), cos);
     broadcastUsers(); return send(res, 200, { ok: true, id });
   }
   const um = p.match(/^\/api\/users\/([A-Za-z0-9_-]{1,40})$/);
@@ -235,6 +256,12 @@ async function api(req, res, url) {
     const b = await readBody(req);
     if (t.id === user.id && (b.role !== undefined || b.active !== undefined)) return fail(res, 400, 'You can’t change your own access.');
     if (b.role !== undefined) { if (!ROLES.includes(b.role) || b.role === 'ceo') return fail(res, 400, 'Choose accounts officer or view only.'); db.prepare('UPDATE users SET role = ? WHERE id = ?').run(b.role, t.id); }
+    if (b.cos !== undefined) {
+      if (t.role === 'ceo') return fail(res, 400, 'The CEO always sees both companies.');
+      const cos = parseCos(b.cos); if (!cos) return fail(res, 400, 'Tick at least one company.');
+      db.prepare('UPDATE users SET cos = ? WHERE id = ?').run(cos, t.id);
+      for (const c of streams) if (c.user.id === t.id) c.user = q.userById.get(t.id);
+    }
     if (b.name !== undefined) { const n = String(b.name).trim(); if (!n || n.length > 100) return fail(res, 400, 'Enter their full name.'); db.prepare('UPDATE users SET name = ? WHERE id = ?').run(n, t.id); }
     if (b.password !== undefined) { const pr = pwProblem(b.password); if (pr) return fail(res, 400, 'Temporary password: ' + pr.toLowerCase()); const salt = newId(); db.prepare('UPDATE users SET salt = ?, hash = ?, must_change = 1 WHERE id = ?').run(salt, hashPw(b.password, salt), t.id); q.sessDelUser.run(t.id); kick(t.id); }
     if (b.active !== undefined) { db.prepare('UPDATE users SET active = ? WHERE id = ?').run(b.active ? 1 : 0, t.id); if (!b.active) { q.sessDelUser.run(t.id); kick(t.id); } }
@@ -276,14 +303,18 @@ async function api(req, res, url) {
   return fail(res, 404, 'Not found.');
 }
 
-const STATIC = { '/': ['index.html', 'text/html; charset=utf-8'], '/index.html': ['index.html', 'text/html; charset=utf-8'], '/pb-client.js': ['pb-client.js', 'text/javascript; charset=utf-8'] };
+const STATIC = {
+  '/': ['index.html', 'text/html; charset=utf-8'], '/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/ud': ['ud.html', 'text/html; charset=utf-8'], '/ud.html': ['ud.html', 'text/html; charset=utf-8'],
+  '/pb-client.js': ['pb-client.js', 'text/javascript; charset=utf-8'],
+  '/ud-logo.webp': ['ud-logo.webp', 'image/webp', 1], '/ud-emblem.webp': ['ud-emblem.webp', 'image/webp', 1], '/ud-fav.png': ['ud-fav.png', 'image/png', 1] };
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/healthz') return send(res, 200, 'ok', { 'Content-Type': 'text/plain' });
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     const s = STATIC[url.pathname];
-    if (s && req.method === 'GET') return send(res, 200, fs.readFileSync(path.join(PUB, s[0])), { 'Content-Type': s[1] });
+    if (s && req.method === 'GET') return send(res, 200, fs.readFileSync(path.join(PUB, s[0])), { 'Content-Type': s[1], ...(s[2] ? { 'Cache-Control': 'public, max-age=86400' } : {}) });
     return fail(res, 404, 'Not found.');
   } catch (e) {
     if (e && (e.code === 413 || e.code === 400)) return fail(res, e.code, e.code === 413 ? 'Too large.' : 'Bad request.');
