@@ -190,7 +190,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <header class="top"><div class="wrap">
   <div class="brand">
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="2" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="2" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="26" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="14" y="26" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2ea893"/></svg>
-    <div><b>Pixel Bloom Books</b><small>Marketing Agency &amp; Media Studio · GHS</small></div>
+    <div><b>Pixel Bloom Books</b><small>Marketing Agency &amp; Media Production · GHS</small></div>
   </div>
   <div class="period">
     <label>Report year<select id="pYear"></select></label>
@@ -658,12 +658,14 @@ V.payroll = () => {
   const due = emp.reduce((a, s) => a + (+s.due || 0), 0), paid = emp.reduce((a, s) => a + (+X.salaries.get(s._k).paid || 0), 0);
   const xs = r => X.salaries.get(r._k);
   const owe = emp.reduce((a, s) => a + (+xs(s).out > 0 ? +xs(s).out : 0), 0);
-  return `<h1>Payroll</h1><p class="sub">Each month: generate the salary list, print it for signing, then record the payments once the money has gone out.</p>
+  const paidAny = emp.some(s => +xs(s).paid > 0);
+  return `<h1>Payroll</h1><p class="sub">Each month: generate the salary list, print the unpaid payroll for approval, record the payments, then print the paid payroll.</p>
   <div class="steps3">
     <div><b>1. Generate</b><p>Create a month’s salary list from the staff register, using each person’s agreed salary.</p>${ro() ? '' : '<button class="btn" id="prep">Generate payroll</button>'}</div>
-    <div><b>2. Print</b><p>Print the payroll sheet for signing and a payslip for each person.${SELF ? '' : ' Here the page downloads as a file: open it and it prints.'}</p><span class="row"><button class="btn" data-print="sheet"${emp.length ? '' : ' disabled'}>Print payroll sheet</button><button class="btn" data-print="slips"${emp.length ? '' : ' disabled'}>Print payslips</button></span></div>
-    <div><b>3. Pay</b><p>Record everyone’s salary payment in one go. Each one is linked to their salary record.</p>${ro() ? '' : `<button class="btn pri" id="bpay"${owe > 0 ? '' : ' disabled'}>Record salary payments</button>`}</div>
-  </div>
+    <div><b>2. Before paying</b><p>Print the unpaid payroll for approval: who is paid, how much, and to which account.</p><button class="btn" data-print="unpaid"${owe > 0 ? '' : ' disabled'}>Print unpaid payroll</button></div>
+    <div><b>3. Pay</b><p>Once the money has gone out, record everyone’s salary payment in one go.</p>${ro() ? '' : `<button class="btn pri" id="bpay"${owe > 0 ? '' : ' disabled'}>Record salary payments</button>`}</div>
+    <div><b>4. After paying</b><p>Print the paid payroll for your records, and a payslip for each person.</p><span class="row"><button class="btn" data-print="paid"${paidAny ? '' : ' disabled'}>Print paid payroll</button><button class="btn" data-print="slips"${emp.length ? '' : ' disabled'}>Print payslips</button></span></div>
+  </div>${SELF ? '' : '<p class="note" style="margin-top:-16px">Here each printout downloads as a file: open it and it prints.</p>'}
   <div class="tools row"><label class="sr" for="pBatch">Payroll month</label><select id="pBatch" aria-label="Payroll batch">${ids.map(i => `<option${i === P.batch ? ' selected' : ''}>${esc(i)}</option>`).join('')}</select></div>
   <div class="kpis">${[['Salary due', due], ['Paid', paid], ['Outstanding', due - paid]].map(([l, v]) => `<div class="kpi"><span>${l}</span><b class="${l === 'Outstanding' && v > 0 ? 'neg' : ''}">${cedi(Math.round(v * 100) / 100)}</b><small>${esc(P.batch)}</small></div>`).join('')}<div class="kpi"><span>Status</span><b style="font-size:24px">${bx ? chip(bx.status) : chip('No batch row')}</b><small>${bx ? 'Prepared by ' + esc(b.prep || '—') + ' · approved by ' + esc(b.appr || '—') : 'Add this month to the batch register below'}</small></div></div>
   <h2>Employee breakdown</h2>
@@ -730,7 +732,7 @@ V.guide = () => `<h1>How to keep the books</h1><p class="sub">The rules from the
   <dt>Every change is recorded</dt><dd>Activity lists who added, edited or deleted what, and when, with the old and new values. Deleted records can be restored.</dd>
   <dt>All formulas carried over</dt><dd>Record checks, outstanding balances, payment status, salary tracking, payroll batch totals, account balances and reconciliation differences calculate exactly as in the workbook.</dd>
   <dt>Shortcuts</dt><dd>Record a transfer writes both the Transfer out and Transfer in rows. Generate payroll creates the batch and one salary row per active staff member. Open an invoice or a salary row to record a payment against it.</dd>
-  <dt>Payroll printing</dt><dd>On the Payroll tab: generate the month, print the payroll sheet and payslips, then record everyone’s payment in one go.</dd>
+  <dt>Payroll printing</dt><dd>On the Payroll tab: generate the month, print the unpaid payroll for approval, record everyone’s payment in one go, then print the paid payroll and payslips.</dd>
   <dt>Your own categories</dt><dd>The Categories tab lets you add categories, project and client services, departments and payment methods. You can also click “+ New” beside those dropdowns while filling in a form.</dd>
   <dt>Excel copy</dt><dd>Download Excel (top of the page) saves the current books as a workbook, one sheet per register.</dd></dl></section>
   <section class="section"><h2>Workbook guide</h2><dl class="guide">${GUIDE.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`;
@@ -1004,55 +1006,92 @@ V.lists = () => {
 };
 
 /* ---------- payroll: print and pay ---------- */
-const PRINT_CSS = `#printArea{font:10px/1.3 Arial,Helvetica,sans-serif;color:#000}
-#printArea h1{font-size:18px;margin:0 0 2px;letter-spacing:0}#printArea .co{font-size:10px;font-weight:700;letter-spacing:.04em}
-#printArea .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
-#printArea .meta{text-align:right;font-size:10px}
-#printArea table{width:100%;border-collapse:collapse}
-#printArea th,#printArea td{border:1px solid #777;padding:3px 4px;text-align:left;vertical-align:top}
-#printArea th{background:#eee;font-size:9.5px}#printArea td.m,#printArea th.m{text-align:right;white-space:nowrap}
-#printArea tr.tot td{font-weight:700;border-top:2px solid #000}#printArea thead{display:table-header-group}#printArea tr{page-break-inside:avoid}
-#printArea .sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}#printArea .sig div{border-top:1px solid #000;padding-top:4px;margin-top:26px}
-#printArea .slip{height:132mm;box-sizing:border-box;padding:4mm 0;border-bottom:1px dashed #999;page-break-inside:avoid;overflow:hidden}
-#printArea .slip:nth-child(2n){page-break-after:always;border-bottom:0}
-#printArea .grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 24px;margin:8px 0}
-#printArea .note{font-size:9px;color:#444;margin-top:6px}`;
+const PRINT_LOGO = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="2" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="2" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="26" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="14" y="26" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2ea893"/></svg>';
+const PRINT_CSS = `#printArea{font:10.5px/1.35 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color:#1c1424;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea *{box-sizing:border-box}
+#printArea .pband{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#2b1638;color:#fff;border-radius:10px;padding:14px 18px}
+#printArea .brand{display:flex;gap:11px;align-items:center}
+#printArea .brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.05em}
+#printArea .brand span{display:block;font-size:10px;color:#d9cdea;margin-top:1px}
+#printArea .ttl{text-align:right}
+#printArea .pill{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#c9b3ea;color:#2b1638;border-radius:99px;padding:2px 9px}
+#printArea .ttl b{display:block;font-size:20px;font-weight:800;margin-top:4px;line-height:1.1}
+#printArea .ttl small{display:block;font-size:9.5px;color:#d9cdea;margin-top:2px}
+#printArea .sumry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+#printArea .sumry>div{background:#f5f0fb;border-radius:8px;padding:8px 11px}
+#printArea .sumry span{display:block;font-size:9px;color:#655a71}
+#printArea .sumry b{display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap}
+#printArea .stamp{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 8px;margin-top:3px}
+#printArea .stamp.ok{background:#dff2ec;color:#0f6f5c}#printArea .stamp.due{background:#fff0d6;color:#8f5400}
+#printArea table.ptab{width:100%;border-collapse:separate;border-spacing:0}
+#printArea .ptab th{background:#2b1638;color:#fff;font-size:9px;font-weight:700;text-align:left;padding:7px 8px}
+#printArea .ptab th:first-child{border-radius:6px 0 0 6px}#printArea .ptab th:last-child{border-radius:0 6px 6px 0}
+#printArea .ptab td{padding:6px 8px;border-bottom:1px solid #e6dfee;vertical-align:middle}
+#printArea .ptab tbody tr:nth-child(even) td{background:#faf7fd}
+#printArea .ptab .m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#printArea .ptab .n{color:#776b84;width:22px}#printArea .ptab .nw{white-space:nowrap}
+#printArea .ptab b{font-weight:700}#printArea .ptab small{display:block;color:#776b84;font-size:8.5px;margin-top:1px}
+#printArea .ptab .none{color:#a99fb5}
+#printArea .ptab tr.tot td{background:#efe7f9!important;font-weight:800;font-size:11.5px;border-bottom:0;border-top:2px solid #2b1638}
+#printArea thead{display:table-header-group}#printArea tr{page-break-inside:avoid;break-inside:avoid}
+#printArea .pnote{margin:10px 0 0;font-size:9.5px;color:#4a4055;background:#faf7fd;border-left:3px solid #c9b3ea;padding:6px 10px;border-radius:0 6px 6px 0}
+#printArea .sigs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:30px;break-inside:avoid}
+#printArea .sigs .lbl{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a4bb2}
+#printArea .sigs .nm{font-size:12px;font-weight:700;margin:3px 0 30px;min-height:16px}
+#printArea .sigs .ln{border-top:1px solid #1c1424;padding-top:3px;font-size:9px;color:#655a71}
+#printArea .pfoot{margin-top:22px;padding-top:6px;border-top:1px solid #e6dfee;font-size:8.5px;color:#776b84;display:flex;justify-content:space-between;gap:12px}
+#printArea .slip{height:131mm;padding:2mm 0 4mm;border-bottom:1px dashed #c9b3ea;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+#printArea .slip:nth-child(2n){page-break-after:always;break-after:page;border-bottom:0;padding-top:6mm}
+#printArea .slip .pband{padding:10px 14px}#printArea .slip .ttl b{font-size:16px}
+#printArea .kv{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;margin:10px 2px 10px}
+#printArea .kv span{color:#776b84;display:inline-block;min-width:74px}
+#printArea .slip .sigs{margin-top:18px}#printArea .slip .sigs .nm{margin-bottom:18px}`;
 function payrollData(bid) {
-  const X = model(), tx = list('txns'), staff = list('staff');
-  const rows = list('salaries').filter(s => X.salaries.get(s._k).batch === bid).map(s => ({ s, x: X.salaries.get(s._k), st: staff.find(z => eq(z.id, s.staff)) || {}, pays: tx.filter(t => eq(t.sal, s.id) && eq(t.type, 'Expense') && eq(t.cat, 'Salaries')).sort((a, b) => (a.date || '').localeCompare(b.date || '')) }));
+  const X = model(), staff = list('staff');
+  const rows = list('salaries').filter(s => X.salaries.get(s._k).batch === bid).map(s => ({ s, x: X.salaries.get(s._k), st: staff.find(z => eq(z.id, s.staff)) || {} }));
   const b = list('batches').find(z => X.batchOf(z.month) === bid), m = (b && b.month) || (rows[0] && rows[0].s.month) || '';
   return { rows, b, period: m ? `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}` : bid };
 }
-function sheetHtml(bid) {
-  const { rows, b, period } = payrollData(bid), sum = f => r2(rows.reduce((a, o) => a + (+f(o) || 0), 0));
-  const gen = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  return `<div class="head"><div><div class="co">PIXEL BLOOM LTD · MARKETING AGENCY &amp; MEDIA STUDIO</div><h1>Payroll: ${esc(period)}</h1></div><div class="meta">Batch ${esc(bid)}<br>${rows.length} employee${rows.length === 1 ? '' : 's'} · amounts in GHS<br>Printed ${esc(gen)}</div></div>
-  <table><thead><tr><th>#</th><th>Staff ID</th><th>Name</th><th>Role</th><th>Pay by</th><th>Bank / MoMo</th><th>Account no.</th><th class="m">Salary due</th><th class="m">Paid</th><th class="m">Outstanding</th><th>Date paid</th><th style="width:13%">Signature</th></tr></thead><tbody>
-  ${rows.map((o, i) => `<tr><td>${i + 1}</td><td>${esc(o.s.staff)}</td><td>${esc(o.x.name)}</td><td>${esc(o.st.role || '')}</td><td>${esc(o.x.method)}</td><td>${esc(o.x.provider)}</td><td>${esc(o.x.acctno)}</td><td class="m">${money(+o.s.due || 0)}</td><td class="m">${money(+o.x.paid || 0)}</td><td class="m">${money(+o.x.out || 0)}</td><td>${esc(fdate(o.x.latest))}</td><td></td></tr>`).join('')}
-  <tr class="tot"><td colspan="7">Total</td><td class="m">${money(sum(o => o.s.due))}</td><td class="m">${money(sum(o => o.x.paid))}</td><td class="m">${money(sum(o => o.x.out))}</td><td colspan="2"></td></tr></tbody></table>
-  ${b && b.notes ? `<p class="note">Notes: ${esc(b.notes)}</p>` : ''}
-  <div class="sig"><div>Prepared by: ${esc((b && b.prep) || '')}<br>Signature and date</div><div>Approved by: ${esc((b && b.appr) || '')}<br>Signature and date</div></div>`;
+const payTo = o => { const p = o.x.provider, m = o.x.method; return p || m ? `<b>${esc(p || m)}</b>${p && m ? `<small>${esc(m)}</small>` : ''}` : '<span class="none">Not set</span>'; };
+const who2 = o => `<b>${esc(o.x.name)}</b><small>${esc(o.st.role || '')}</small>`;
+const band = (kind, period, sub) => `<header class="pband"><div class="brand">${PRINT_LOGO}<div><b>PIXEL BLOOM LTD</b><span>Marketing Agency &amp; Media Production</span></div></div><div class="ttl"><span class="pill">${esc(kind)}</span><b>${esc(period)}</b><small>${esc(sub)}</small></div></header>`;
+const sigs = b => `<section class="sigs"><div><div class="lbl">Prepared by</div><div class="nm">${esc((b && b.prep) || '')}</div><div class="ln">Signature</div></div><div><div class="lbl">Approved by</div><div class="nm">${esc((b && b.appr) || '')}</div><div class="ln">Signature</div></div></section>`;
+function payrollHtml(bid, kind) {
+  const { rows: all, b, period } = payrollData(bid), paid = kind === 'paid', g = v => +v || 0;
+  const rows = all.filter(o => paid ? g(o.x.paid) > 0 : g(o.x.out) > 0);
+  const tDue = r2(all.reduce((a, o) => a + g(o.s.due), 0)), tPaid = r2(all.reduce((a, o) => a + g(o.x.paid), 0)), tOut = r2(all.reduce((a, o) => a + Math.max(0, g(o.x.out)), 0));
+  const tRows = r2(rows.reduce((a, o) => a + (paid ? g(o.x.paid) : g(o.x.out)), 0));
+  const status = paid ? (tOut > 0 ? ['Part paid', 'due'] : ['Paid in full', 'ok']) : (tPaid > 0 ? ['Balance due', 'due'] : ['Awaiting payment', 'due']);
+  const head = paid ? '<th class="n">No.</th><th>Employee</th><th>Staff ID</th><th>Paid to</th><th>Account no.</th><th class="m">Salary</th><th class="m">Amount paid</th><th class="m">Balance</th>' : '<th class="n">No.</th><th>Employee</th><th>Staff ID</th><th>Pay to</th><th>Account no.</th><th class="m">Amount to pay (GHS)</th>';
+  const body = rows.map((o, i) => `<tr><td class="n">${i + 1}</td><td>${who2(o)}</td><td class="nw">${esc(o.s.staff)}</td><td class="nw">${payTo(o)}</td><td class="nw">${o.x.acctno ? esc(o.x.acctno) : '<span class="none">Not set</span>'}</td>${paid ? `<td class="m">${money(g(o.s.due))}</td><td class="m">${money(g(o.x.paid))}</td><td class="m">${money(Math.max(0, g(o.x.out)))}</td>` : `<td class="m">${money(g(o.x.out))}</td>`}</tr>`).join('');
+  const tot = paid ? `<tr class="tot"><td></td><td colspan="4">Total</td><td class="m">${money(r2(rows.reduce((a, o) => a + g(o.s.due), 0)))}</td><td class="m">${money(tRows)}</td><td class="m">${money(r2(rows.reduce((a, o) => a + Math.max(0, g(o.x.out)), 0)))}</td></tr>` : `<tr class="tot"><td></td><td colspan="4">Total to pay</td><td class="m">GHS ${money(tRows)}</td></tr>`;
+  return `${band(paid ? 'Paid payroll' : 'Unpaid payroll', period, `Batch ${bid}`)}
+  <section class="sumry"><div><span>${paid ? 'Employees paid' : 'Employees to pay'}</span><b>${rows.length}</b></div><div><span>${paid ? 'Total paid' : 'Total to pay'}</span><b>GHS ${money(tRows)}</b></div><div><span>${paid ? 'Still to pay' : 'Payroll total'}</span><b>GHS ${money(paid ? tOut : tDue)}</b></div><div><span>Status</span><b><span class="stamp ${status[1]}">${status[0]}</span></b></div></section>
+  <table class="ptab"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>
+  ${b && b.notes ? `<p class="pnote">${esc(b.notes)}</p>` : ''}
+  ${sigs(b)}
+  <footer class="pfoot"><span>Pixel Bloom Ltd · ${paid ? 'Paid' : 'Unpaid'} payroll · ${esc(period)}</span><span>Confidential: contains staff payment details</span></footer>`;
 }
 function slipsHtml(bid) {
-  const { rows, period } = payrollData(bid);
-  return rows.map(o => `<div class="slip"><div class="head"><div><div class="co">PIXEL BLOOM LTD</div><h1>Payslip: ${esc(period)}</h1></div><div class="meta">${esc(o.s.id)}<br>Batch ${esc(bid)}</div></div>
-  <div class="grid"><div><b>Name:</b> ${esc(o.x.name)}</div><div><b>Staff ID:</b> ${esc(o.s.staff)}</div><div><b>Role:</b> ${esc(o.st.role || '')}</div><div><b>Department:</b> ${esc(o.st.dept || '')}</div><div><b>Paid by:</b> ${esc([o.x.method, o.x.provider].filter(Boolean).join(' · '))}</div><div><b>Account no.:</b> ${esc(o.x.acctno)}</div></div>
-  <table><tbody><tr><td>Salary for ${esc(period)}</td><td class="m">GHS ${money(+o.s.due || 0)}</td></tr>
-  ${o.pays.map(t => `<tr><td>Paid on ${esc(fdate(t.date))}${t.ref ? ' · ref ' + esc(String(t.ref).slice(0, 60)) : ''}</td><td class="m">GHS ${money(+t.amt || 0)}</td></tr>`).join('') || '<tr><td>No payment recorded yet</td><td class="m">—</td></tr>'}
-  <tr class="tot"><td>Still to pay</td><td class="m">GHS ${money(+o.x.out || 0)}</td></tr></tbody></table>
-  <p class="note">Deductions such as SSNIT and PAYE are not recorded in these books.</p>
-  <div class="sig"><div>Employee signature and date</div><div>Authorised by</div></div></div>`).join('');
+  const { rows, b, period } = payrollData(bid), g = v => +v || 0;
+  return rows.map(o => `<div class="slip">${band('Payslip', period, o.s.id)}
+  <div class="kv"><div><span>Employee</span> <b>${esc(o.x.name)}</b></div><div><span>Staff ID</span> ${esc(o.s.staff)}</div><div><span>Role</span> ${esc(o.st.role || '')}</div><div><span>Department</span> ${esc(o.st.dept || '')}</div><div><span>Paid to</span> ${esc([o.x.provider, o.x.method].filter(Boolean).join(' · ') || 'Not set')}</div><div><span>Account no.</span> ${esc(o.x.acctno || 'Not set')}</div></div>
+  <table class="ptab"><thead><tr><th>Description</th><th class="m">Amount (GHS)</th></tr></thead><tbody>
+  <tr><td>Salary for ${esc(period)}</td><td class="m">${money(g(o.s.due))}</td></tr><tr><td>Amount paid</td><td class="m">${money(g(o.x.paid))}</td></tr>
+  <tr class="tot"><td>${g(o.x.out) > 0 ? 'Balance still to pay' : 'Balance'}</td><td class="m">${money(Math.max(0, g(o.x.out)))}</td></tr></tbody></table>
+  ${sigs(b)}</div>`).join('');
 }
 function printDoc(kind) {
   const bid = P.batch; if (!bid) { toast('Generate a payroll first.'); return; }
-  const inner = kind === 'slips' ? slipsHtml(bid) : sheetHtml(bid), land = kind !== 'slips', title = `${kind === 'slips' ? 'Payslips' : 'Payroll'} ${bid}`;
+  const inner = kind === 'slips' ? slipsHtml(bid) : payrollHtml(bid, kind);
+  const title = `${kind === 'slips' ? 'Payslips' : kind === 'paid' ? 'Paid payroll' : 'Unpaid payroll'} ${bid}`, page = '@page{size:A4 portrait;margin:12mm}';
   if (SELF) {
     let pa = $('#printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); const st = document.createElement('style'); st.textContent = PRINT_CSS; document.head.appendChild(st); }
-    pa.innerHTML = inner; $('#pageSize').textContent = `@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:12mm}`;
+    pa.innerHTML = inner; $('#pageSize').textContent = page;
     const t0 = document.title; document.title = title; window.print(); document.title = t0; return;
   }
   if (!dl) { toast('Printing isn’t available in this view.'); return; }
-  const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:12mm}body{margin:0}${PRINT_CSS}</style></head><body><div id="printArea">${inner}</div><script>window.onload=function(){window.print()}<\/script></body></html>`;
+  const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet"><style>${page}body{margin:0}${PRINT_CSS}</style></head><body><div id="printArea">${inner}</div><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`;
   dl.save({ filename: `${title}.html`, data: doc }).then(() => toast('Saved. Open the file and it prints.')).catch(e => { if (!e || e.code !== 'declined') toast('Couldn’t save the file.'); });
 }
 function openPayDialog() {
@@ -1321,7 +1360,7 @@ async function exportXlsx() {
     const dt = s => bl(s) || typeof s !== 'string' || s.length < 10 ? (s ?? '') : new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
     const add = (name, head, rows) => { const ws = XL.utils.aoa_to_sheet([head, ...rows], { cellDates: true, dateNF: 'dd-mmm-yyyy' }); ws['!cols'] = head.map(h => ({ wch: Math.max(12, Math.min(40, h.length + 2)) })); XL.utils.book_append_sheet(wb, ws, name); };
     const d = X.dash;
-    add('Dashboard', ['PIXEL BLOOM | MARKETING AGENCY & MEDIA STUDIO', ''], [['Report year', +P.year], ['Report start', dt(P.start)], ['Report end', dt(P.end)], ['Division', P.div], [], ['Income received', d.inc], ['Expenses paid', d.exp], ['Operating cash surplus', d.surplus], ['Transfer in', d.tin], ['Transfer out', d.tout], ['Net cash movement', d.net], ['Client balances due at report end', d.cliDue], ['Supplier balances due at report end', d.supDue], ['Overdue client balances', d.cliOver], ['Overdue supplier balances', d.supOver], ['Company funding received', d.fund], [], ['Month', 'Income received', 'Expenses paid', 'Cash surplus'], ...X.monthly.map((m, i) => [MONTHS[i], m.inc, m.exp, m.surplus])]);
+    add('Dashboard', ['PIXEL BLOOM LTD | MARKETING AGENCY & MEDIA PRODUCTION', ''], [['Report year', +P.year], ['Report start', dt(P.start)], ['Report end', dt(P.end)], ['Division', P.div], [], ['Income received', d.inc], ['Expenses paid', d.exp], ['Operating cash surplus', d.surplus], ['Transfer in', d.tin], ['Transfer out', d.tout], ['Net cash movement', d.net], ['Client balances due at report end', d.cliDue], ['Supplier balances due at report end', d.supDue], ['Overdue client balances', d.cliOver], ['Overdue supplier balances', d.supOver], ['Company funding received', d.fund], [], ['Month', 'Income received', 'Expenses paid', 'Cash surplus'], ...X.monthly.map((m, i) => [MONTHS[i], m.inc, m.exp, m.surplus])]);
     add('Transactions', ['Transaction ID / Request No.', 'Date', 'Division', 'Type', 'Category', 'Client / Supplier', 'Project / Campaign / Job ID', 'Description', 'Invoice / Bill ID', 'Amount (GHS)', 'Account', 'Payment method', 'Receipt reference', 'Entered by', 'Expense classification', 'Record check', 'Outstanding balance (GHS)', 'Payment status', 'Salary Payment ID', 'Salary Staff ID', 'Payroll Batch ID'], list('txns').map(t => { const x = X.txns.get(t._k); return [t.id, dt(t.date), t.div, t.type, t.cat, t.party, t.proj, t.desc, t.inv, t.amt, t.acct, t.method, t.ref, t.by, t.cls, x.check, x.out, x.status, t.sal, x.staffId, x.batch]; }));
     add('Invoices and Bills', ['Document ID', 'Division', 'Document type', 'Client / Supplier', 'Project / Campaign / Job ID', 'Issue date', 'Due date', 'Description', 'Total due (GHS)', 'Settled (GHS)', 'Outstanding (GHS)', 'Status', 'Days overdue', 'Record check'], list('docs').map(r => { const x = X.docs.get(r._k); return [r.id, r.div, r.kind, r.party, r.proj, dt(r.issue), dt(r.due), r.desc, r.total, x.settled, x.out, x.status, x.days, x.check]; }));
     add('Projects and Jobs', ['Project / Job ID', 'Division', 'Client ID', 'Client name', 'Project / Campaign / Job title', 'Service', 'Start date', 'Target date (optional)', 'Status', 'Budget (GHS)', 'Income received (GHS)', 'Expenses paid (GHS)', 'Cash surplus (GHS)', 'Budget remaining (GHS)', 'Notes', 'Record check'], list('projects').map(r => { const x = X.projects.get(r._k); return [r.id, r.div, r.client, x.clientName, r.title, r.service, dt(r.start), dt(r.target), r.status, r.budget, x.inc, x.exp, x.surplus, x.left, r.notes, x.check]; }));
