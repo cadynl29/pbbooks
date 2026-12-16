@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulta Dharma Books</title>
+<link rel="icon" href="ud-fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, exact ledger for a creative company; newspaper-desk clarity, nothing decorative
+   IDEA: the bound accounts book: ruled lines, right-aligned figures, a double rule under every total
+   PICTURE: the headline cash figures and the monthly money-in / money-out chart, live from the books
+   COLOUR and TYPE: Pixel Bloom plum band, the workbook's lilac input fields, teal for money in, violet for money out, coral only for trouble; Schibsted Grotesk with tabular figures
+   LAYOUT: plum header with the report period, one tab per workbook sheet, each tab a full-width page of figures then its ledger */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121110);--ink:light-dark(#1d1b18,#f1ece2);--mute:light-dark(#69635a,#b0a898);--line:light-dark(#e7e2d9,#2c2925);
+--soft:light-dark(#f6f4f0,#1b1916);--field:light-dark(#f4f1eb,#201d1a);--fline:light-dark(#d9d3c8,#3f3a33);
+--band:#141210;--bandink:#f3efe7;--lilac:#d9d3c8;--inc:light-dark(#0e8f7b,#2ea893);--exp:light-dark(#b5651d,#cf7a3a);--brand:light-dark(#1d1b18,#e9e3d6);--onbrand:light-dark(#fff,#141210);--logotext:light-dark(#6a6a6a,#efe6ec);
+--bad:light-dark(#c4263a,#ff7076);--badbg:light-dark(#fdecee,#3b1a21);--warn:light-dark(#8f5400,#f2b75e);--warnbg:light-dark(#fff3dd,#33260f);
+--good:light-dark(#0f6f5c,#55cfae);--goodbg:light-dark(#e3f4ef,#11302a);--focus:light-dark(#1d1b18,#e9e3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--band);color:var(--bandink)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font-size:13px;opacity:.75}
+.brand .lg{height:40px;width:auto;aspect-ratio:2123/814;display:block;flex:none;--lt:#fff}
+.brand .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.28);margin:2px 4px}
+@media(max-width:600px){.brand .lg{height:32px}.brand b{font-size:18px}}
+.period{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.period label{display:grid;font-size:13px;gap:2px;color:#d8d0c3}
+.period select,.period input{background:#2a2622;border:1px solid #4a443d;color:#fff;border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px;color-scheme:dark}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;background:#2a2622;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#8f877b}.pill.live i{background:#4cd9b4}.pill.bad i{background:#ff7076}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:none;padding:12px 12px 10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--brand)}
+.tabs a em{font-style:normal;font-size:12px;background:var(--bad);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px}
+main.wrap{padding-top:36px;padding-bottom:64px}
+.top .btn{background:#2a2622;border-color:#4a443d;color:#fff}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{margin-left:auto}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--fline);background:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.btn.danger{color:var(--bad);border-color:currentColor}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.tools{margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--fline);background:var(--field);border-radius:10px;padding:8px 12px;font-size:16px}
+.tools input[type=search]{flex:1 1 220px}.tools select{flex:0 1 auto}
+@media(max-width:600px){.tools select{flex:1 1 140px}}
+details>summary{cursor:pointer;font-size:22px;font-weight:700;margin:0 0 12px;list-style-position:outside}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:3px solid var(--ink);margin:8px 0 28px}
+.kpi{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
+.kpi span{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.kpi b{display:block;font-size:clamp(22px,3.4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi small{color:var(--mute);font-size:13px}
+.neg{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;margin-bottom:32px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-bottom:32px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
+.ledger{width:100%;border-collapse:collapse;font-size:15px}
+.ledger th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;cursor:pointer;user-select:none}
+.ledger td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.ledger td.m,.ledger th.m{text-align:right;white-space:nowrap}
+.ledger td.d{white-space:nowrap}
+.ledger tbody tr{cursor:pointer}.ledger tbody tr:hover{background:var(--soft)}
+.ledger tfoot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.ledger .clip{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll{overflow-x:auto}
+.scroll .ledger{min-width:760px}
+.chip{display:inline-flex;gap:4px;align-items:center;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.chip.good{background:var(--goodbg);color:var(--good)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+.att{list-style:none;padding:0;margin:0;border-top:3px solid var(--ink)}
+.att li{border-bottom:1px solid var(--line)}
+.att a{display:flex;gap:10px;padding:10px 0;color:inherit;text-decoration:none}
+.att a:hover b{text-decoration:underline}
+.att .ic{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.att .critical .ic{background:var(--badbg);color:var(--bad)}.att .warning .ic{background:var(--warnbg);color:var(--warn)}
+.att small{display:block;color:var(--mute);font-size:14px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.bar div{grid-column:1/-1;height:10px;background:var(--soft);border-radius:0 4px 4px 0}
+.bar div i{display:block;height:100%;background:var(--exp);border-radius:0 4px 4px 0}
+.lines{margin:0;border-top:3px solid var(--ink)}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lines dt{color:var(--mute)}.lines dd{margin:0;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:6px 0}
+.sum{font-size:14px;color:var(--mute);margin:0 0 8px}
+.empty{padding:32px;text-align:center;color:var(--mute);border:1px dashed var(--fline);border-radius:12px}
+.banner{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:15px}
+.section{margin-top:40px}
+dialog{overflow:auto;border:0;border-radius:16px;padding:0;width:min(860px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 24px 64px rgba(20,18,16,.35)}
+dialog::backdrop{background:rgba(20,18,16,.55)}
+.dh{position:sticky;top:0;background:var(--bg);display:flex;gap:12px;align-items:start;padding:18px 22px 12px;border-bottom:1px solid var(--line);z-index:1}
+.dh h2{margin:0}.dh p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.db{padding:16px 22px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.fg label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fg .wide{grid-column:1/-1}
+.fg input,.fg select,.fg textarea{width:100%;min-height:44px;font-size:16px;border:1px solid var(--fline);background:var(--field);border-radius:10px;padding:9px 12px;font-weight:400}
+.fg textarea{min-height:64px;resize:vertical}
+.fg .miss input,.fg .miss select{border-color:var(--bad)}
+.fg em{font-style:normal;color:var(--bad)}
+.calc{display:flex;flex-wrap:wrap;gap:8px 20px;background:var(--soft);border-radius:12px;padding:12px 14px;margin:16px 0}
+.calc div{font-size:13px;color:var(--mute)}.calc b{display:block;font-size:15px;color:var(--ink)}
+.hist{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.hist li{padding:6px 0;border-bottom:1px solid var(--line)}
+.hist small{color:var(--mute)}
+.df{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 18px;border-top:1px solid var(--line)}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.feed{list-style:none;padding:0;margin:0}
+.feed li{display:grid;grid-template-columns:minmax(72px,auto) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed time{color:var(--mute);font-size:14px}
+.feed .new{background:linear-gradient(90deg,var(--warnbg),transparent 60%)}
+.feed a{color:inherit;font-weight:600}
+.feed .ch{display:block;color:var(--mute);font-size:14px}
+.day{font-size:14px;font-weight:700;color:var(--mute);margin:20px 0 4px}
+.guide dt{font-weight:700;margin-top:14px}.guide dd{margin:2px 0 0}
+.mask{letter-spacing:.04em}
+[hidden]{display:none!important}
+body.gated{background:var(--band)}
+body.gated main.wrap{padding-top:clamp(24px,6vh,72px)}
+.gate{display:grid;place-items:center}
+.gate .card{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(28px,5vw,44px);width:min(540px,100%);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gate h1{font-size:clamp(28px,4vw,38px);margin-top:20px}
+.gate .lgc{height:56px;width:auto;aspect-ratio:2123/814;display:block;--lt:var(--logotext)}
+.gate .card>p{font-size:17px}
+.gate .big{width:100%;min-height:52px;font-size:17px;margin:8px 0 16px}
+.gate .who{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.hello{font-size:17px;color:var(--mute);margin:0 0 6px}
+h1.ceo{font-size:clamp(28px,3.6vw,40px);max-width:26ch}
+.lead{font-size:clamp(18px,2vw,20px);line-height:1.45;max-width:62ch;margin:0 0 28px}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:3px solid var(--ink);margin:0 0 36px}
+.health a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 10px;align-content:start;padding:14px 16px 16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.health a:hover b{text-decoration:underline}
+.health .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.health .good .ic{background:var(--goodbg);color:var(--good)}.health .warn .ic{background:var(--warnbg);color:var(--warn)}.health .bad .ic{background:var(--badbg);color:var(--bad)}
+.health b{align-self:center;font-size:15px}
+.health p{grid-column:2;margin:0;font-size:15px;line-height:1.45}
+.health small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.qs{margin:0;padding-left:24px;border-top:3px solid var(--ink)}.qs li{padding:10px 0 10px 4px;border-bottom:1px solid var(--line)}
+.lines dt small{display:block;font-size:13px}
+.lines dd.plain{font-weight:500;color:var(--mute);font-size:14px}
+.bar small{font-weight:500;color:var(--mute)}
+.bar div i.inc{background:var(--inc)}
+.pendbox{background:var(--warnbg);border-radius:14px;padding:18px 20px;margin-bottom:28px}
+.req{padding:8px 0}.req p{margin:0 0 8px}
+.steps li{margin-bottom:8px}
+.banner a{color:inherit;font-weight:700}
+.plainrows tbody tr{cursor:default}.plainrows tbody tr:hover{background:none}
+.ledger select{min-height:40px;border:1px solid var(--fline);background:var(--field);border-radius:8px;padding:6px 8px;font-size:15px}
+.gloss summary{font-size:22px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:0 0 28px}
+.steps3>div{background:var(--soft);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.steps3 b{font-size:17px}.steps3 p{margin:0;font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.chips .chip{font-weight:500}
+.chip.mine{background:var(--goodbg);color:var(--good);font-weight:600}
+.chip .x{border:0;background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 4px;min-height:24px}
+.addl{margin:8px 0 12px}.addl input,.addl select{min-height:44px;border:1px solid var(--fline);background:var(--field);border-radius:10px;padding:8px 12px;font-size:16px}.addl input{flex:1 1 220px}
+.linkbtn{border:0;background:none;color:var(--brand);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 4px;min-height:24px}
+.addrow{display:flex;gap:6px;margin-top:6px}.addrow input{flex:1}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bpamt{width:120px;min-height:40px;border:1px solid var(--fline);background:var(--field);border-radius:8px;padding:6px 8px;text-align:right;font-size:15px}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}html,body{background:#fff!important}}
+.fg.one{grid-template-columns:minmax(0,1fr);margin:16px 0 4px}
+.addbox{background:var(--soft)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.addbox .note b{word-break:break-all}
+@media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}dialog{width:100vw;max-height:100vh;height:100vh;border-radius:0}.ledger{font-size:14px}.period label{flex:1 1 40%}.period select,.period input{width:100%}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.dual{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gate .dual .lgc{height:48px}.dual .udl{height:72px;width:auto}
+.udl{display:block;width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .udl{filter:invert(1)}}
+:root[data-theme=dark] .udl{filter:invert(1)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:20px 0 4px}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;min-height:168px;font:inherit;color:inherit}
+.pick button:hover,.pick button:focus-visible{border-color:var(--brand)}
+.pick .lgc{height:44px;width:auto}.pick .udl{height:76px}
+.pick b{font-size:19px}.pick small{color:var(--mute);font-size:14px}
+.cochk{display:inline-flex;align-items:center;gap:6px;margin-right:12px;white-space:nowrap;font-size:15px}.cochk input{width:18px;height:18px}
+fieldset.cos{border:0;padding:0;margin:4px 0 12px}fieldset.cos legend{font-size:14px;font-weight:600;margin-bottom:6px}
+.brand .lgu{height:48px;width:auto;display:block;flex:none;filter:invert(1)}
+@media(max-width:600px){.brand .lgu{height:38px}}
+.arhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 16px;border-top:3px solid var(--ink);padding-top:18px}
+.arhead h2{font-size:28px;margin:0}.arhead .note{margin:4px 0 0}
+.grid2.tight{gap:18px}.grid2.tight>div{min-width:0}
+small.blk{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.pctw{display:flex;align-items:center;gap:6px}.pctw input{flex:1;min-width:0}.pctw i{font-style:normal;color:var(--mute)}
+.plainrows tr[data-k]{cursor:pointer}
+</style>
+<style id="pageSize"></style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="pbLogo" viewBox="0 0 2123 814"><path fill="#844F75" d="M206 0H608V407L405 615H206V407H0V202ZM0 615H206V814H0Z"/><path style="fill:var(--lt,#6a6a6a)" d="M1243.2 814.2C1235.9 813.6 1229.4 812.8 1223.8 811.7C1203.7 807.8 1186.1 800 1169.9 787.9C1162.6 782.4 1151 771.2 1145.5 764.4C1138 755.1 1132.1 745.4 1127.8 735.2C1121.7 721.2 1118.6 707.6 1117.5 690.5C1116.6 677.7 1117.6 663.7 1120.3 650.8C1123 637.7 1129.4 622 1136.4 610.9C1145 597.2 1156.9 584.3 1170.2 574.3C1177.4 568.9 1183.6 565.1 1192.2 560.9C1204 555.3 1215.7 551.7 1230.2 549.4C1236.5 548.4 1239 548.2 1253.2 548.2C1270.4 548.2 1274.1 548.6 1286.5 551.3C1299.8 554.2 1315.8 560.8 1327.1 567.9C1340.9 576.6 1354.1 588.8 1364 601.9C1375 616.5 1382.9 634.1 1386.5 652C1388.5 662 1389.2 668.9 1389.2 681C1389.2 695.9 1388.2 704.1 1385 717.1C1379.1 740.6 1365.4 762.9 1346.2 780C1339.1 786.3 1332.5 791.2 1324.8 795.8C1307.3 806.3 1288 812.2 1265.3 814C1259.4 814.5 1248.1 814.6 1243.2 814.2ZM1542.2 814.2C1534.9 813.6 1528.4 812.8 1522.8 811.7C1502.7 807.8 1485.1 800 1468.9 787.9C1461.6 782.4 1450 771.2 1444.5 764.4C1437 755.1 1431.1 745.4 1426.8 735.2C1420.7 721.2 1417.6 707.6 1416.5 690.5C1415.6 677.7 1416.6 663.7 1419.3 650.8C1422 637.7 1428.4 622 1435.4 610.9C1444 597.2 1455.9 584.3 1469.2 574.3C1476.4 568.9 1482.6 565.1 1491.2 560.9C1503 555.3 1514.7 551.7 1529.2 549.4C1535.5 548.4 1538 548.2 1552.2 548.2C1569.4 548.2 1573.1 548.6 1585.5 551.3C1598.8 554.2 1614.8 560.8 1626.1 567.9C1639.9 576.6 1653.1 588.8 1663 601.9C1674 616.5 1681.9 634.1 1685.5 652C1687.5 662 1688.2 668.9 1688.2 681C1688.2 695.9 1687.2 704.1 1684 717.1C1678.1 740.6 1664.4 762.9 1645.2 780C1638.1 786.3 1631.5 791.2 1623.8 795.8C1606.3 806.3 1587 812.2 1564.3 814C1558.4 814.5 1547.1 814.6 1542.2 814.2ZM717 633.7L717 458L798.1 458.1L879.2 458.3L884.5 459.2C892 460.5 902.1 463.1 907.5 465.3C923.1 471.4 936.6 481 946.8 493.1C956.4 504.6 962.6 517.3 965.5 531.2C966 534 966.7 539.4 967 543.3C968.3 560 964.9 576.8 957.4 589.8C953.9 595.9 950.1 600.9 945 606C937.2 613.7 927.8 620 916.9 624.7C911.2 627.1 902.3 630.1 897.8 631C896.3 631.3 895 631.7 895 631.9C895 632.1 897.6 632.7 900.9 633.2C918.4 635.8 933.9 641.4 946.2 649.7C952.9 654.2 958.5 659 963.1 664.3C974.5 677.4 980.5 691.9 982.1 710.3C982.5 715.9 982.5 719.1 982.1 724.8C981 738.1 978.6 747 973.2 757.8C971.5 761.3 968.6 766.3 966.8 768.8C958.6 780.1 947.2 790.1 934.5 796.9C925.8 801.6 912.6 805.9 901.5 807.7C898.9 808.1 893.8 808.7 890.3 809C886.3 809.3 852.7 809.5 800.4 809.5L717 809.5L717 633.7ZM1025.1 623.6L1025.2 437.8L1051.6 437.6L1078 437.5L1078 623.5L1078 809.5L1051.5 809.5L1025 809.5L1025.1 623.6ZM1727.5 681.2L1727.5 553L1754 553L1780.5 553L1780.6 583.9L1780.8 614.8L1782.4 610.2C1784.4 604.5 1789.6 594 1792.9 588.6C1802.2 573.7 1815.3 561.5 1829.2 555C1839.6 550.1 1849.6 548 1862.2 548C1874.5 548 1884.4 549.8 1894.3 554C1909.6 560.4 1924.4 573.4 1933.9 589.1C1938.2 596.2 1943 606.9 1945.5 614.9C1946.1 617 1946.6 618.5 1946.7 618.4C1946.8 618.3 1947.8 615.8 1948.8 612.7C1952.4 601.7 1957.5 591.7 1963.6 583.4C1970.4 574.2 1978.4 566.5 1987.4 560.6C1992.8 557.1 2000.5 553.5 2006.8 551.6C2014.9 549 2022.3 548 2032.2 548C2044.8 548 2053.5 549.5 2063.8 553.5C2074.1 557.6 2083.3 563.9 2092 572.8C2094.9 575.8 2098.7 580.2 2100.4 582.5C2112.7 599 2120 619.3 2122 642.8C2122.3 646.6 2122.5 678.2 2122.5 729.1L2122.5 809.5L2096.3 809.5L2070 809.5L2069.9 731.6L2069.7 653.8L2068.6 648.2C2066.5 637.4 2063.3 629.3 2057.7 620.9C2054 615.4 2047.8 608.8 2043 605.4C2033.8 598.9 2024.5 596 2012.8 596C2003.6 596 1996.1 597.5 1988.5 600.7C1982.2 603.4 1976.3 607.5 1971 612.9C1961.1 622.9 1955.2 634.4 1952.4 649.2L1951.3 654.8L1951.1 732.1L1951 809.5L1924.7 809.5L1898.5 809.5L1898.5 733.9C1898.5 685.4 1898.3 656.6 1898 653.8C1897.2 647.4 1896.2 642.5 1894.2 636.7C1892.2 630.4 1890 626.1 1886 620.1C1880.3 611.6 1870.8 603.4 1862.5 599.9C1856.3 597.3 1851.9 596.4 1844 596.2C1838.7 596 1835.4 596.1 1831.9 596.7C1817.8 599 1806.1 605.5 1797.1 616C1789.3 625.2 1784.7 634.6 1781.9 647.4L1780.8 652.2L1780.6 730.9L1780.5 809.5L1754 809.5L1727.5 809.5L1727.5 681.2ZM1269 764.5C1275.7 763.3 1284.7 760.4 1290.3 757.6C1308.3 748.6 1323.3 731.5 1329.9 712.8C1333.7 702.3 1335 694 1335 681.2C1335 671.4 1334.3 664.9 1332.3 657.1C1328.4 641.9 1320.7 628.8 1309.1 617.9C1303.5 612.7 1298 608.7 1291.8 605.5C1286 602.4 1280.4 600.3 1273.8 598.7C1265.7 596.8 1259.8 596.3 1250.1 596.7C1240.1 597 1234.5 598 1226.3 600.7C1215.8 604.2 1206.7 609.8 1197.8 618.1C1188.7 626.6 1181.2 637.8 1176.8 649.3C1174.8 654.5 1172.7 663.5 1172 669.6C1171.1 677.4 1171.6 692.7 1173 699.7C1175.9 714.4 1182.1 727.2 1191.7 738.1C1198.4 745.8 1206.6 752.3 1215 756.7C1217.9 758.2 1221.8 760 1223.7 760.7C1230.1 763.1 1238.8 765 1247 765.7C1251.5 766.1 1263.4 765.4 1269 764.5ZM1568 764.5C1574.7 763.3 1583.7 760.4 1589.3 757.6C1607.3 748.6 1622.3 731.5 1628.9 712.8C1632.7 702.3 1634 694 1634 681.2C1634 671.4 1633.3 664.9 1631.3 657.1C1627.4 641.9 1619.7 628.8 1608.1 617.9C1602.5 612.7 1597 608.7 1590.8 605.5C1585 602.4 1579.4 600.3 1572.8 598.7C1564.7 596.8 1558.8 596.3 1549.1 596.7C1539.1 597 1533.5 598 1525.3 600.7C1514.8 604.2 1505.7 609.8 1496.8 618.1C1487.7 626.6 1480.2 637.8 1475.8 649.3C1473.8 654.5 1471.7 663.5 1471 669.6C1470.1 677.4 1470.6 692.7 1472 699.7C1474.9 714.4 1481.1 727.2 1490.7 738.1C1497.4 745.8 1505.6 752.3 1514 756.7C1516.9 758.2 1520.8 760 1522.7 760.7C1529.1 763.1 1537.8 765 1546 765.7C1550.5 766.1 1562.4 765.4 1568 764.5ZM884 760.1C886.6 759.5 890.4 758.5 892.4 757.8C904.9 753.5 915.8 743.9 921.5 732.2C922.9 729.5 924.5 725.3 925.1 723C926.1 719.2 926.2 717.6 926.2 709C926.2 700.3 926.1 698.8 925.1 695C922.8 686.8 919 680.1 913.3 674.1C905.5 665.9 895.6 660.6 883.2 658.2L878.8 657.3L825.1 657.1L771.5 657L771.5 709.3L771.5 761.6L825.4 761.4L879.2 761.2L884 760.1ZM870 609.3C872.6 608.9 876.4 608.1 878.5 607.5C883.2 606.2 889.4 603.3 893.5 600.5C897.7 597.7 903 592.6 906 588.5C909.2 584.2 912.6 577 914.1 571.5C915.1 567.8 915.2 566.1 915.2 557.8C915.2 549.4 915.1 547.7 914.1 544C910.3 530 901 518.7 887.8 512.1C882.5 509.5 876.8 507.7 870.4 506.8C865.9 506.1 858.2 506 818.3 506L771.5 506L771.5 558L771.5 610L818.4 610C857 610 866.1 609.9 870 609.3ZM1462.4 376.5C1434 374.4 1409.6 365.2 1388.2 348.7C1382.1 343.9 1373.8 335.9 1368.1 329.2C1359 318.7 1350.5 304.2 1345.7 291.2C1343.4 284.9 1340.4 273 1339.2 265.2C1338.4 260.4 1338.3 256.3 1338.3 243.8C1338.3 227.3 1338.6 223.2 1341.2 211.5C1343.3 202.3 1347.5 190.4 1351.6 182.3C1356.2 173.1 1364.1 161.8 1371.9 153.2C1385.6 138.1 1404 125.5 1422.2 118.8C1432.5 114.9 1444.7 112.2 1456.9 111C1464.5 110.3 1479.4 110.4 1487.8 111.3C1500.2 112.6 1512 115.3 1522.2 119.3C1527.9 121.6 1537.4 126.3 1541.9 129.1C1550.9 134.8 1558.2 140.6 1565.9 148.5C1576.2 158.9 1584.5 170.5 1590.9 183.5C1594.7 191.1 1598.5 201.3 1600.5 209.3C1602.1 215.9 1603.4 225 1604 233.9C1604.4 240.2 1604.4 244.7 1604 251.5C1603.7 256.6 1603.3 260.9 1603.1 261.1C1602.9 261.3 1555 261.6 1496.6 261.6L1390.6 261.8L1392.2 268.2C1393.2 271.8 1394.6 276.5 1395.5 278.6C1401.8 294.6 1412 307.4 1426 316.9C1434.5 322.8 1445.3 327.3 1455.7 329.5C1466.4 331.7 1479.9 332 1490.2 330.3C1502.5 328.2 1513.5 323.8 1523.6 316.9C1534.7 309.3 1543.2 299.9 1550.9 286.5C1551.2 286 1555.6 287.7 1573.2 295.5C1585.2 300.8 1595 305.3 1595 305.5C1595 306 1590 314.3 1587.5 318C1578.8 330.9 1569.1 341.1 1556.6 350.4C1537.4 364.7 1517.3 372.7 1492.6 375.7C1484.9 376.7 1469.9 377.1 1462.4 376.5ZM715.5 196.2L715.5 20.5L793.4 20.6L871.2 20.8L876.9 21.7C886.3 23.1 894.3 24.9 901.5 27.3C909.1 29.8 919.2 34.5 925.5 38.4C942.9 49.3 957.5 65.2 966 82.8C969.5 89.9 971.6 95.7 973.5 103.6C975.7 112.5 976.6 120.9 976.6 131.8C976.6 147.6 974.6 159.3 969.4 172.8C964.7 184.9 957.7 195.6 948 205.7C945.4 208.4 941.2 212.3 938.8 214.4C929.8 221.9 917.4 229.1 906.3 233.2C895.9 237.1 883.4 239.9 871.2 241C868 241.3 846.5 241.5 818.4 241.5L771 241.5L771 306.8L771 372L743.2 372L715.5 372L715.5 196.2ZM1004 243.8L1004 115.5L1030.2 115.5L1056.5 115.5L1056.5 243.8L1056.5 372L1030.2 372L1004 372L1004 243.8ZM1084.4 371.3C1084.6 370.9 1105.8 342.5 1131.5 308C1157.2 273.6 1178.3 245.3 1178.4 245.1C1178.5 244.8 1157.5 215.9 1131.7 180.7C1106 145.5 1084.7 116.5 1084.4 116.1C1084 115.6 1090.4 115.5 1116.4 115.5L1148.9 115.5L1180.1 161.2C1197.2 186.4 1211.5 206.9 1211.7 206.8C1212 206.7 1226.5 186.2 1244 161.2L1275.8 115.8L1306.5 115.6C1324.7 115.5 1337 115.7 1336.9 115.9C1336.8 116.2 1315.7 144.7 1290 179.2C1264.3 213.8 1243.3 242.5 1243.3 242.9C1243.3 243.4 1264.3 272.3 1290 307.3C1315.6 342.2 1336.9 371 1337.1 371.4C1337.5 371.9 1331.1 372 1305.4 372L1273.2 372L1241.5 326C1224.1 300.7 1209.7 280.1 1209.5 280.2C1209.3 280.4 1194.8 301 1177.2 326.2L1145.2 372L1114.6 372C1088.6 372 1084 371.9 1084.4 371.3ZM1644.5 186.2L1644.5 0.5L1670.8 0.5L1697 0.5L1697 186.2L1697 372L1670.8 372L1644.5 372L1644.5 186.2ZM1549.8 218.6C1549 214.8 1546.3 207.1 1543.7 201.5C1537.3 188.1 1527.8 177 1515.5 168.7C1507.2 163.2 1497.5 159.3 1486.8 157.2C1483.3 156.5 1479.7 156.3 1471.5 156.3C1463.3 156.3 1459.6 156.5 1456 157.1C1450 158.3 1440.8 161.3 1435.7 163.9C1427.5 168 1418.5 174.9 1412.3 181.9C1406.4 188.5 1402.4 194.6 1398.7 202.3C1396.5 206.9 1392.5 218 1392.5 219.6L1392.5 220.5L1471.3 220.5L1550.1 220.5L1549.8 218.6ZM867.9 191.2C874.7 190.2 881.5 188 887.6 184.9C893.4 181.9 898 178.5 902.8 173.7C909.2 167.3 913.7 160.1 916.5 151.6C918.6 145.2 919.5 139.4 919.5 131.3C919.5 120.4 917.7 112 913.7 103.8C907.6 91.1 896.3 80.5 883.2 75C878.3 73 871.6 71.3 865.8 70.6C862.8 70.2 845.8 70 816.1 70L771 70L771 131L771 192L816.8 192C855.9 192 863.4 191.9 867.9 191.2ZM1025.2 73.5C1018 72.4 1012.2 69.3 1006.7 63.8C1003.7 60.8 1002.2 58.7 1000.8 56C998 50.2 997.3 46.8 997.6 39.8C997.8 34.5 998 33.3 999.4 29.8C1002.2 22.7 1008.1 16.2 1015.1 12.5C1023.9 7.8 1036.7 7.9 1045.7 12.6C1050.1 14.9 1056.8 21.8 1059.1 26.2C1061.3 30.5 1061.9 32.5 1062.5 37.7C1063.5 45.7 1061.2 54.3 1056.5 60.6C1052.2 66.3 1046.7 70.3 1040.4 72.2C1036.1 73.6 1029.3 74.2 1025.2 73.5Z"/></symbol></svg>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <img class="lgu" src="ud-emblem.webp" alt="" width="212" height="132">
+    <span class="sep" aria-hidden="true"></span>
+    <div><b>Ulta Dharma Books</b><small>Record label · GHS</small></div>
+  </div>
+  <div class="period">
+    <label>Report year<select id="pYear"></select></label>
+  </div>
+  <div class="row"><span class="pill" id="me" hidden></span><span class="pill" id="sync"><i></i><span>Connecting</span></span><button class="btn sm" id="switch" hidden></button><button class="btn sm" id="xlsx" hidden>Download Excel</button><button class="btn sm" id="pw" hidden>Change password</button><button class="btn sm" id="out" hidden>Sign out</button></div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main"><p class="sub">Opening the books…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="pb-client.js"></script>
+<script id="calc">
+/* Ulta Dharma Books: every formula from the Ulta Dharma workbook, ported one for one.
+   D: { artists, contracts, projects, funding, docs, txns, accounts, recon, staff, recoup, settings } (arrays of records with _k)
+   S: { year, artist (Dashboard selection), crArtist (Company Report), arArtist (Artist Report), asat (Account Balance date) } */
+function UDCalc(D, S) {
+  const lc = s => (s == null ? '' : String(s)).toLowerCase().trim();
+  const bl = v => v === '' || v == null;
+  const eq = (a, b) => !bl(a) && !bl(b) && lc(a) === lc(b);
+  const num = v => typeof v === 'number' && isFinite(v);
+  const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const r2 = x => Math.round((x + Number.EPSILON * Math.sign(x)) * 100) / 100;
+  const nextDay = d => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); };
+  const countIn = (arr, f, v) => bl(v) ? 0 : arr.filter(r => eq(r[f], v)).length;
+  const findIn = (arr, f, v) => bl(v) ? undefined : arr.find(r => eq(r[f], v));
+  const startsReview = v => typeof v === 'string' && /^review/i.test(v);
+
+  const A = D.artists || [], C = D.contracts || [], PR = D.projects || [], FU = D.funding || [], DO = D.docs || [], T = D.txns || [];
+  const AC = D.accounts || [], RE = D.recon || [], ST = D.staff || [], RC = D.recoup || [];
+  const set = (D.settings || []).find(s => s._k === 'main') || (D.settings || [])[0] || {};
+  const LSH = num(set.lshare) ? set.lshare : 0.7, ASH = num(set.ashare) ? set.ashare : 0.3;
+  const year = +S.year || 2026, start = `${year}-01-01`, end = `${year}-12-31`, endN = nextDay(end);
+
+  /* ---- Artists name lookups (Artist Contracts!C, Projects!C, Funding!C) ---- */
+  const artistName = id => bl(id) ? '' : (countIn(A, 'id', id) === 1 ? findIn(A, 'id', id).name : 'Check artist ID');
+
+  /* ---- Transactions!F: Artist / Client / Payee ---- */
+  const fundingNameByK = new Map(FU.map(f => [f._k, artistName(f.artist)]));
+  const party = t => {
+    if (eq(t.type, 'Money given to artists')) {
+      if (bl(t.link)) return '';
+      if (countIn(FU, 'id', t.link) === 1) { const f = findIn(FU, 'id', t.link); return fundingNameByK.get(f._k); }
+      return 'Check funding ID';
+    }
+    return bl(t.payee) ? '' : t.payee;
+  };
+  const TX = T.map(t => ({ t, party: party(t) }));
+  /* ---- Company Report!P: the artist each transaction belongs to ---- */
+  for (const o of TX) {
+    const t = o.t;
+    if (bl(t.id)) { o.aid = ''; continue; }
+    const p = !bl(t.proj) && countIn(PR, 'id', t.proj) === 1 ? findIn(PR, 'id', t.proj) : null;
+    if (p && !bl(p.artist) && countIn(A, 'id', p.artist) === 1) { o.aid = p.artist; continue; }
+    if (!bl(o.party) && countIn(A, 'name', o.party) === 1) { o.aid = findIn(A, 'name', o.party).id; continue; }
+    o.aid = '';
+  }
+  /* SUMIFS over Transactions. Criteria: type, date window [from, to), plus a filter */
+  const sumT = (type, from, to, f) => { let s = 0; for (const o of TX) { const t = o.t; if (!eq(t.type, type) || !num(t.amt) || !isDate(t.date)) continue; if (from && t.date < from) continue; if (to && t.date >= to) continue; if (f && !f(o)) continue; s += t.amt; } return s; };
+
+  /* ---- Artists ---- */
+  const artists = new Map();
+  for (const r of A) {
+    const any = ['id', 'name', 'legal', 'phone', 'email', 'manager', 'joined', 'status', 'notes'].some(f => !bl(r[f]));
+    const check = !any ? '' : (bl(r.id) || bl(r.name)) ? 'Enter artist ID and name' : countIn(A, 'id', r.id) > 1 ? 'Duplicate artist ID' : countIn(A, 'name', r.name) > 1 ? 'Duplicate stage name' : 'OK';
+    const ok = check === 'OK', byName = o => eq(o.party, r.name);
+    artists.set(r._k, ok ? {
+      inc: sumT('Income', null, endN, byName), given: sumT('Money given to artists', null, endN, byName),
+      payouts: sumT('Expense', null, endN, o => byName(o) && eq(o.t.cat, 'Artist settlements')), unpaid: 0, check } : { inc: '', given: '', payouts: '', unpaid: '', check });
+  }
+
+  /* ---- Artist Projects ---- */
+  const projects = new Map();
+  for (const r of PR) {
+    const any = ['id', 'artist', 'title', 'type', 'start', 'target', 'status', 'budget'].some(f => !bl(r[f]));
+    const check = !any ? '' : (bl(r.id) || bl(r.artist) || bl(r.title) || bl(r.type) || bl(r.status)) ? 'Complete project details' : countIn(PR, 'id', r.id) > 1 ? 'Duplicate project ID' : countIn(A, 'id', r.artist) !== 1 ? 'Check artist ID' : 'OK';
+    const x = { name: artistName(r.artist), check, inc: '', sup: '', given: '', surplus: '', left: '' };
+    if (check === 'OK') {
+      const byP = o => eq(o.t.proj, r.id);
+      x.inc = sumT('Income', null, endN, byP); x.sup = sumT('Expense', null, endN, byP); x.given = sumT('Money given to artists', null, endN, byP);
+      x.surplus = x.inc - x.sup - x.given; x.left = bl(r.budget) ? '' : (num(r.budget) ? r.budget : 0) - x.sup - x.given;
+    }
+    projects.set(r._k, x);
+  }
+
+  /* ---- Artist Funding ---- */
+  const funding = new Map();
+  for (const r of FU) {
+    const name = artistName(r.artist);
+    const any = ['id', 'artist', 'proj', 'purpose', 'date', 'amt', 'notes'].some(f => !bl(r[f]));
+    const check = !any ? '' : (bl(r.id) || bl(r.artist) || bl(r.proj) || bl(r.date) || bl(r.amt)) ? 'Complete funding details' : countIn(FU, 'id', r.id) > 1 ? 'Duplicate funding ID' : countIn(A, 'id', r.artist) !== 1 ? 'Check artist ID' : !(num(r.amt) && r.amt > 0) ? 'Use positive approval' : 'OK';
+    const paid = bl(r.id) ? '' : sumT('Money given to artists', null, endN, o => eq(o.t.link, r.id) && eq(o.party, name) && eq(o.t.proj, r.proj));
+    const out = check !== 'OK' ? '' : (r.date > end ? 0 : r.amt - paid);
+    const status = check === '' ? '' : check !== 'OK' ? 'Incomplete' : r.date > end ? 'Not yet approved' : out < 0 ? 'Overpaid' : out === 0 ? 'Paid' : paid > 0 ? 'Partially paid' : 'Unpaid';
+    funding.set(r._k, { name, paid, out, status, check });
+  }
+  for (const r of A) { const x = artists.get(r._k); if (x.check === 'OK') { let s = 0; for (const f of FU) if (eq(f.artist, r.id) && num(funding.get(f._k).out)) s += funding.get(f._k).out; x.unpaid = s; } }
+
+  /* ---- Invoices and Bills ---- */
+  const docs = new Map();
+  for (const r of DO) {
+    const paid = bl(r.id) ? '' : (eq(r.kind, 'Client invoice') ? sumT('Income', null, endN, o => eq(o.t.link, r.id)) : 0) + (eq(r.kind, 'Supplier bill') ? sumT('Expense', null, endN, o => eq(o.t.link, r.id)) : 0);
+    const out = (bl(r.id) || bl(r.total) || bl(r.issue)) ? '' : r.issue > end ? 0 : (num(r.total) ? r.total : 0) - paid;
+    const any = ['id', 'kind', 'party', 'proj', 'issue', 'due', 'desc', 'total'].some(f => !bl(r[f]));
+    const incomplete = bl(r.id) || bl(r.kind) || bl(r.party) || bl(r.issue) || bl(r.due) || bl(r.total);
+    const status = !any ? '' : incomplete ? 'Incomplete' : r.issue > end ? 'Not yet issued' : out < 0 ? 'Overpaid' : out === 0 ? 'Paid' : paid > 0 ? 'Partially paid' : 'Unpaid';
+    const days = (bl(r.id) || bl(r.issue) || bl(r.due) || bl(r.total)) ? '' : out > 0 ? Math.max(0, Math.round((Date.parse(end) - Date.parse(r.due)) / 864e5)) : 0;
+    const check = !any ? '' : incomplete ? 'Complete document details' : countIn(DO, 'id', r.id) > 1 ? 'Duplicate document ID' : (r.due < r.issue || !(num(r.total) && r.total > 0)) ? 'Check date or amount' : 'OK';
+    docs.set(r._k, { paid, out, status, days, check });
+  }
+
+  /* ---- Transactions: record check and linked document / funding ---- */
+  const txns = new Map();
+  for (const o of TX) {
+    const t = o.t, any = ['id', 'date', 'type', 'link', 'cat', 'proj', 'desc', 'amt', 'acct', 'method', 'by', 'notes'].some(f => !bl(t[f])) || !bl(o.party);
+    const check = !any ? '' : (bl(t.id) || bl(t.date) || bl(t.type) || bl(t.cat) || bl(o.party) || bl(t.amt) || bl(t.acct)) ? 'Complete payment details' : countIn(T, 'id', t.id) > 1 ? 'Duplicate transaction ID' : !(num(t.amt) && t.amt > 0) ? 'Use positive amount' : 'OK';
+    let docPaid = '', docOut = '', status = '';
+    const gift = eq(t.type, 'Money given to artists');
+    if (!bl(t.link)) {
+      if (gift) { if (countIn(FU, 'id', t.link) === 1) { const fx = funding.get(findIn(FU, 'id', t.link)._k); docPaid = fx.paid; docOut = fx.out; } }
+      else if (countIn(DO, 'id', t.link) === 1) {
+        const d = findIn(DO, 'id', t.link), dx = docs.get(d._k);
+        if ((eq(t.type, 'Income') && eq(d.kind, 'Client invoice')) || (eq(t.type, 'Expense') && eq(d.kind, 'Supplier bill'))) { if (dx.status !== 'Incomplete') { docPaid = dx.paid; docOut = dx.out; } }
+      }
+    }
+    if (any) {
+      if (bl(t.link)) status = 'Not linked';
+      else if (gift) status = countIn(FU, 'id', t.link) !== 1 ? 'Check funding ID' : funding.get(findIn(FU, 'id', t.link)._k).status;
+      else { const n = countIn(DO, 'id', t.link); if (n === 0) status = 'Document not found'; else if (n > 1) status = 'Duplicate document ID'; else { const d = findIn(DO, 'id', t.link); status = (eq(t.type, 'Income') && eq(d.kind, 'Client invoice')) || (eq(t.type, 'Expense') && eq(d.kind, 'Supplier bill')) ? docs.get(d._k).status : 'Check payment type'; } }
+    }
+    txns.set(t._k, { party: o.party, artistId: o.aid, check, docPaid, docOut, status });
+  }
+
+  /* ---- Artist Contracts ---- */
+  const contracts = new Map();
+  for (const r of C) {
+    const any = ['id', 'artist', 'type', 'start', 'end', 'signing', 'signed', 'basis', 'ashare', 'lshare', 'advance', 'notes'].some(f => !bl(r[f]));
+    const check = !any ? '' : (bl(r.id) || bl(r.artist) || bl(r.type) || bl(r.signing)) ? 'Complete agreement' : countIn(C, 'id', r.id) > 1 ? 'Duplicate contract ID' : countIn(A, 'id', r.artist) !== 1 ? 'Check artist ID' : eq(r.signing, 'Cancelled') ? 'Cancelled' : !eq(r.signing, 'Signed') ? 'Not signed' : (bl(r.start) || bl(r.signed)) ? 'Enter start and signed date' : (!bl(r.end) && r.end < r.start) ? 'Check dates' : r.start > end ? 'Starts later' : bl(r.end) ? 'No end date' : r.end < end ? 'Ended' : 'Within contract dates';
+    contracts.set(r._k, { name: artistName(r.artist), check });
+  }
+
+  /* ---- Company Report, first pass: income, costs, latest signed contract, basis and royalty (columns C-I, T-Z) ---- */
+  const cr = new Map(), crRows = [];
+  for (const a of A) {
+    if (bl(a.id)) continue;
+    const id = a.id, byA = o => eq(o.aid, id), inP = (ty, f) => sumT(ty, start, endN, o => byA(o) && (!f || f(o)));
+    const c = inP('Income'), d = inP('Money given to artists');
+    const e = inP('Expense', o => !eq(o.t.cat, 'Artist settlements') && !eq(o.t.cat, 'Equipment purchases'));
+    const f = inP('Expense', o => eq(o.t.cat, 'Artist settlements')), g = d + e;
+    const signed = C.filter(k => eq(k.artist, id) && eq(k.signing, 'Signed') && isDate(k.start) && k.start <= end);
+    const Tm = signed.reduce((m, k) => k.start > m ? k.start : m, '');
+    const same = Tm ? signed.filter(k => k.start === Tm) : [];
+    const k = same.length === 1 ? same[0] : null;   /* Excel's U: 0 unless exactly one signed contract has the latest start */
+    const H = !k || bl(k.ashare) ? '' : k.ashare, X = !k || bl(k.lshare) ? '' : k.lshare, V = !k || bl(k.basis) ? '' : k.basis, W = !k || bl(k.notes) ? '' : String(k.notes), Y = !k || bl(k.end) ? '' : k.end;
+    let Z;
+    if (!k) Z = 'No signed contract';
+    else if (!num(H) || !num(X) || H < 0 || H > 1 || X < 0 || X > 1 || Math.abs(H + X - 1) > 0.00001) Z = 'Review share percentages';
+    else if (!bl(Y) && Y < end) Z = 'Review ended contract';
+    else if (sumT('Income', start, endN, o => byA(o) && o.t.date < Tm) > 0) Z = 'Review earlier income';
+    else if (eq(V, 'Gross revenue')) Z = 'Gross revenue';
+    else if (eq(V, 'Net revenue') || eq(V, 'Net revenue after agreed costs')) Z = 'Net after project costs';
+    else if (eq(V, 'Other - see Notes') && /label takes 70% of revenue first/i.test(W) && /remaining 30%/i.test(W) && ((Math.abs(H - 0.09) < 0.00001 && Math.abs(X - 0.91) < 0.00001) || (Math.abs(H - 0.3) < 0.00001 && Math.abs(X - 0.7) < 0.00001))) Z = 'Two-stage: 9% of gross';
+    else Z = 'Review revenue basis';
+    const I = c === 0 ? 0 : Z === 'Two-stage: 9% of gross' ? r2(Math.max(0, c) * 0.09) : Z === 'Gross revenue' ? r2(Math.max(0, c) * H) : Z === 'Net after project costs' ? r2(Math.max(0, c - g) * H) : '';
+    const row = { id, name: a.name, inc: c, given: d, other: e, roy: f, costs: g, share: H, calc: I, basis: Z, contract: k, cStart: Tm, lshare: X, cEnd: Y, rawBasis: V };
+    cr.set(lc(id), row); crRows.push(row);
+  }
+  const selRow = id => bl(id) ? undefined : cr.get(lc(id));
+
+  /* ---- Artist Recoupment ---- */
+  const recoup = new Map();
+  const incFor = (aid, from, to) => sumT('Income', from, to, o => eq(o.aid, aid));
+  const rcRows = RC.map(r => {
+    const valid = !bl(r.artist) && !bl(r.start) && num(r.invest);
+    const O = valid ? r2(incFor(r.artist, r.start, endN) * ASH) : '', Pv = valid ? r2(incFor(r.artist, r.start, start) * ASH) : '';
+    const E = num(O) ? Math.max(0, O) : '', F = num(E) ? Math.min(Math.max(0, r.invest), E) : '', G = num(F) ? Math.max(0, r.invest - F) : '', H = num(E) ? Math.max(0, E - F) : '';
+    const I = bl(r.artist) ? '' : (isDate(r.start) ? sumT('Expense', r.start, endN, o => eq(o.t.cat, 'Artist settlements') && eq(o.aid, r.artist)) : 0);
+    const J = num(H) ? Math.max(0, H - I) : '';
+    const K = num(E) ? F - Math.min(Math.max(0, r.invest), Math.max(0, Pv)) : '', L = num(E) ? Math.max(0, E - Math.max(0, Pv) - K) : '';
+    const a = bl(r.artist) ? null : findIn(A, 'id', r.artist);
+    return { r, name: bl(r.artist) ? '' : (a ? a.name : 'Check Artist ID'), O, P: Pv, earned: E, recouped: F, left: G, entitle: H, paid: I, payable: J, recThis: K, netThis: L };
+  });
+  function recCheck(o) {
+    const r = o.r;
+    if (bl(r.artist) && bl(r.start) && bl(r.invest) && bl(r.notes)) return '';
+    if (bl(r.artist) || bl(r.start) || !num(r.invest)) return 'Complete arrangement';
+    if (countIn(A, 'id', r.artist) !== 1 || countIn(RC, 'artist', r.artist) !== 1) return 'Check artist / duplicate';
+    if (r.invest < 0 || r.start > end) return 'Check investment / start date';
+    const row = selRow(r.artist);
+    if (!row || row.share !== 0.3 || row.basis !== 'Gross revenue') return 'Review: requires 30% of gross';
+    if (o.paid > o.entitle + 0.005) return 'Review: royalty cash overpaid';
+    return 'OK';
+  }
+  for (const o of rcRows) o.check = recCheck(o);
+
+  /* ---- Company Report, second pass: columns J, K, L, N and AA (they read the recoupment sheet) ---- */
+  for (const row of crRows) {
+    const c = row.inc, I = row.calc, f = row.roy, rc = rcRows.filter(o => eq(o.r.artist, row.id)), nOk = rc.filter(o => o.check === 'OK').length;
+    row.unpaid = rc.length === 0 ? ((c > 0 && I === '') ? '' : Math.max(0, I - f)) : (rc.length !== 1 || nOk !== 1) ? 'Review recoupment' : rc[0].payable;
+    row.AA = rc.length === 0 ? ((c > 0 && I === '') ? '' : Math.max(f, I)) : (rc.length !== 1 || nOk !== 1) ? 'Review recoupment' : rc[0].netThis;
+    row.profit = ((c > 0 && I === '') || !num(row.AA)) ? '' : c - row.costs - row.AA;
+    /* Excel shows "Profit" when the profit cell is blank (text compares above numbers); "Review" is what that blank means */
+    row.result = (c > 0 && I === '') ? 'Review' : !num(row.profit) ? 'Review' : row.profit > 0 ? 'Profit' : row.profit < 0 ? 'Loss' : 'Break-even';
+    row.review = (rc.length > 0 && nOk !== 1) ? 'Review recoupment' : (c > 0 && I === '') ? 'Review contract / basis' : c === 0 ? 'No income in period' : row.basis;
+  }
+  for (const o of rcRows) recoup.set(o.r._k, { name: o.name, earned: o.earned, recouped: o.recouped, left: o.left, entitle: o.entitle, paid: o.paid, payable: o.payable, recThis: o.recThis, netThis: o.netThis, O: o.O, P: o.P, check: o.check });
+
+  const anyReview = crRows.some(r => startsReview(r.review));
+  const incAll = sumT('Income', start, endN), sumG = crRows.reduce((s, r) => s + r.costs, 0), sumF = crRows.reduce((s, r) => s + r.roy, 0), sumC = crRows.reduce((s, r) => s + r.inc, 0);
+  const sumAA = crRows.reduce((s, r) => s + (num(r.AA) ? r.AA : 0), 0);
+  const company = {
+    inc: incAll, proj: sumG,
+    roy: anyReview ? 'Review artist terms' : sumAA + sumT('Expense', start, endN, o => eq(o.t.cat, 'Artist settlements')) - sumF,
+    shared: sumT('Expense', start, endN, o => !eq(o.t.cat, 'Artist settlements') && !eq(o.t.cat, 'Equipment purchases')) + sumT('Money given to artists', start, endN) - sumG,
+    unassigned: incAll - sumC, rows: crRows };
+  company.profit = (anyReview || start > end) ? 'Review report inputs' : incAll - sumG - company.roy - company.shared;
+  company.sel = (() => {
+    const id = S.crArtist, r = selRow(id), a = A.find(x => eq(x.id, id));
+    const o = { id, name: bl(id) ? 'Select an Artist ID' : a ? a.name : 'Check artist ID' };
+    const pick = f => bl(id) ? '' : r ? r[f] : 'Check artist ID';
+    Object.assign(o, { inc: pick('inc'), costs: pick('costs'), roy: pick('AA'), unpaid: pick('unpaid'), profit: pick('profit'), review: pick('review') });
+    o.share = num(o.inc) ? o.inc : ''; o.label = num(o.share) ? r2(o.share * LSH) : ''; o.artist = num(o.share) ? o.share - o.label : '';
+    const rc = rcRows.filter(x => eq(x.r.artist, id));
+    o.recThis = bl(id) ? '' : rc.length ? rc.reduce((s, x) => s + (num(x.recThis) ? x.recThis : 0), 0) : 0;
+    o.left = bl(id) ? '' : rc.length ? rc.reduce((s, x) => s + (num(x.left) ? x.left : 0), 0) : 0;
+    o.payable = bl(id) ? '' : rc.length ? rc.reduce((s, x) => s + (num(x.payable) ? x.payable : 0), 0) : o.unpaid;
+    return o;
+  })();
+
+  /* ---- Dashboard ---- */
+  const inc = incAll, fund = sumT('External funding received', start, endN), exp = sumT('Expense', start, endN), given = sumT('Money given to artists', start, endN);
+  const tin = sumT('Transfer in', start, endN), tout = sumT('Transfer out', start, endN), paid = exp + 0 + given;
+  const sumDocs = kind => DO.reduce((s, d) => s + (eq(d.kind, kind) && num(docs.get(d._k).out) ? docs.get(d._k).out : 0), 0);
+  const dash = { start, end, inc, fund, exp, zero: 0, given, paid, tin, tout, net: inc + fund - paid + tin - tout, cliDue: sumDocs('Client invoice'), supDue: sumDocs('Supplier bill'), fundDue: FU.reduce((s, f) => s + (num(funding.get(f._k).out) ? funding.get(f._k).out : 0), 0), lshare: LSH, ashare: ASH };
+  const all = bl(S.artist) || S.artist === 'All Artists';
+  const sh = {};
+  sh.title = all ? 'All Artists — combined income' : (countIn(A, 'id', S.artist) === 1 ? findIn(A, 'id', S.artist).name : 'Select a valid Artist ID');
+  sh.inc = all ? inc : (countIn(A, 'id', S.artist) !== 1 ? '' : sumT('Income', start, endN, o => eq(o.aid, S.artist)));
+  sh.label = num(sh.inc) ? r2(sh.inc * LSH) : ''; sh.artist = num(sh.inc) ? sh.inc - sh.label : '';
+  sh.payable = all ? (anyReview ? 'Review artist terms' : crRows.reduce((s, r) => s + (num(r.unpaid) ? r.unpaid : 0), 0)) : (selRow(S.artist) ? selRow(S.artist).unpaid : 'Select artist');
+  sh.total = num(sh.label) ? sh.label + sh.artist : ''; sh.profit = all ? company.profit : (selRow(S.artist) ? selRow(S.artist).profit : 'Select artist');
+  sh.check = num(sh.inc) ? r2(sh.inc - sh.label - sh.artist) : '';
+  dash.share = sh;
+  const monthly = [];
+  for (let m = 0; m < 12; m++) {
+    const a = `${year}-${String(m + 1).padStart(2, '0')}-01`, b = m === 11 ? `${year + 1}-01-01` : `${year}-${String(m + 2).padStart(2, '0')}-01`;
+    const o = { inc: sumT('Income', a, b), fund: sumT('External funding received', a, b), exp: sumT('Expense', a, b) + 0 + sumT('Money given to artists', a, b), tr: sumT('Transfer in', a, b) - sumT('Transfer out', a, b) };
+    o.net = o.inc + o.fund - o.exp + o.tr; o.surplus = o.net; monthly.push(o);
+  }
+  const annual = [];
+  for (let y = year - 4; y <= year; y++) { const a = `${y}-01-01`, b = `${y + 1}-01-01`; const o = { year: y, inc: sumT('Income', a, b), paid: sumT('Expense', a, b) + sumT('Money given to artists', a, b) }; o.diff = o.inc - o.paid; annual.push(o); }
+
+  /* ---- Account Balance (as at S.asat) and Bank Reconciliation ---- */
+  const asat = isDate(S.asat) ? S.asat : end, asatN = nextDay(asat);
+  const moveIn = (acct, from, to) => ['Income', 'External funding received', 'Transfer in'].reduce((s, ty) => s + sumT(ty, from, to, o => eq(o.t.acct, acct)), 0);
+  const moveOut = (acct, from, to) => ['Expense', 'Money given to artists', 'Transfer out'].reduce((s, ty) => s + sumT(ty, from, to, o => eq(o.t.acct, acct)), 0);
+  const accValid = a => !bl(a.name) && isDate(a.open) && num(a.opening) && a.open <= asat && countIn(AC, 'name', a.name) === 1;
+  const accOpenOk = name => countIn(AC, 'name', name) === 1 && (() => { const a = findIn(AC, 'name', name); return isDate(a.open) && !bl(a.opening); })();
+  const recon = new Map();
+  RE.forEach((r, i) => {
+    const acc = bl(r.acct) ? null : findIn(AC, 'name', r.acct);
+    const Nh = bl(r.acct) ? '' : (acc ? (isDate(acc.open) ? acc.open : 0) : 0), Oh = bl(r.acct) ? '' : (acc ? (num(acc.opening) ? acc.opening : 0) : 0);
+    const okAcc = !bl(r.acct) && accOpenOk(r.acct);
+    const wb = (bl(r.acct) || !isDate(r.asat) || !okAcc || (isDate(Nh) && r.asat < Nh)) ? '' : Oh + moveIn(r.acct, Nh, nextDay(r.asat)) - moveOut(r.acct, Nh, nextDay(r.asat));
+    const diff = num(r.reported) && num(wb) ? r2(r.reported - wb) : '';
+    const any = ['asat', 'recv', 'acct', 'reported', 'ev', 'evref', 'cmp', 'rev', 'notes'].some(f => !bl(r[f]));
+    const check = !any ? '' : (!isDate(r.asat) || !isDate(r.recv) || bl(r.acct) || !num(r.reported)) ? 'Complete dates, account and balance' : !okAcc ? 'Complete unique account opening details' : r.asat < Nh ? 'Before account opening date' : r.recv < r.asat ? 'Check update received date' : 'OK';
+    const status = !any ? '' : check !== 'OK' ? 'Complete / check details' : diff !== 0 ? 'Investigate difference' : ((eq(r.ev, 'Bank statement') || eq(r.ev, 'MoMo statement')) && !bl(r.evref) && eq(r.cmp, 'Completed') && !bl(r.rev)) ? 'Reconciled' : 'Awaiting verification';
+    recon.set(r._k, { wb, diff, status, check, open: Nh, opening: Oh, row: i });
+  });
+  const accounts = new Map();
+  for (const a of AC) {
+    const ok = accValid(a);
+    const inA = ok ? moveIn(a.name, a.open, asatN) : '', outA = ok ? moveOut(a.name, a.open, asatN) : '', book = ok ? a.opening + inA - outA : '';
+    let last = null; RE.forEach(r => { if (eq(r.acct, a.name) && r.asat === asat && recon.get(r._k).check === 'OK') last = r; });
+    const reported = last ? last.reported : '';
+    const diff = num(book) && num(reported) ? r2(reported - book) : '';
+    const any = !bl(a.name) || !bl(a.type) || !bl(a.open) || !bl(a.opening) || !bl(a.notes);
+    const check = !any ? '' : !ok ? 'Complete unique opening details' : !num(reported) ? 'Add check for as-at date' : diff !== 0 ? 'Investigate difference' : 'Balances match - check evidence';
+    accounts.set(a._k, { inc: inA, out: outA, book, reported, diff, check, asat });
+  }
+
+  /* ---- Staff Register ---- */
+  const staff = new Map();
+  for (const r of ST) {
+    const any = ['id', 'name', 'role', 'dept', 'phone', 'email', 'joined', 'status', 'method', 'provider', 'acctno', 'salary', 'notes'].some(f => !bl(r[f]));
+    staff.set(r._k, { check: !any ? '' : (bl(r.id) || bl(r.name)) ? 'Enter Staff ID and name' : countIn(ST, 'id', r.id) > 1 ? 'Duplicate Staff ID' : bl(r.dept) ? 'Select department' : bl(r.status) ? 'Select staff status' : 'OK' });
+  }
+
+  /* ---- Artist Report for one artist ---- */
+  const artistReport = id => {
+    const a = A.find(x => eq(x.id, id)), row = selRow(id); if (!a) return null;
+    const ax = artists.get(a._k), fy = n => n;
+    const rc = rcRows.filter(x => eq(x.r.artist, id)), rcOk = rc.filter(x => x.check === 'OK');
+    const inc0 = row ? row.inc : '';
+    const k = row && row.contract;
+    return {
+      a, check: ax.check, nProjects: countIn(PR, 'artist', id), nContracts: countIn(C, 'artist', id), nFunding: countIn(FU, 'artist', id),
+      inc: inc0, label: num(inc0) ? r2(inc0 * LSH) : '', artistShare: num(inc0) ? inc0 - r2(inc0 * LSH) : '',
+      given: row ? row.given : '', roy: row ? row.roy : '', other: row ? row.other : '',
+      approved: FU.reduce((s, f) => s + (eq(f.artist, id) && num(f.amt) && isDate(f.date) && f.date < endN ? f.amt : 0), 0),
+      fundOut: FU.reduce((s, f) => s + (eq(f.artist, id) && num(funding.get(f._k).out) ? funding.get(f._k).out : 0), 0),
+      toRecoup: rc.length === 0 ? 0 : rcOk.length !== 1 ? 'Review recoupment' : rc.reduce((s, x) => s + (num(x.left) ? x.left : 0), 0),
+      unpaid: row ? row.unpaid : '', contract: k || null,
+      lists: {
+        projects: PR.filter(p => eq(p.artist, id)), funding: FU.filter(f => eq(f.artist, id)), contracts: C.filter(c => eq(c.artist, id)),
+        txns: TX.filter(o => eq(o.aid, id)).map(o => o.t),
+        docs: DO.filter(d => (!bl(d.party) && eq(d.party, a.name)) || (!bl(d.proj) && PR.some(p => eq(p.id, d.proj) && eq(p.artist, id)))) } };
+  };
+
+  /* ---- where the money went / came from (app extras, same period) ---- */
+  const catM = new Map();
+  for (const o of TX) { const t = o.t; if ((eq(t.type, 'Expense') || eq(t.type, 'Money given to artists')) && num(t.amt) && isDate(t.date) && t.date >= start && t.date < endN) { const c = bl(t.cat) ? 'Uncategorised' : t.cat; catM.set(c, (catM.get(c) || 0) + t.amt); } }
+  const cats = [...catM].map(([c, v]) => [c, r2(v)]).sort((x, y) => y[1] - x[1]);
+
+  return { artists, contracts, projects, funding, docs, txns, accounts, recon, staff, recoup, dash, monthly, annual, company, cr: { get: id => selRow(id) }, artistReport, cats, year, start, end, asat, lshare: LSH, ashare: ASH, settings: new Map((D.settings || []).map(r => [r._k, { check: '' }])) };
+}
+</script>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const SELF = !!window.PB_SELF;
+const CO = 'ud';
+const COS = { pb: { name: 'Pixel Bloom', sub: 'Marketing agency & media production', path: SELF ? '/' : 'index.html' }, ud: { name: 'Ulta Dharma', sub: 'Record label', path: SELF ? '/ud' : 'ud.html' } };
+let myCos = SELF ? ['pb', 'ud'] : [CO];
+const PB_MARK = '<svg class="lgc" viewBox="0 0 2123 814" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Pixel Bloom"><use href="#pbLogo"/></svg>';
+const UD_MARK = '<img class="udl" src="ud-logo.webp" alt="Ulta Dharma Records" width="400" height="383">';
+const coLogo = c => c === 'pb' ? PB_MARK : UD_MARK;
+function goCompany(c) { try { sessionStorage.setItem('pb-co', c); } catch (e) {} if (c === CO) location.reload(); else location.href = COS[c].path; }
+function showPicker() { gateShell(`<div class="card"><h1>Which books?</h1><p>Choose the company you want to work on. You can switch at any time from the top of the page.</p><div class="pick">${myCos.map(c => `<button type="button" data-co="${c}">${coLogo(c)}<span><b>${esc(COS[c].name)}</b><br><small>${esc(COS[c].sub)}</small></span></button>`).join('')}</div></div>`); const b = document.querySelector('[data-co]'); if (b) b.focus(); }
+function setSwitch() { const o = myCos.find(c => c !== CO), b = $('#switch'); if (!o) { b.hidden = true; return; } b.textContent = 'Switch to ' + COS[o].name; b.onclick = () => goCompany(o); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lc = s => (s == null ? '' : String(s)).toLowerCase(), eq = (a, b) => lc(a) === lc(b), bl = v => v === '' || v == null;
+const nf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = v => bl(v) || typeof v !== 'number' ? (v ?? '') : (v < 0 ? '−' : '') + nf.format(Math.abs(v));
+const cedi = v => (v < 0 ? '−' : '') + 'GH₵' + new Intl.NumberFormat('en-US', { maximumFractionDigits: Number.isInteger(v) ? 0 : 2, minimumFractionDigits: Number.isInteger(v) ? 0 : 2 }).format(Math.abs(v));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fdate = s => { if (!s || typeof s !== 'string' || s.length < 10) return s || ''; const [y, m, d] = s.split('-'); return `${+d} ${MON[m - 1]} ${y}`; };
+const pad = x => String(x).padStart(2, '0'), td = new Date(), TODAY = `${td.getFullYear()}-${pad(td.getMonth() + 1)}-${pad(td.getDate())}`;
+const uniq = a => { const s = new Set(), o = []; for (const x of a) if (!bl(x) && !s.has(lc(x))) { s.add(lc(x)); o.push(x); } return o; };
+
+/* Dropdown lists, copied from the Ulta Dharma workbook's validation lists and its Guide sheet. */
+const L = {
+  type: ['Income', 'Expense', 'External funding received', 'Money given to artists', 'Transfer in', 'Transfer out'],
+  cat: ['Streaming royalties', 'Music sales', 'Licensing', 'Artist bookings', 'Management commission', 'Merchandise income', 'Artist project funding', 'Artist settlements', 'Recording costs', 'Music video costs', 'Promotion', 'Distribution fees', 'Artist travel', 'Merchandise costs', 'Bank charges', 'External funding', 'Transfer', 'Other'],
+  method: ['Bank transfer', 'Mobile money', 'Cash', 'Cheque', 'Card'],
+  artStatus: ['Active', 'Pending', 'On hold', 'Ended'],
+  conType: ['Recording', 'Management', 'Distribution', 'Licensing', 'Project', 'Other', 'Record label'],
+  signing: ['Draft', 'Sent for signing', 'Signed', 'Cancelled'],
+  basis: ['Gross revenue', 'Net revenue', 'Net revenue after distributor fees', 'Net revenue after agreed costs', 'Other - see Notes'],
+  prjType: ['Single', 'EP', 'Album', 'Music video', 'Live performance', 'Promotion', 'Other'],
+  prjStatus: ['Planned', 'In progress', 'Released / Delivered', 'Completed', 'On hold', 'Cancelled'],
+  kind: ['Client invoice', 'Supplier bill'],
+  dept: ['Management', 'Finance', 'Administration', 'A&R / Artist Relations', 'Artist Management', 'Marketing', 'Creative', 'Production', 'Operations', 'Other'],
+  stfStatus: ['Active', 'On leave', 'Inactive'], stfMethod: ['Bank transfer', 'Mobile money', 'Cash'],
+  accType: ['Bank', 'MoMo', 'Cash', 'Other'], accNames: ['Bank', 'MoMo', 'Cash'],
+  ev: ['CEO update', 'Bank statement', 'MoMo statement', 'Other'], cmp: ['Pending', 'Completed'] };
+
+const COLS = ['artists', 'contracts', 'projects', 'funding', 'recoup', 'txns', 'docs', 'accounts', 'recon', 'staff', 'settings'];
+const raw = Object.fromEntries(COLS.map(c => [c, new Map()])), ready = {};
+let db = null, user = null, uid = null, canWrite = null, dl = null, lastSeen = null, prevSeen = null, firstData = false, stalled = false;
+const names = new Map();
+const list = (c, del) => [...raw[c]].map(([k, r]) => ({ ...r, _k: k })).filter(r => del ? r._del : !r._del).sort((a, b) => (a._seq || 0) - (b._seq || 0));
+let owner = false, role = null, roles = {}, rolesReady = false, members = new Map(), dataStarted = false, gateOpen = true, accessErr = '', presenceOk = false;
+const ROLE_LABEL = { ceo: 'CEO', officer: 'Accounts officer', viewer: 'View only', blocked: 'No access', pending: 'Waiting for approval' };
+const canUse = () => role === 'ceo' || role === 'officer' || role === 'viewer';
+const ro = () => canWrite === false || !(role === 'ceo' || role === 'officer');
+
+/* Per-viewer view settings (the workbook's Dashboard, Company Report, Artist Report and Account Balance inputs), remembered in this browser. */
+const P = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem('ud-prefs') || '{}'); } catch (e) {} return Object.assign({ year: 2026, artist: 'All Artists', crArtist: 'UD-ART-002', arArtist: 'UD-ART-002', asat: '2026-10-15', arShow: 'txns', month: 9, by: '' }, s); })();
+const saveP = () => { try { localStorage.setItem('ud-prefs', JSON.stringify(P)); } catch (e) {} };
+const ui = { q: {}, f: {}, sort: {}, tf: '' };
+
+let M = null;
+const model = () => M || (M = UDCalc(Object.fromEntries(COLS.map(c => [c, list(c)])), P));
+const calcWith = (col, rec) => { const D = Object.fromEntries(COLS.map(c => [c, list(c)])); const i = D[col].findIndex(r => r._k === rec._k); if (i >= 0) D[col][i] = rec; else D[col].push(rec); return UDCalc(D, P); };
+
+/* ---------- labels and form definitions ---------- */
+const staffNames = () => uniq(list('staff').map(s => s.name));
+const accNames = () => uniq([...list('accounts').map(a => a.name), ...L.accNames, ...list('txns').map(t => t.acct)]);
+const artistOpts = () => list('artists').map(a => [a.id, a.id + ' · ' + a.name]);
+const projOpts = r => list('projects').filter(p => !r || bl(r.artist) || eq(p.artist, r.artist)).map(p => [p.id, p.id + ' · ' + (p.title || '')]);
+const artistName = id => { const a = list('artists').find(x => eq(x.id, id)); return a ? a.name : ''; };
+const pctTxt = v => typeof v === 'number' ? (Math.round(v * 1000) / 10) + '%' : (v ?? '');
+const F = {
+  artists: [
+    { f: 'id', l: 'Artist ID', req: 1 }, { f: 'name', l: 'Stage name', req: 1 }, { f: 'legal', l: 'Legal name' }, { f: 'phone', l: 'Phone' }, { f: 'email', l: 'Email' },
+    { f: 'manager', l: 'Manager / Contact' }, { f: 'joined', l: 'Date joined', t: 'date' }, { f: 'status', l: 'Status', t: 'sel', o: () => L.artStatus }, { f: 'notes', l: 'Notes', t: 'area' }],
+  contracts: [
+    { f: 'id', l: 'Contract ID', req: 1 }, { f: 'artist', l: 'Artist ID', t: 'sel', o: artistOpts, req: 1 }, { f: 'type', l: 'Agreement type', t: 'sel', o: () => listFor('conType'), lst: 'conType', req: 1 },
+    { f: 'start', l: 'Start date', t: 'date' }, { f: 'end', l: 'End date', t: 'date' }, { f: 'signing', l: 'Signing status', t: 'sel', o: () => L.signing, req: 1 }, { f: 'signed', l: 'Signed date', t: 'date' },
+    { f: 'basis', l: 'Revenue basis', t: 'sel', o: () => L.basis }, { f: 'ashare', l: 'Artist share (%)', t: 'pct' }, { f: 'lshare', l: 'Label share (%)', t: 'pct' },
+    { f: 'advance', l: 'Advance agreed (GHS)', t: 'num' }, { f: 'notes', l: 'Notes', t: 'area' }],
+  projects: [
+    { f: 'id', l: 'Project / Job ID', req: 1 }, { f: 'artist', l: 'Artist ID', t: 'sel', o: artistOpts, req: 1 }, { f: 'title', l: 'Project title', req: 1 },
+    { f: 'type', l: 'Project type', t: 'sel', o: () => listFor('prjType'), lst: 'prjType', req: 1 }, { f: 'start', l: 'Start date', t: 'date' }, { f: 'target', l: 'Target date', t: 'date' },
+    { f: 'status', l: 'Status', t: 'sel', o: () => L.prjStatus, req: 1 }, { f: 'budget', l: 'Budget (GHS)', t: 'num' }],
+  funding: [
+    { f: 'id', l: 'Funding / Request ID', req: 1 }, { f: 'artist', l: 'Artist ID', t: 'sel', o: artistOpts, req: 1 }, { f: 'proj', l: 'Project ID', t: 'sel', o: projOpts, dep: 'artist', req: 1 },
+    { f: 'purpose', l: 'Purpose' }, { f: 'date', l: 'Approval date', t: 'date', req: 1 }, { f: 'amt', l: 'Approved amount (GHS)', t: 'num', req: 1 }, { f: 'notes', l: 'Notes', t: 'area' }],
+  recoup: [
+    { f: 'artist', l: 'Artist ID', t: 'sel', o: artistOpts, req: 1 }, { f: 'start', l: 'Recoupment start', t: 'date', req: 1 },
+    { f: 'invest', l: 'Approved investment (GHS)', t: 'num', req: 1 }, { f: 'notes', l: 'Agreement notes', t: 'area' }],
+  txns: [
+    { f: 'id', l: 'Transaction ID', req: 1 }, { f: 'date', l: 'Payment date', t: 'date', req: 1 }, { f: 'type', l: 'Type', t: 'sel', o: () => L.type, req: 1 },
+    { f: 'link', l: 'Invoice / Funding ID', t: 'sel', o: r => eq(r.type, 'Money given to artists') ? list('funding').map(f => [f.id, `${f.id} · ${artistName(f.artist) || f.artist} · ${f.purpose || ''}`]) : list('docs').map(d => [d.id, `${d.id} · ${d.party || ''}`]), dep: 'type' },
+    { f: 'cat', l: 'Category', t: 'sel', o: () => listFor('cat'), lst: 'cat', req: 1 },
+    { f: 'payee', l: 'Artist / Client / Payee', t: 'combo', o: () => uniq([...list('artists').map(a => a.name), ...list('docs').map(d => d.party), ...list('txns').map(t => t.payee)]) },
+    { f: 'proj', l: 'Project / Job ID', t: 'sel', o: () => projOpts() }, { f: 'desc', l: 'Description', t: 'area' },
+    { f: 'amt', l: 'Amount (GHS)', t: 'num', req: 1 }, { f: 'acct', l: 'Account', t: 'combo', o: accNames, req: 1 },
+    { f: 'method', l: 'Payment method', t: 'sel', o: () => listFor('method'), lst: 'method' }, { f: 'by', l: 'Recorded by', t: 'combo', o: staffNames }, { f: 'notes', l: 'Notes', t: 'area' }],
+  docs: [
+    { f: 'id', l: 'Document ID', req: 1 }, { f: 'kind', l: 'Document type', t: 'sel', o: () => L.kind, req: 1 },
+    { f: 'party', l: 'Client / Supplier', t: 'combo', o: () => uniq([...list('docs').map(d => d.party), ...list('txns').map(t => t.payee)]), req: 1 },
+    { f: 'proj', l: 'Project / Job ID', t: 'sel', o: () => projOpts() }, { f: 'issue', l: 'Issue date', t: 'date', req: 1 }, { f: 'due', l: 'Due date', t: 'date', req: 1 },
+    { f: 'desc', l: 'Description', t: 'area' }, { f: 'total', l: 'Total due (GHS)', t: 'num', req: 1 }],
+  accounts: [
+    { f: 'name', l: 'Account name', req: 1 }, { f: 'type', l: 'Account type', t: 'sel', o: () => L.accType },
+    { f: 'open', l: 'Opening date', t: 'date', req: 1 }, { f: 'opening', l: 'Opening balance (GHS)', t: 'num', req: 1 }, { f: 'notes', l: 'Notes', t: 'area' }],
+  recon: [
+    { f: 'asat', l: 'Balance as at', t: 'date', req: 1 }, { f: 'recv', l: 'Update received', t: 'date', req: 1 },
+    { f: 'acct', l: 'Account name', t: 'sel', o: () => list('accounts').map(a => a.name), req: 1 }, { f: 'reported', l: 'Reported balance (GHS)', t: 'num', req: 1 },
+    { f: 'ev', l: 'Evidence type', t: 'sel', o: () => L.ev }, { f: 'evref', l: 'Evidence reference' },
+    { f: 'cmp', l: 'Transactions compared?', t: 'sel', o: () => L.cmp }, { f: 'rev', l: 'Reviewed by', t: 'combo', o: staffNames }, { f: 'notes', l: 'Notes / explanation', t: 'area' }],
+  staff: [
+    { f: 'id', l: 'Staff ID', req: 1 }, { f: 'name', l: 'Staff name', req: 1 }, { f: 'role', l: 'Role / Position' },
+    { f: 'dept', l: 'Department', t: 'sel', o: () => listFor('dept'), lst: 'dept', req: 1 }, { f: 'phone', l: 'Phone number' }, { f: 'email', l: 'Email address' },
+    { f: 'joined', l: 'Date joined', t: 'date' }, { f: 'status', l: 'Staff status', t: 'sel', o: () => L.stfStatus, req: 1 },
+    { f: 'method', l: 'Payment method', t: 'sel', o: () => L.stfMethod }, { f: 'provider', l: 'Bank / MoMo provider' },
+    { f: 'acctno', l: 'Account / MoMo number' }, { f: 'salary', l: 'Monthly salary (GHS)', t: 'num' }, { f: 'notes', l: 'Notes', t: 'area' }],
+  settings: [{ f: 'lshare', l: 'Label share of income (%)', t: 'pct', req: 1 }, { f: 'ashare', l: 'Artist share of income (%)', t: 'pct', req: 1 }] };
+const KEYF = { artists: 'id', contracts: 'id', projects: 'id', funding: 'id', recoup: 'artist', txns: 'id', docs: 'id', accounts: 'name', staff: 'id' };
+const SEC = { artists: 'artist', contracts: 'contract', projects: 'project', funding: 'funding request', recoup: 'recoupment arrangement', txns: 'transaction', docs: 'invoice / bill', accounts: 'account', recon: 'balance update', staff: 'staff member', settings: 'income split', lists: 'list' };
+const VIEW_OF = { artists: 'artists', contracts: 'contracts', projects: 'projects', funding: 'funding', recoup: 'recoup', txns: 'transactions', docs: 'invoices', accounts: 'accounts', recon: 'accounts', staff: 'staff', settings: 'overview' };
+const label = (c, r) => ({ artists: r.name || r.id, projects: `${r.id} ${r.title || ''}`, recoup: `${artistName(r.artist) || r.artist || ''} recoupment`, accounts: r.name, recon: `${r.acct} · ${fdate(r.asat)}`, staff: r.name || r.id, settings: 'Income split' }[c] ?? r.id) || '(blank)';
+const CALC = {
+  artists: x => [['Label income received', money(x.inc)], ['Project money given', money(x.given)], ['Other artist payouts', money(x.payouts)], ['Unpaid funding', money(x.unpaid)], ['Record check', chip(x.check)]],
+  contracts: x => [['Artist name', esc(x.name)], ['Timing / review', chip(x.check)]],
+  projects: x => [['Artist name', esc(x.name)], ['Income received', money(x.inc)], ['Supplier payments', money(x.sup)], ['Money given to artist', money(x.given)], ['Cash surplus', money(x.surplus)], ['Budget remaining', money(x.left)], ['Record check', chip(x.check)]],
+  funding: x => [['Artist name', esc(x.name)], ['Amount paid', money(x.paid)], ['Outstanding to pay', money(x.out)], ['Payment status', chip(x.status)], ['Record check', chip(x.check)]],
+  recoup: x => [['Artist name', esc(x.name)], ['Royalties earned to date', money(x.earned)], ['Recouped to date', money(x.recouped)], ['Investment left to recover', money(x.left)], ['Cash entitlement after recoup', money(x.entitle)], ['Royalties paid to date', money(x.paid)], ['Cash royalties still payable', money(x.payable)], ['Recouped this report period', money(x.recThis)], ['Net royalty earned this period', money(x.netThis)], ['Record check', chip(x.check)]],
+  txns: x => [['Artist / Client / Payee', esc(x.party)], ['Artist', esc(artistName(x.artistId))], ['Record check', chip(x.check)], ['Document total paid', money(x.docPaid)], ['Document outstanding', money(x.docOut)], ['Payment status', chip(x.status)]],
+  docs: x => [['Total paid (GHS)', money(x.paid)], ['Outstanding (GHS)', money(x.out)], ['Payment status', chip(x.status)], ['Days overdue', esc(x.days)], ['Record check', chip(x.check)]],
+  accounts: x => [['Balance as at', fdate(x.asat)], ['Money in (GHS)', money(x.inc)], ['Money out (GHS)', money(x.out)], ['Book balance (GHS)', money(x.book)], ['Reported balance (GHS)', money(x.reported)], ['Difference (GHS)', money(x.diff)], ['Record check', chip(x.check)]],
+  recon: x => [['Workbook balance (GHS)', money(x.wb)], ['Difference (GHS)', money(x.diff)], ['Status', chip(x.status)], ['Record check', chip(x.check)]],
+  staff: x => [['Record check', chip(x.check)]], settings: () => [] };
+
+/* ---------- small renderers ---------- */
+const GOOD = ['ok','paid','reconciled','completed','active','signed','within contract dates','balances match - check evidence','gross revenue','profit','released / delivered'], BAD = ['overpaid','investigate difference','unpaid','document not found','duplicate document id','check payment type','check funding id','loss','review recoupment','review: royalty cash overpaid','review artist terms','review report inputs'], WARN = ['partially paid','awaiting verification','not yet issued','not yet approved','pending','in progress','on hold','planned','draft','sent for signing','not signed','starts later','no end date','no income in period','review','review contract / basis','review share percentages','review ended contract','review earlier income','review revenue basis','review: requires 30% of gross','add check for as-at date','not linked','net after project costs','two-stage: 9% of gross','break-even','no signed contract'], NEUT = ['cancelled','ended','inactive','on leave','not applicable'];
+function chip(v) {
+  if (bl(v)) return ''; const k = lc(v);
+  const c = GOOD.includes(k) ? 'good' : BAD.includes(k) ? 'bad' : WARN.includes(k) ? 'warn' : NEUT.includes(k) ? '' : 'bad';
+  return `<span class="chip ${c}">${c === 'good' ? '✓ ' : c === 'bad' ? '! ' : ''}${esc(v)}</span>`;
+}
+const mask = v => bl(v) ? '' : `<span class="mask">•••• ${esc(String(v).slice(-4))}</span>`;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
+function nextId(prefix, vals, w = 3) { let mx = 0; const re = new RegExp('^' + prefix.replace(/[-]/g, '\\-') + '(\\d+)', 'i'); for (const v of vals) { const m = re.exec(v || ''); if (m) mx = Math.max(mx, +m[1]); } return prefix + String(mx + 1).padStart(w, '0'); }
+
+/* Generic ledger table. cols: [header, getter(row), kind, opts] where kind: m money, d date, h html, t text */
+function ledger(col, rows, cols, opt = {}) {
+  const s = ui.sort[col];
+  if (s) { const g = cols[s.i][1]; rows = [...rows].sort((a, b) => { const x = g(a), y = g(b); const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), undefined, { numeric: true }); return s.dir * r; }); }
+  if (!rows.length) return `<div class="empty">${esc(opt.empty || 'Nothing here yet.')}</div>`;
+  const th = cols.map((c, i) => `<th class="${c[2] === 'm' ? 'm' : ''}" data-sort="${i}" aria-sort="${s && s.i === i ? (s.dir > 0 ? 'ascending' : 'descending') : 'none'}">${esc(c[0])}${s && s.i === i ? (s.dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('');
+  const td = (c, r) => { const v = c[1](r); if (c[2] === 'm') return `<td class="m${typeof v === 'number' && v < 0 ? ' neg' : ''}">${money(v)}</td>`; if (c[2] === 'd') return `<td class="d">${esc(fdate(v))}</td>`; if (c[2] === 'h') return `<td>${v}</td>`; return `<td${c[3] ? ' class="clip"' : ''} title="${c[3] ? esc(v) : ''}">${esc(v)}</td>`; };
+  const body = rows.map(r => `<tr data-col="${col}" data-k="${esc(r._k)}" tabindex="0">${cols.map(c => td(c, r)).join('')}</tr>`).join('');
+  const foot = cols.some(c => c[3] === 'sum') ? `<tfoot><tr>${cols.map((c, i) => c[3] === 'sum' ? `<td class="m">${money(Math.round(rows.reduce((a, r) => a + (+c[1](r) || 0), 0) * 100) / 100)}</td>` : `<td>${i === 0 ? 'Total' : ''}</td>`).join('')}</tr></tfoot>` : '';
+  return `<div class="scroll"><table class="ledger" data-tcol="${col}"><thead><tr>${th}</tr></thead><tbody>${body}</tbody>${foot}</table></div>`;
+}
+const search = (rows, q, keys) => { q = lc(q).trim(); if (!q) return rows; return rows.filter(r => keys.some(k => lc(typeof k === 'function' ? k(r) : r[k]).includes(q))); };
+const artistSel = (id, val, all) => `<select id="${id}" aria-label="Artist">${all ? `<option value="All Artists"${val === 'All Artists' ? ' selected' : ''}>All Artists</option>` : ''}${list('artists').map(a => `<option value="${esc(a.id)}"${eq(a.id, val) ? ' selected' : ''}>${esc(a.id)} · ${esc(a.name)}</option>`).join('')}</select>`;
+const amt = v => typeof v === 'number' ? cedi(r2(v)) : esc(v ?? '');
+const lines = rows => `<dl class="lines">${rows.map(([l, v, cls]) => `<div><dt>${l}</dt><dd class="${cls || (typeof v === 'number' && v < 0 ? 'neg' : '')}">${amt(v)}</dd></div>`).join('')}</dl>`;
+
+/* ---------- needs-attention list ---------- */
+function attention() {
+  const X = model(), out = [];
+  for (const d of list('docs')) { const x = X.docs.get(d._k); if (typeof x.out === 'number' && x.out > 0 && x.days > 0) out.push({ lv: 'critical', v: 'invoices', t: eq(d.kind, 'Client invoice') ? `${d.id} · ${d.party} owes ${cedi(r2(x.out))}` : `${d.id} · ${cedi(r2(x.out))} still owed to ${d.party}`, s: `${eq(d.kind, 'Client invoice') ? 'Client invoice' : 'Supplier bill'} due ${fdate(d.due)}, ${x.days} days overdue at report end` }); }
+  for (const f of list('funding')) { const x = X.funding.get(f._k); if (x.status === 'Overpaid') out.push({ lv: 'critical', v: 'funding', t: `${f.id}: ${cedi(r2(-x.out))} more given than approved`, s: `${x.name} · approved ${cedi(+f.amt || 0)}, given ${cedi(r2(x.paid))}` }); else if (x.status === 'Unpaid' || x.status === 'Partially paid') out.push({ lv: 'warning', v: 'funding', t: `${f.id}: ${cedi(r2(x.out))} approved for ${x.name} not yet given`, s: `${f.purpose || 'Funding'} · approved ${fdate(f.date)}` }); }
+  for (const r of X.company.rows) if (/^review/i.test(r.review)) out.push({ lv: 'warning', v: 'company', t: `${r.name}: ${r.review}`, s: 'Royalties and profit for this artist stay blank until the contract terms are clear' });
+  for (const a of list('accounts')) { const x = X.accounts.get(a._k); if (x.check && x.check !== 'Balances match - check evidence') out.push({ lv: x.check === 'Investigate difference' ? 'critical' : 'warning', v: 'accounts', t: `${a.name}: ${x.check}`, s: x.check === 'Investigate difference' ? `Reported ${cedi(+x.reported)} vs books ${cedi(r2(x.book))} at ${fdate(x.asat)}` : `As at ${fdate(x.asat)}` }); }
+  const reg = new Set(list('accounts').map(a => lc(a.name))), un = new Map();
+  for (const t of list('txns')) if (!bl(t.acct) && !reg.has(lc(t.acct))) { const k = lc(t.acct); const o = un.get(k) || { n: t.acct, s: 0 }; o.s += +t.amt || 0; un.set(k, o); }
+  if (un.size) out.push({ lv: 'warning', v: 'accounts', t: `${un.size} account name${un.size > 1 ? 's' : ''} used in transactions but not set up in Account Balance`, s: `${[...un.values()].map(o => o.n).join(', ')} · ${cedi(r2([...un.values()].reduce((a, o) => a + o.s, 0)))} moved through ${un.size > 1 ? 'them' : 'it'} is in no account balance` });
+  const bad = COLS.map(c => [c, list(c).filter(r => { const x = X[c].get(r._k); return x && x.check && !['OK', 'Within contract dates', 'Balances match - check evidence'].includes(x.check); }).length]).filter(x => x[1]);
+  for (const [c, nn] of bad) out.push({ lv: 'warning', v: VIEW_OF[c], f: c === 'txns' ? 'issues' : '', t: `${nn} ${SEC[c]}${nn > 1 ? ' records' : ''} ${c === 'contracts' ? 'outside their contract dates or not yet signed' : 'failing the record check'}`, s: 'Open to see what needs completing' });
+  return out;
+}
+
+/* ---------- views ---------- */
+const TABS = [['ceo', 'CEO summary'], ['overview', 'Dashboard'], ['company', 'Company report'], ['artists', 'Artists'], ['contracts', 'Contracts'], ['projects', 'Projects'], ['funding', 'Funding'], ['recoup', 'Recoupment'], ['transactions', 'Transactions'], ['invoices', 'Invoices & bills'], ['accounts', 'Accounts'], ['staff', 'Staff'], ['activity', 'Activity'], ['team', 'Team & access'], ['lists', 'Categories'], ['guide', 'Guide']];
+const tabsFor = () => TABS.filter(([k]) => role === 'ceo' || (k !== 'team' && !(role === 'officer' && k === 'ceo')));
+const homeView = () => role === 'officer' ? 'overview' : 'ceo';
+let view = location.hash.slice(1);
+function tabs() {
+  const nav = $('.tabs'); if (gateOpen || !canUse()) { nav.hidden = true; return; } nav.hidden = false;
+  const n = newCount();
+  $('#tabs').innerHTML = tabsFor().map(([k, l]) => `<a href="#${k}"${k === view ? ' aria-current="page"' : ''}>${esc(l)}${k === 'activity' && n ? `<em>${n}</em>` : ''}</a>`).join('');
+}
+const addBtn = (col, text) => ro() ? '' : `<button class="btn pri" data-new="${col}">${esc(text)}</button>`;
+
+const V = {};
+V.overview = () => {
+  const X = model(), d = X.dash, sh = d.share, mo = X.monthly;
+  const total = COLS.reduce((a, c) => a + (c === 'settings' ? 0 : raw[c].size), 0);
+  if (!total) return `<h1>The books are empty</h1><p class="sub">Add the first record to get started.</p>${addBtn('txns', 'New transaction')}`;
+  const h = d.inc === 0 && d.paid === 0 && d.fund === 0 ? 'No cash movement recorded in this period' : d.net < 0 ? `Cash paid out ran ${cedi(r2(-d.net))} ahead of money in` : `Money in ran ${cedi(r2(d.net))} ahead of cash paid out`;
+  const kpi = (l, v, s) => `<div class="kpi"><span>${esc(l)}</span><b class="${v < 0 ? 'neg' : ''}">${cedi(r2(v))}</b><small>${s}</small></div>`;
+  const att = attention(), mI = +P.month;
+  const yr = mo.reduce((a, m) => ({ inc: a.inc + m.inc, fund: a.fund + m.fund, exp: a.exp + m.exp, tr: a.tr + m.tr, net: a.net + m.net }), { inc: 0, fund: 0, exp: 0, tr: 0, net: 0 });
+  const catMax = Math.max(1, ...X.cats.map(c => c[1]));
+  const setRec = list('settings')[0];
+  return `<h1>${esc(h)}</h1>
+  <p class="sub">${fdate(d.start)} to ${fdate(d.end)} · Ulta Dharma record label · cash received and paid, in Ghana cedis</p>
+  <div class="kpis">${kpi('Income received', d.inc, 'receipts from music, licensing and bookings')}${kpi('External funding received', d.fund, 'money from outside Ulta Dharma')}${kpi('Total cash paid out', d.paid, `expenses ${cedi(r2(d.exp))} · to artists ${cedi(r2(d.given))}`)}${kpi('Net cash movement', d.net, 'after transfers')}</div>
+  <div class="grid2">
+    <section><h2>Money in and paid out each month, ${esc(P.year)}</h2>
+      <div class="legend"><span><i style="background:var(--inc)"></i>Income received</span><span><i style="background:var(--exp)"></i>Cash paid out</span></div>
+      <div class="fig" id="chart"><svg role="img" aria-label="Monthly income and cash paid out"></svg><div class="tip"></div></div>
+    </section>
+    <section><h2>Needs attention</h2>${att.length ? `<ul class="att">${att.map(a => `<li class="${a.lv}"><a href="#${a.v}" data-flag="${esc(a.f || '')}"><span class="ic">!</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></a></li>`).join('')}</ul>` : '<p class="note">Nothing outstanding. Every record passes its check.</p>'}</section>
+  </div>
+  <div class="grid3">
+    <section><h2>Report-period summary</h2>${lines([['Income received', d.inc], ['External funding received', d.fund], ['Supplier / other expenses paid', d.exp], ['Money given to artists', d.given], ['Total cash paid out', d.paid], ['Transfer in', d.tin], ['Transfer out', d.tout], ['Net cash movement', d.net], ['Unpaid client invoices', d.cliDue], ['Unpaid supplier bills', d.supDue], ['Artist funding still to pay', d.fundDue]])}
+      <p class="note">Payments include expenses and money given to artists. Outstanding balances are measured at report end.</p></section>
+    <section><h2>Income sharing</h2><div class="tools">${artistSel('pArtist', P.artist, true)}</div>
+      <p class="note">${esc(sh.title)}</p>
+      ${lines([['Total income received', sh.inc], [`Label share — ${pctTxt(d.lshare)}`, sh.label], [`Artist royalties earned — ${pctTxt(d.ashare)}`, sh.artist], ['Royalty cash still payable', sh.payable], ['Total income allocated', sh.total], ['Company profit / loss', sh.profit], ['Allocation check (must be zero)', sh.check]])}
+      <p class="note">Straight split of each income receipt: label ${pctTxt(d.lshare)}, artist ${pctTxt(d.ashare)}. The artist share first repays the agreed investment; recoupment creates no bank movement. See the Company report for recoupment and profit.${setRec && !ro() ? ` <button class="linkbtn" data-open="settings" data-k="${esc(setRec._k)}">Change the split</button>` : ''}</p></section>
+    <section><h2>Where the money went</h2>${X.cats.length ? `<div class="bars">${X.cats.map(([c, v]) => `<div class="bar"><span>${esc(c)}</span><b>${money(v)}</b><div><i style="width:${(v / catMax * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>` : '<p class="note">Nothing paid out in this period.</p>'}
+      <h3 style="margin-top:20px">Month in focus</h3><div class="tools"><select id="pMonth" aria-label="Month">${MONTHS.map((m, i) => `<option value="${i}"${i === mI ? ' selected' : ''}>${m}</option>`).join('')}</select></div>
+      ${lines([['Income received', mo[mI].inc], ['External funding', mo[mI].fund], ['Cash paid out', mo[mI].exp], ['Net cash movement', mo[mI].net]])}</section>
+  </div>
+  <section><h2>Monthly table, ${esc(P.year)}</h2><div class="scroll"><table class="ledger"><thead><tr><th>Month</th><th class="m">Income received</th><th class="m">External funding</th><th class="m">Cash paid out</th><th class="m">Net transfers</th><th class="m">Net cash movement</th></tr></thead><tbody>
+  ${mo.map((m, i) => `<tr><td>${MONTHS[i]}</td><td class="m">${money(r2(m.inc))}</td><td class="m">${money(r2(m.fund))}</td><td class="m">${money(r2(m.exp))}</td><td class="m${m.tr < 0 ? ' neg' : ''}">${money(r2(m.tr))}</td><td class="m${m.net < 0 ? ' neg' : ''}">${money(r2(m.net))}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td>Total</td><td class="m">${money(r2(yr.inc))}</td><td class="m">${money(r2(yr.fund))}</td><td class="m">${money(r2(yr.exp))}</td><td class="m">${money(r2(yr.tr))}</td><td class="m">${money(r2(yr.net))}</td></tr></tfoot></table></div></section>
+  <section class="section"><h2>Year by year</h2><div class="scroll"><table class="ledger"><thead><tr><th>Year</th><th class="m">Income received</th><th class="m">Total payments</th><th class="m">Income less payments</th></tr></thead><tbody>
+  ${X.annual.map(a => `<tr><td>${a.year}</td><td class="m">${money(r2(a.inc))}</td><td class="m">${money(r2(a.paid))}</td><td class="m${a.diff < 0 ? ' neg' : ''}">${money(r2(a.diff))}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">The monthly table uses the report year. The annual comparison ends in the selected report year. Cash basis: these figures are money moving in and out, not accounting profit, and not forecasts.</p></section>`;
+};
+
+V.company = () => {
+  const X = model(), c = X.company, s = c.sel;
+  const rows = c.rows;
+  return `<h1>Company report</h1><p class="sub">Company profit and loss for ${fdate(X.start)} to ${fdate(X.end)}. Project money given to artists is expensed immediately. Funding receipts and transfers are excluded from revenue. Change the year at the top of the page.</p>
+  <div class="grid2">
+    <section><h2>Whole company</h2>${lines([['Income collected', c.inc], ['Project expenses attributed to artists', c.proj], ['Royalty expense after recoupment', c.roy], ['Shared / unassigned expenses', c.shared], ['Company profit / loss before tax', c.profit], ['Unassigned income included above', c.unassigned]])}</section>
+    <section><h2>Selected artist</h2><div class="tools">${artistSel('crArtist', P.crArtist)}</div><p class="note"><b>${esc(s.name)}</b></p>
+      ${lines([['Income collected', s.inc], ['Project expenses', s.costs], ['Royalty expense after recoupment', s.roy], ['Artist royalties still unpaid', s.unpaid], ['Company profit / loss', s.profit]])}<p class="note">Review / basis: ${chip(s.review)}</p>
+      <h3 style="margin-top:20px">Sharing</h3>${lines([['Income available for sharing', s.share], [`Label share — ${pctTxt(X.lshare)}`, s.label], [`Artist share — ${pctTxt(X.ashare)}`, s.artist], ['Recouped this period', s.recThis], ['Investment still to recover', s.left], ['Royalty cash still payable', s.payable]])}</section>
+  </div>
+  <section class="section"><h2>Every artist</h2>
+  ${ledger('crrows', rows.map(r => ({ ...r, _k: r.id })), [['Artist ID', r => r.id], ['Artist', r => r.name], ['Income collected', r => r.inc, 'm', 'sum'], ['Project money given', r => r.given, 'm', 'sum'], ['Other project expenses', r => r.other, 'm', 'sum'], ['Royalties paid', r => r.roy, 'm', 'sum'], ['Total project costs', r => r.costs, 'm', 'sum'], ['Artist share', r => pctTxt(r.share)], ['Royalty calculated', r => r.calc, 'm'], ['Cash royalty unpaid', r => r.unpaid, 'm'], ['Profit / loss', r => r.profit, 'm'], ['Result', r => chip(r.result), 'h'], ['Revenue basis', r => r.basis], ['Review', r => chip(r.review), 'h']], { empty: 'No artists yet.' })}
+  <p class="note">Per-artist profit excludes shared or unassigned office costs. Positive means profit; negative means loss. A review warning leaves profit blank until the royalty terms are clear. Transactions belong to an artist through their project, or through the payee matching the artist’s stage name.</p></section>`;
+};
+
+const DETAIL = [['projects', 'Projects'], ['funding', 'Funding'], ['contracts', 'Contracts'], ['txns', 'Transactions'], ['docs', 'Invoices and bills']];
+V.artists = () => {
+  const X = model(); const rows = search(list('artists'), ui.q.ar, ['id', 'name', 'legal', 'manager', 'email', 'phone']);
+  const xa = r => X.artists.get(r._k);
+  const id = list('artists').some(a => eq(a.id, P.arArtist)) ? P.arArtist : (list('artists')[0] || {}).id;
+  const R = id ? X.artistReport(id) : null;
+  let report = '<p class="note">Add an artist to see their report.</p>';
+  if (R) {
+    const a = R.a, k = R.contract, show = DETAIL.some(d => d[0] === P.arShow) ? P.arShow : 'txns', L2 = R.lists[show];
+    const cols = {
+      projects: [['Project ID', r => r.id], ['Title', r => r.title, 't', 1], ['Type', r => r.type], ['Start', r => r.start, 'd'], ['Target', r => r.target, 'd'], ['Status', r => chip(r.status), 'h'], ['Budget', r => r.budget, 'm', 'sum'], ['Income', r => X.projects.get(r._k).inc, 'm', 'sum'], ['Supplier payments', r => X.projects.get(r._k).sup, 'm', 'sum'], ['Money given', r => X.projects.get(r._k).given, 'm', 'sum'], ['Cash surplus', r => X.projects.get(r._k).surplus, 'm', 'sum'], ['Budget remaining', r => X.projects.get(r._k).left, 'm'], ['Check', r => chip(X.projects.get(r._k).check), 'h']],
+      funding: [['Funding ID', r => r.id], ['Project', r => r.proj], ['Purpose', r => r.purpose, 't', 1], ['Approved', r => r.date, 'd'], ['Approved (GHS)', r => r.amt, 'm', 'sum'], ['Paid', r => X.funding.get(r._k).paid, 'm', 'sum'], ['Outstanding', r => X.funding.get(r._k).out, 'm', 'sum'], ['Status', r => chip(X.funding.get(r._k).status), 'h'], ['Notes', r => r.notes, 't', 1], ['Check', r => chip(X.funding.get(r._k).check), 'h']],
+      contracts: [['Contract ID', r => r.id], ['Agreement', r => r.type], ['Start', r => r.start, 'd'], ['End', r => r.end, 'd'], ['Signing', r => chip(r.signing), 'h'], ['Signed', r => r.signed, 'd'], ['Revenue basis', r => r.basis], ['Artist share', r => pctTxt(r.ashare)], ['Label share', r => pctTxt(r.lshare)], ['Advance agreed', r => r.advance, 'm'], ['Notes', r => r.notes, 't', 1], ['Timing / review', r => chip(X.contracts.get(r._k).check), 'h']],
+      txns: TXC, docs: DOCC }[show];
+    const dmy = s => s ? fdate(s) : '';
+    report = `<div class="arhead"><div><h2>${esc(a.name)}</h2><p class="note">${esc(a.legal || '')}${a.status ? ' · ' + esc(a.status) : ''}${a.joined ? ' · joined ' + fdate(a.joined) : ''}</p></div><div class="tools">${artistSel('arArtist', id)}</div></div>
+    <div class="grid3">
+      <section><h3>Profile</h3><dl class="lines">${[['Phone', a.phone], ['Email', a.email], ['Manager / contact', a.manager], ['Projects', R.nProjects], ['Contracts', R.nContracts], ['Funding requests', R.nFunding]].map(([l, v]) => `<div><dt>${l}</dt><dd class="plain">${esc(v ?? '')}</dd></div>`).join('')}<div><dt>Record check</dt><dd class="plain">${chip(R.check)}</dd></div></dl>${a.notes ? `<p class="note">${esc(a.notes)}</p>` : ''}</section>
+      <section><h3>Income sharing, ${esc(P.year)}</h3>${lines([['Income available for sharing', R.inc], [`Label share — ${pctTxt(X.lshare)}`, R.label], [`Artist share — ${pctTxt(X.ashare)}`, R.artistShare]])}
+        <h3 style="margin-top:18px">Income, payments and funding</h3>${lines([['Income collected', R.inc], ['Project money given', R.given], ['Artist royalties paid', R.roy], ['Other project expenses', R.other], ['Approved funding to date', R.approved], ['Funding balance to pay', R.fundOut], ['Investment still to recoup', R.toRecoup], ['Cash royalties still unpaid', R.unpaid]])}</section>
+      <section><h3>Latest signed contract</h3>${k ? `<dl class="lines">${[['Contract', k.id], ['Agreement type', k.type], ['Artist / label share', `${pctTxt(k.ashare)} / ${pctTxt(k.lshare)}`], ['Revenue basis', k.basis], ['Contract dates', `${dmy(k.start)} to ${k.end ? dmy(k.end) : 'no end date'}`]].map(([l, v]) => `<div><dt>${l}</dt><dd class="plain">${esc(v ?? '')}</dd></div>`).join('')}</dl>
+        <p class="note">${eq(k.basis, 'Gross revenue') && typeof k.ashare === 'number' ? `Artist: ${pctTxt(k.ashare)} of income. Record label: ${pctTxt(k.lshare)} of income. These percentages apply directly to the income shown.` : ''} ${esc(k.notes || '')}</p>` : '<p class="note">No signed contract that has started by the end of the report year.</p>'}
+        <p class="note">Project funding is an expense when paid. Funding balances relate to approved project funding; a negative balance means overpayment.</p></section>
+    </div>
+    <div class="tools row"><label for="arShow">Show details</label><select id="arShow">${DETAIL.map(([v, l]) => `<option value="${v}"${v === show ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="note">${L2.length} record${L2.length === 1 ? '' : 's'} · full history</span></div>
+    ${ledger(show, L2, cols, { empty: 'Nothing recorded for this artist.' })}`;
+  }
+  return `<h1>Artists</h1><p class="sub">Use the exact stage name in Transactions for artist receipts and payments. External funding is excluded from artist figures.</p>
+  <div class="tools row"><input type="search" id="qAr" placeholder="Search artists" value="${esc(ui.q.ar || '')}" aria-label="Search artists"><span class="sp"></span>${addBtn('artists', 'New artist')}</div>
+  ${ledger('artists', rows, [['Artist ID', r => r.id], ['Stage name', r => r.name], ['Legal name', r => r.legal], ['Phone', r => r.phone], ['Manager / contact', r => r.manager, 't', 1], ['Joined', r => r.joined, 'd'], ['Status', r => chip(r.status), 'h'], ['Label income received', r => xa(r).inc, 'm', 'sum'], ['Project money given', r => xa(r).given, 'm', 'sum'], ['Other artist payouts', r => xa(r).payouts, 'm', 'sum'], ['Unpaid funding', r => xa(r).unpaid, 'm', 'sum'], ['Check', r => chip(xa(r).check), 'h']], { empty: 'No artists match.' })}
+  <section class="section artistrep"><h2>Artist report</h2>${report}</section>`;
+};
+
+V.contracts = () => {
+  const X = model(); const rows = search(list('contracts'), ui.q.co, ['id', 'artist', 'type', 'basis', 'notes', r => X.contracts.get(r._k).name]);
+  const x = r => X.contracts.get(r._k);
+  return `<h1>Artist contracts</h1><p class="sub">Copy the agreed terms from each contract. The advance agreed is not a payment. Royalties use the latest signed contract that has started by the end of the report year.</p>
+  <div class="tools row"><input type="search" id="qCo" placeholder="Search contracts" value="${esc(ui.q.co || '')}" aria-label="Search contracts"><span class="sp"></span>${addBtn('contracts', 'New contract')}</div>
+  ${ledger('contracts', rows, [['Contract ID', r => r.id], ['Artist ID', r => r.artist], ['Artist', r => x(r).name], ['Agreement', r => r.type], ['Start', r => r.start, 'd'], ['End', r => r.end, 'd'], ['Signing status', r => chip(r.signing), 'h'], ['Signed', r => r.signed, 'd'], ['Revenue basis', r => r.basis], ['Artist share', r => pctTxt(r.ashare)], ['Label share', r => pctTxt(r.lshare)], ['Advance agreed', r => r.advance, 'm', 'sum'], ['Notes', r => r.notes, 't', 1], ['Timing / review', r => chip(x(r).check), 'h']], { empty: 'No contracts match.' })}`;
+};
+
+V.projects = () => {
+  const X = model(); const rows = search(list('projects'), ui.q.p, ['id', 'artist', 'title', 'type', r => X.projects.get(r._k).name]);
+  const x = r => X.projects.get(r._k);
+  return `<h1>Artist projects</h1><p class="sub">Register each single, EP, video or show here first, then use its Project ID on funding, invoices and transactions. Projects include direct supplier costs plus money given to the artist.</p>
+  <div class="tools row"><input type="search" id="qP" placeholder="Search projects" value="${esc(ui.q.p || '')}" aria-label="Search projects"><span class="sp"></span>${addBtn('projects', 'New project')}</div>
+  ${ledger('projects', rows, [['Project ID', r => r.id], ['Artist', r => x(r).name], ['Title', r => r.title, 't', 1], ['Type', r => r.type], ['Start', r => r.start, 'd'], ['Target', r => r.target, 'd'], ['Status', r => chip(r.status), 'h'], ['Budget', r => r.budget, 'm', 'sum'], ['Income', r => x(r).inc, 'm', 'sum'], ['Supplier payments', r => x(r).sup, 'm', 'sum'], ['Money given', r => x(r).given, 'm', 'sum'], ['Cash surplus', r => x(r).surplus, 'm', 'sum'], ['Budget remaining', r => x(r).left, 'm'], ['Check', r => chip(x(r).check), 'h']], { empty: 'No projects match.' })}`;
+};
+
+V.funding = () => {
+  const X = model(); const rows = search(list('funding'), ui.q.fu, ['id', 'artist', 'proj', 'purpose', 'notes', r => X.funding.get(r._k).name]);
+  const x = r => X.funding.get(r._k);
+  return `<h1>Artist funding</h1><p class="sub">Record approved project funding here. The money actually given to the artist is entered once in Transactions as “Money given to artists”, with this Funding ID. Open a funding request to record the money given.</p>
+  <div class="tools row"><input type="search" id="qFu" placeholder="Search funding" value="${esc(ui.q.fu || '')}" aria-label="Search funding"><span class="sp"></span>${addBtn('funding', 'New funding request')}</div>
+  ${ledger('funding', rows, [['Funding ID', r => r.id], ['Artist', r => x(r).name], ['Project', r => r.proj], ['Purpose', r => r.purpose, 't', 1], ['Approved', r => r.date, 'd'], ['Approved amount', r => r.amt, 'm', 'sum'], ['Amount paid', r => x(r).paid, 'm', 'sum'], ['Outstanding', r => x(r).out, 'm', 'sum'], ['Status', r => chip(x(r).status), 'h'], ['Notes', r => r.notes, 't', 1], ['Check', r => chip(x(r).check), 'h']], { empty: 'No funding requests match.' })}`;
+};
+
+V.recoup = () => {
+  const X = model(), x = r => X.recoup.get(r._k);
+  return `<h1>Artist royalty recoupment</h1><p class="sub">One agreed arrangement per artist: when recoupment starts and the approved investment. Artist royalties (${pctTxt(X.ashare)} of gross income) first recover the approved investment; only what is left after recoupment is payable in cash. Recoupment creates no bank movement.</p>
+  <div class="tools row"><span class="sp"></span>${addBtn('recoup', 'New arrangement')}</div>
+  ${ledger('recoup', list('recoup'), [['Artist ID', r => r.artist], ['Artist', r => x(r).name], ['Recoupment start', r => r.start, 'd'], ['Approved investment', r => r.invest, 'm', 'sum'], ['Royalties earned to date', r => x(r).earned, 'm', 'sum'], ['Recouped to date', r => x(r).recouped, 'm', 'sum'], ['Investment left to recover', r => x(r).left, 'm', 'sum'], ['Cash entitlement after recoup', r => x(r).entitle, 'm', 'sum'], ['Royalties paid to date', r => x(r).paid, 'm', 'sum'], ['Cash royalties still payable', r => x(r).payable, 'm', 'sum'], ['Recouped this period', r => x(r).recThis, 'm', 'sum'], ['Net royalty earned this period', r => x(r).netThis, 'm', 'sum'], ['Check', r => chip(x(r).check), 'h'], ['Agreement notes', r => r.notes, 't', 1]], { empty: 'No recoupment arrangements yet.' })}
+  <p class="note">Cumulative amounts run from the agreed start date to the end of the report year; “this period” excludes amounts recovered before the report year started. The approved investment is a cumulative cap, not a new expense: don’t enter the project payment again. Get agreement before adding another artist; changes to past terms need review.</p>`;
+};
+
+const TXC = [['ID', r => r.id], ['Date', r => r.date, 'd'], ['Type', r => r.type], ['Invoice / Funding ID', r => r.link], ['Category', r => r.cat], ['Artist / client / payee', r => model().txns.get(r._k).party, 't', 1], ['Project', r => r.proj], ['Description', r => r.desc, 't', 1], ['Amount', r => r.amt, 'm', 'sum'], ['Account', r => r.acct], ['Method', r => r.method], ['Check', r => chip(model().txns.get(r._k).check), 'h'], ['Payment status', r => chip(model().txns.get(r._k).status), 'h']];
+V.transactions = () => {
+  const X = model(); let rows = list('txns');
+  const f = ui.f;
+  if (f.tType) rows = rows.filter(r => eq(r.type, f.tType));
+  if (f.tMonth) rows = rows.filter(r => (r.date || '').slice(0, 7) === f.tMonth);
+  if (f.tArtist) rows = rows.filter(r => eq(X.txns.get(r._k).artistId, f.tArtist));
+  if (ui.tf === 'issues') rows = rows.filter(r => { const c = X.txns.get(r._k).check; return c && c !== 'OK'; });
+  rows = search(rows, ui.q.t, ['id', 'payee', 'desc', 'cat', 'acct', 'notes', 'link', 'proj', 'by', r => X.txns.get(r._k).party]);
+  const sum = ty => rows.filter(r => eq(r.type, ty)).reduce((a, r) => a + (+r.amt || 0), 0);
+  const months = uniq(list('txns').map(t => (t.date || '').slice(0, 7))).filter(Boolean).sort().reverse();
+  return `<h1>Transactions</h1><p class="sub">Every actual receipt and payment, once. For money given to an artist choose that Type and the Funding ID; the artist’s name fills in by itself. For anything else, enter the payee.</p>
+  <div class="tools row"><input type="search" id="qT" placeholder="Search ID, payee, description, notes" value="${esc(ui.q.t || '')}" aria-label="Search transactions">
+  <select id="tType" aria-label="Type"><option value="">All types</option>${L.type.map(t => `<option${f.tType === t ? ' selected' : ''}>${t}</option>`).join('')}</select>
+  <select id="tArtist" aria-label="Artist"><option value="">All artists</option>${list('artists').map(a => `<option value="${esc(a.id)}"${eq(f.tArtist, a.id) ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
+  <select id="tMonth" aria-label="Month"><option value="">All months</option>${months.map(m => `<option value="${m}"${f.tMonth === m ? ' selected' : ''}>${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join('')}</select>
+  <select id="tFlag" aria-label="Show"><option value="">All records</option><option value="issues"${ui.tf === 'issues' ? ' selected' : ''}>Failing record check</option></select>
+  <span class="sp"></span>${ro() ? '' : '<button class="btn" id="trf">Record a transfer</button>'}${addBtn('txns', 'New transaction')}</div>
+  <p class="sum">${rows.length} record${rows.length === 1 ? '' : 's'} · income ${cedi(r2(sum('Income')))} · expenses ${cedi(r2(sum('Expense')))} · given to artists ${cedi(r2(sum('Money given to artists')))}</p>
+  ${ledger('txns', rows, TXC, { empty: 'No transactions match.' })}
+  <p class="note">Document total paid and outstanding repeat for every payment against the same invoice, bill or funding request; open the document for its balance rather than adding them up.</p>`;
+};
+
+const DOCC = [['Document ID', r => r.id], ['Type', r => r.kind], ['Client / supplier', r => r.party, 't', 1], ['Project', r => r.proj], ['Issued', r => r.issue, 'd'], ['Due', r => r.due, 'd'], ['Description', r => r.desc, 't', 1], ['Total due', r => r.total, 'm', 'sum'], ['Total paid', r => model().docs.get(r._k).paid, 'm', 'sum'], ['Outstanding', r => model().docs.get(r._k).out, 'm', 'sum'], ['Status', r => chip(model().docs.get(r._k).status), 'h'], ['Days overdue', r => model().docs.get(r._k).days, 'm'], ['Check', r => chip(model().docs.get(r._k).check), 'h']];
+V.invoices = () => {
+  const rows = search(list('docs'), ui.q.i, ['id', 'party', 'desc', 'proj']);
+  return `<h1>Invoices and bills</h1><p class="sub">Record each client invoice or supplier bill once. Payments update from Transactions with the matching Document ID, up to the report end (${fdate(model().end)}). Open a document to record a payment against it.</p>
+  <div class="tools row"><input type="search" id="qI" placeholder="Search invoices and bills" value="${esc(ui.q.i || '')}" aria-label="Search"><span class="sp"></span>${addBtn('docs', 'New invoice or bill')}</div>
+  ${ledger('docs', rows, DOCC, { empty: 'No invoices or bills match.' })}`;
+};
+
+V.accounts = () => {
+  const X = model(), xa = r => X.accounts.get(r._k), xr = r => X.recon.get(r._k);
+  const reg = new Set(list('accounts').map(a => lc(a.name))), un = new Map();
+  for (const t of list('txns')) if (!bl(t.acct) && !reg.has(lc(t.acct))) { const o = un.get(lc(t.acct)) || { n: t.acct, c: 0, s: 0 }; o.c++; o.s += +t.amt || 0; un.set(lc(t.acct), o); }
+  const recon = [...list('recon')].sort((a, b) => (b.asat || '').localeCompare(a.asat || '') || (b._seq - a._seq));
+  return `<h1>Account balance</h1><p class="sub">Set up each account once, with the true opening date and the balance before any movement on that date. Money in and out comes only from Transactions, including transfers. Royalties kept back for recoupment are not a bank payment.</p>
+  <div class="tools row"><label for="pAsat">Balance as at</label><input type="date" id="pAsat" value="${esc(P.asat)}"><span class="note">Change the date to check the books against a statement or count on that day.</span><span class="sp"></span>${addBtn('accounts', 'New account')}</div>
+  ${ledger('accounts', list('accounts'), [['Account', r => r.name], ['Type', r => r.type], ['Opening date', r => r.open, 'd'], ['Opening balance', r => r.opening, 'm'], ['Money in', r => xa(r).inc, 'm'], ['Money out', r => xa(r).out, 'm'], ['Book balance', r => xa(r).book, 'm', 'sum'], ['Reported balance', r => xa(r).reported, 'm', 'sum'], ['Difference', r => xa(r).diff, 'm', 'sum'], ['Record check', r => chip(xa(r).check), 'h'], ['Notes', r => r.notes, 't', 1]], { empty: 'No accounts set up yet. Add each bank, MoMo and cash account with its opening date and balance.' })}
+  <p class="note">The reported balance comes from the last valid balance update below for this exact as-at date. Matching balances alone don’t prove the transactions are right; check the evidence too.</p>
+  ${un.size ? `<div class="section"><h3>Account names in transactions that aren’t set up here</h3><p class="note">Payments recorded against these names don’t reach any balance above. Add them as accounts (opening date and balance) to track them, or correct the account on the transaction.</p>
+  <div class="scroll"><table class="ledger"><thead><tr><th>Name used</th><th class="m">Transactions</th><th class="m">Amount moved</th></tr></thead><tbody>${[...un.values()].map(o => `<tr><td>${esc(o.n)}</td><td class="m">${o.c}</td><td class="m">${money(r2(o.s))}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+  <div class="section"><div class="row"><h2>Bank reconciliation</h2><span class="sp"></span>${addBtn('recon', 'Add balance update')}</div>
+  <p class="note">One row per balance update, newest first; keep the old ones. Compare deposits and payments with a statement before choosing Completed. A CEO update alone stays “Awaiting verification”. Don’t enter a reported balance as another deposit.</p>
+  ${ledger('recon', recon, [['Balance as at', r => r.asat, 'd'], ['Received', r => r.recv, 'd'], ['Account', r => r.acct], ['Reported', r => r.reported, 'm'], ['Workbook balance', r => xr(r).wb, 'm'], ['Difference', r => xr(r).diff, 'm'], ['Evidence', r => r.ev], ['Reference', r => r.evref, 't', 1], ['Compared', r => r.cmp], ['Reviewed by', r => r.rev], ['Status', r => chip(xr(r).status), 'h'], ['Notes', r => r.notes, 't', 1], ['Check', r => chip(xr(r).check), 'h']], { empty: 'No balance updates yet.' })}</div>`;
+};
+
+V.staff = () => {
+  const X = model(); const rows = search(list('staff'), ui.q.s, ['id', 'name', 'role', 'dept', 'phone', 'email', 'provider']);
+  return `<h1>Staff register</h1><p class="sub">Each staff member once, with a unique Staff ID. Payment details are where their pay is sent. The monthly salary is a reference: this register doesn’t post salary payments or change balances; record actual salary payments as Expense in Transactions.</p>
+  <div class="tools row"><input type="search" id="qS" placeholder="Search staff" value="${esc(ui.q.s || '')}" aria-label="Search"><span class="sp"></span>${addBtn('staff', 'New staff member')}</div>
+  ${ledger('staff', rows, [['Staff ID', r => r.id], ['Name', r => r.name], ['Role', r => r.role, 't', 1], ['Department', r => r.dept], ['Phone', r => r.phone], ['Joined', r => r.joined, 'd'], ['Status', r => chip(r.status), 'h'], ['Pay by', r => r.method], ['Provider', r => r.provider], ['Account no.', r => mask(r.acctno), 'h'], ['Monthly salary', r => r.salary, 'm', 'sum'], ['Check', r => chip(X.staff.get(r._k).check), 'h']], { empty: 'No staff match.' })}`;
+};
+
+/* ---------- activity: every change, by whom, when ---------- */
+function entries() {
+  const out = [];
+  for (const c of COLS) for (const [k, r] of raw[c]) for (const h of (r._h || [])) if (h.a !== 'import') out.push({ c, k, r, h });
+  if (listsDoc) for (const h of (listsDoc._h || [])) out.push({ c: 'lists', k: 'custom', r: listsDoc, h });
+  return out.sort((a, b) => (b.h.t || '').localeCompare(a.h.t || ''));
+}
+function newCount() { if (!lastSeen || !uid) return 0; return entries().filter(e => e.h.t > lastSeen && e.h.by !== uid).length; }
+const who = id => id ? (id === uid ? 'You' : (names.get(id) || 'Someone')) : 'Someone';
+function fieldLabel(c, f) { return (F[c].find(x => x.f === f) || {}).l || f; }
+function fval(c, f, v) { const d = F[c].find(x => x.f === f) || {}; if (bl(v)) return '(blank)'; if (d.t === 'date') return fdate(v); if (d.t === 'num') return money(+v); if (d.t === 'pct') return pctTxt(+v); if (c === 'staff' && f === 'acctno') return '•••• ' + String(v).slice(-4); const s = String(v); return s.length > 60 ? s.slice(0, 57) + '…' : s; }
+const VERB = { create: 'added', edit: 'edited', delete: 'deleted', restore: 'restored' };
+V.activity = () => {
+  const all = entries(), imported = COLS.reduce((a, c) => a + [...raw[c].values()].filter(r => (r._h || []).some(h => h.a === 'import')).length, 0);
+  const people = uniq(all.map(e => e.h.by || '')); const pf = ui.f.aWho || '';
+  const rows = all.filter(e => !pf || e.h.by === pf).slice(0, 300);
+  let day = '', html = '';
+  for (const e of rows) {
+    const d = new Date(e.h.t), dk = d.toDateString();
+    if (dk !== day) { day = dk; const y = new Date(Date.now() - 864e5).toDateString(); html += (html ? '</ul>' : '') + `<p class="day">${dk === new Date().toDateString() ? 'Today' : dk === y ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p><ul class="feed">`; }
+    if (e.c === 'lists') { const isN = prevSeen && e.h.t > prevSeen && e.h.by !== uid; html += `<li class="${isN ? 'new' : ''}"><time>${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</time><div><b>${esc(who(e.h.by))}</b> ${listText(e.h)}${isN ? ' <span class="chip warn">New</span>' : ''}</div></li>`; continue; }
+    const ch = e.h.ch ? Object.entries(e.h.ch).map(([f, [o, nn]]) => `${esc(fieldLabel(e.c, f))}: ${esc(fval(e.c, f, o))} → ${esc(fval(e.c, f, nn))}`).join(' · ') : '';
+    const isNew = prevSeen && e.h.t > prevSeen && e.h.by !== uid;
+    html += `<li class="${isNew ? 'new' : ''}"><time>${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</time><div><b>${esc(who(e.h.by))}</b> ${VERB[e.h.a] || esc(e.h.a)} ${esc(SEC[e.c])} <a href="#" data-open="${e.c}" data-k="${esc(e.k)}">${esc(label(e.c, e.r))}</a>${isNew ? ' <span class="chip warn">New</span>' : ''}${ch ? `<span class="ch">${ch}</span>` : ''}</div></li>`;
+  }
+  const deleted = COLS.flatMap(c => list(c, true).map(r => ({ c, r })));
+  return `<h1>Activity</h1><p class="sub">Every addition, edit and deletion, with who made it and when. ${imported} records were imported from the Excel workbook on ${fdate('2026-12-16')}.</p>
+  <div class="tools row"><select id="aWho" aria-label="Person"><option value="">Everyone</option>${people.map(p => `<option value="${esc(p)}"${pf === p ? ' selected' : ''}>${esc(who(p))}</option>`).join('')}</select></div>
+  ${html ? html + '</ul>' : '<div class="empty">No changes since the workbook was imported.</div>'}
+  <div class="section"><h2>Deleted records</h2><p class="note">Deleted records leave the books but stay here so they can be checked or restored.</p>
+  ${deleted.length ? `<ul class="feed">${deleted.map(({ c, r }) => `<li><time>${esc(fdate((r._u || '').slice(0, 10)))}</time><div>${esc(SEC[c])} <b>${esc(label(c, r))}</b> deleted by ${esc(who(r._ub))}${ro() ? '' : ` <button class="btn sm" data-restore="${c}" data-k="${esc(r._k)}">Restore</button>`}</div></li>`).join('')}</ul>` : '<p class="note">None.</p>'}</div>`;
+};
+
+const GUIDE = [['Start', 'Set up each company account (bank, MoMo, cash) once under Accounts, with its opening date and balance. Use the same account names on every transaction.'],
+  ['Daily payments', 'Transactions holds actual cash receipts and payments. Give every row a unique ID such as UD-TXN-001. Use positive amounts.'],
+  ['Office payments', 'Record rent, salaries and utilities as Expense in Transactions. Use Other and describe the cost if needed.'],
+  ['Documents', 'Enter invoices and supplier bills once. Record each actual payment in Transactions with the matching Document ID. Total paid, outstanding and status update automatically.'],
+  ['Payment columns', 'Document totals on transactions repeat for every payment on the same document. Don’t add them up; use the invoices and bills register.'],
+  ['External funding', 'Money allocated to the label is not a new bank receipt. Record approved artist amounts in Funding, then record the actual artist payment once. External funding means actual money received from outside Ulta Dharma.'],
+  ['Transfers', 'Moving money between Ulta Dharma’s accounts uses Transfer out and Transfer in for the same amount. Record a transfer writes both.'],
+  ['Own accounts', 'Ulta Dharma uses its own bank account. Enter every actual receipt and payment once in Transactions; balances and reconciliation calculate from those records.'],
+  ['Review', 'Check the record check column for missing details and duplicate IDs. Reconcile accounts to statements. Unmatched documents show in the payment status.'],
+  ['Report basis', 'These are cash records. They don’t produce a tax return, an accrual profit statement, a balance sheet or payroll deductions.'],
+  ['Artist project funding', 'First record the approved amount in Funding. Then record the actual money given in Transactions as Money given to artists, with the Funding ID and Project ID; the artist’s name fills in by itself.'],
+  ['Artist spending', 'If money has already been given to an artist, don’t record the artist spending that same money as another label payment. Only actual payments from label accounts go in Transactions.'],
+  ['Project IDs', 'Use the same Project ID on funding approvals, transactions and invoices or bills. Projects include direct supplier costs plus money given to the artist.'],
+  ['Artist contracts', 'Copy the agreed revenue basis, shares, advances and recovery terms. Artist funding outstanding means approved cash still to pay, not artist debt.'],
+  ['Bank reconciliation', 'Add one dated check per CEO or statement update. Account Balance uses the last valid check for its as-at date. A CEO update alone stays unverified.'],
+  ['1. Artist IDs', 'Enter each Artist ID once in Artists. Choose it on contracts, projects, funding and recoupment; the artist’s name fills in by itself.'],
+  ['2. Project IDs', 'Enter each Project ID once in Projects. Choose it on funding, invoices and bills, and transactions.'],
+  ['3. Funding and invoice IDs', 'Funding / Request IDs come from Funding, Document IDs from Invoices and bills. On a transaction, the Invoice / Funding ID list shows funding IDs when the Type is Money given to artists, and invoice and bill IDs otherwise.'],
+  ['4. Transaction IDs', 'Each actual payment or receipt gets its own Transaction ID. Don’t reuse another payment’s ID.']];
+V.guide = () => `<h1>How to keep the books</h1><p class="sub">The rules from the Ulta Dharma workbook’s Guide sheet, as they apply here.</p>
+  <section><h2>What changed from the Excel file</h2><dl class="guide">
+  <dt>One sign-in, two companies</dt><dd>The same username and password open Pixel Bloom and Ulta Dharma. Switch between them with the button at the top of the page. The CEO decides who can open which.</dd>
+  <dt>One shared copy</dt><dd>Everyone with access sees the same books, live. Changes appear for the CEO as soon as they’re saved.</dd>
+  <dt>Forms instead of cells</dt><dd>Click any row to open it. Dropdowns follow the workbook: the Invoice / Funding ID list changes with the Type, and project lists follow the chosen artist. Required fields must be filled before saving, and duplicate IDs are refused.</dd>
+  <dt>Every change is recorded</dt><dd>Activity lists who added, edited or deleted what, and when, with the old and new values. Deleted records can be restored.</dd>
+  <dt>All formulas carried over</dt><dd>Record checks, document and funding balances, the company report, royalties, recoupment, the artist report, account balances and reconciliation differences calculate exactly as in the workbook.</dd>
+  <dt>Shortcuts</dt><dd>Open an invoice or bill to record a payment against it. Open a funding request to record the money given to the artist. Record a transfer writes both the Transfer out and Transfer in rows.</dd>
+  <dt>Your own categories</dt><dd>The Categories tab lets you add transaction categories, payment methods, departments, agreement types and project types. You can also click “+ New” beside those dropdowns while filling in a form.</dd>
+  <dt>Excel copy</dt><dd>Download Excel (top of the page) saves the current books as a workbook, one sheet per register.</dd></dl></section>
+  <section class="section"><h2>Workbook guide</h2><dl class="guide">${GUIDE.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`;
+
+/* ---------- sign-in screen ---------- */
+const LOGO = SELF ? '<div class="dual">' + PB_MARK + UD_MARK + '</div>' : coLogo(CO);
+function gateHtml() {
+  const full = names.get(uid) && names.get(uid) !== 'Someone' ? names.get(uid) : '', nm = full ? esc(full.split(' ')[0]) : '';
+  let t, b, btn = '';
+  if (!rolesReady) { t = 'Signing you in…'; b = 'Checking your account and what you’re allowed to see.'; }
+  else if (accessErr) { t = 'You can’t open these books yet'; b = esc(accessErr); }
+  else if (role === 'ceo') { t = `Welcome${nm ? ', ' + nm : ''}`; b = 'You’re signed in as the <b>CEO</b>, the owner of these books. You’ll see a plain-English summary of the business, every change your team makes, and who can get in.'; btn = 'Open CEO summary'; }
+  else if (role === 'officer') { t = `Welcome${nm ? ', ' + nm : ''}`; b = 'You’re signed in as the <b>Accounts officer</b>. Everything you record is saved straight away, with your name and the time, and the CEO can see it.'; btn = 'Open the books'; }
+  else if (role === 'viewer') { t = `Welcome${nm ? ', ' + nm : ''}`; b = 'You’re signed in with <b>view-only</b> access. You can read the books but not change them.'; btn = 'Open the books'; }
+  else if (role === 'blocked') { t = 'No access'; b = 'Your account doesn’t have access to these books. If you think this is a mistake, speak to the CEO.'; }
+  else { t = `Hello${nm ? ', ' + nm : ''}`; b = presenceOk ? 'You’re signed in, but the CEO hasn’t approved you yet. Your request has been sent to them. This page opens by itself as soon as you’re approved.' : 'You’re signed in, but the CEO hasn’t approved you yet. Ask them to approve you in Team & access.'; }
+  return `<section class="gate"><div class="card">${LOGO}<h1>${t}</h1><p>${b}</p>${btn ? `<button class="btn pri big" id="enter">${btn}</button>` : ''}
+  <div class="who"><span>Signed in${full ? ` as <b>${esc(full)}</b>` : ''} with your Claude account${role && rolesReady && !accessErr ? ` · <b>${ROLE_LABEL[role]}</b>` : ''}.</span></div>
+  <p class="note">Not you? Sign out of Claude, then sign in with your own account. Each person uses their own sign-in, so every change in the books shows who made it.</p></div></section>`;
+}
+
+/* ---------- plain-English helpers ---------- */
+const r2 = x => Math.round(x * 100) / 100;
+const pc = (v, t) => !t ? '0%' : v > 0 && v / t < 0.005 ? '<1%' : Math.round(v / t * 100) + '%';
+const monthName = m => `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
+const nameOf = id => id === uid ? (names.get(uid) && names.get(uid) !== 'Someone' ? names.get(uid) + ' (you)' : 'You') : (names.get(id) || 'Someone');
+const roleOf = id => id === uid && owner ? 'ceo' : (roles[id] || 'pending');
+function when(t) {
+  if (!t) return '—'; const d = new Date(t), y = new Date(Date.now() - 864e5);
+  const hm = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? `today at ${hm}` : d.toDateString() === y.toDateString() ? `yesterday at ${hm}` : `${d.getDate()} ${MON[d.getMonth()]} at ${hm}`;
+}
+function sentence(e) {
+  const r = e.r, w = esc(who(e.h.by)), a = e.h.a;
+  if (e.c === 'lists') return `${w} ${listText(e.h)}`;
+  if (e.c === 'txns') {
+    const amt = cedi(+r.amt || 0), ty = lc(r.type), x = model().txns.get(e.k), p = esc((x && x.party) || r.payee || '');
+    const what = ty === 'income' ? `money received from ${p}` : ty === 'expense' ? `a payment to ${p}` : ty === 'money given to artists' ? `money given to ${p}` : ty === 'transfer out' ? `money moved out of ${esc(r.acct)}` : ty === 'transfer in' ? `money moved into ${esc(r.acct)}` : `outside funding from ${p}`;
+    if (a === 'create') return `${w} recorded ${what}: <b>${amt}</b>${r.desc ? ' for ' + esc(r.desc) : ''}`;
+    if (a === 'delete') return `${w} <b class="neg">deleted</b> ${what} of <b>${amt}</b> (${esc(r.id)})`;
+    if (a === 'restore') return `${w} restored ${what} of <b>${amt}</b> (${esc(r.id)})`;
+  }
+  const lab = esc(label(e.c, e.r));
+  if (a === 'create') return `${w} added ${esc(SEC[e.c])} <b>${lab}</b>`;
+  if (a === 'delete') return `${w} <b class="neg">deleted</b> ${esc(SEC[e.c])} <b>${lab}</b>`;
+  if (a === 'restore') return `${w} restored ${esc(SEC[e.c])} <b>${lab}</b>`;
+  const ch = Object.entries(e.h.ch || {}).map(([f, [o, n]]) => `${esc(lc(fieldLabel(e.c, f)))} from ${esc(fval(e.c, f, o))} to ${esc(fval(e.c, f, n))}`).join(', ');
+  return `${w} changed ${esc(SEC[e.c])} <b>${lab}</b>${ch ? ': ' + ch : ''}`;
+}
+
+/* ---------- CEO summary: the label's books in plain English ---------- */
+V.ceo = () => {
+  const X = model(), d = X.dash, tx = list('txns'), co = X.company;
+  const me = names.get(uid) && names.get(uid) !== 'Someone' ? names.get(uid).split(' ')[0] : '';
+  const hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  const span = String(P.year) === TODAY.slice(0, 4) ? `So far in ${P.year}` : `In ${P.year}`;
+  const top = X.cats[0], spent = X.cats.reduce((a, c) => a + c[1], 0);
+  const head = d.inc === 0 && d.paid === 0 && d.fund === 0 ? `${span}, no money has been recorded coming in or going out of Ulta Dharma.` : `${span}, Ulta Dharma took in ${cedi(r2(d.inc))} and paid out ${cedi(r2(d.paid))}.`;
+  const lead = [d.fund > 0 ? `It also received ${cedi(r2(d.fund))} of outside funding.` : '', d.net < 0 ? `Overall that’s <b>${cedi(r2(-d.net))} more going out than coming in</b>.` : d.net > 0 ? `Overall that leaves <b>${cedi(r2(d.net))} more coming in than going out</b>.` : '', top ? `The biggest cost was ${esc(lc(top[0]))}: ${cedi(top[1])}, or ${pc(top[1], spent)} of everything paid out.` : ''].filter(Boolean).join(' ');
+
+  /* health checks, each answered in a sentence */
+  const H = [];
+  const lastDate = tx.reduce((m, t) => (t.date || '') > m ? t.date : m, '');
+  const days = lastDate ? Math.round((Date.parse(TODAY) - Date.parse(lastDate)) / 864e5) : null;
+  H.push({ q: 'Are the books up to date?', v: 'transactions', lv: days === null ? 'bad' : days <= 7 ? 'good' : days <= 14 ? 'warn' : 'bad', a: lastDate ? `The latest entry is dated ${fdate(lastDate)} (${days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago'}).` : 'Nothing has been recorded yet.' });
+  const accX = list('accounts').map(a => ({ a, x: X.accounts.get(a._k) })), off = accX.filter(o => o.x.check === 'Investigate difference');
+  const reg = new Set(list('accounts').map(a => lc(a.name))), untracked = uniq(tx.filter(t => !bl(t.acct) && !reg.has(lc(t.acct))).map(t => t.acct));
+  H.push({ q: 'Does the money match the books?', v: 'accounts', lv: off.length ? 'bad' : accX.length && accX.every(o => o.x.check === 'Balances match - check evidence') && !untracked.length ? 'good' : 'warn',
+    a: off.length ? off.map(o => `${esc(o.a.name)}: the statement shows ${cedi(Math.abs(o.x.diff))} ${o.x.diff > 0 ? 'more' : 'less'} than the books`).join('. ') + '.' : !accX.length ? `No bank, MoMo or cash accounts have been set up yet${untracked.length ? `, so the ${untracked.map(esc).join(', ')} money can’t be checked` : ''}.` : accX.every(o => o.x.check === 'Balances match - check evidence') ? `Every account matches its update for ${fdate(X.asat)}.` : `Not every account has a balance check for ${fdate(X.asat)}.` });
+  const lateIn = list('docs').filter(x => eq(x.kind, 'Client invoice') && X.docs.get(x._k).out > 0 && X.docs.get(x._k).days > 0), lateInSum = r2(lateIn.reduce((a, x) => a + X.docs.get(x._k).out, 0));
+  H.push({ q: 'Are clients paying on time?', v: 'invoices', lv: lateIn.length ? 'bad' : 'good', a: lateIn.length ? `${lateIn.slice(0, 2).map(x => esc(x.party)).join(' and ')}${lateIn.length > 2 ? ` and ${lateIn.length - 2} more` : ''} ${lateIn.length === 1 ? 'is' : 'are'} late paying ${cedi(lateInSum)}.` : 'No client is late paying.' });
+  const fu = list('funding').map(f => ({ f, x: X.funding.get(f._k) })), fOver = fu.filter(o => o.x.status === 'Overpaid'), fOpen = fu.filter(o => o.x.status === 'Unpaid' || o.x.status === 'Partially paid');
+  H.push({ q: 'Is artist funding on track?', v: 'funding', lv: fOver.length ? 'bad' : fOpen.length ? 'warn' : 'good', a: fOver.length ? `${fOver.map(o => `${esc(o.x.name)} was given ${cedi(r2(-o.x.out))} more than approved (${esc(o.f.id)})`).join('. ')}.` : fOpen.length ? `${cedi(r2(fOpen.reduce((a, o) => a + o.x.out, 0)))} of approved funding hasn’t been given yet: ${fOpen.slice(0, 3).map(o => `${esc(o.x.name)} ${cedi(r2(o.x.out))}`).join(', ')}.` : 'All approved funding has been given.' });
+  const rev = co.rows.filter(r => /^review/i.test(r.review));
+  H.push({ q: 'Are the artists’ royalty terms clear?', v: 'company', lv: rev.length ? 'warn' : 'good', a: rev.length ? `${rev.map(r => `${esc(r.name)}: ${esc(lc(r.review))}`).join('. ')}.` : 'Every artist with income has a signed contract the books can use.' });
+
+  /* artists at a glance */
+  const arts = co.rows.map(r => { const rc = list('recoup').find(x => eq(x.artist, r.id)), rx = rc ? X.recoup.get(rc._k) : null; return { r, left: rx && typeof rx.left === 'number' ? rx.left : null }; });
+
+  /* where money came from */
+  const inP = t => !bl(t.date) && t.date >= X.start && t.date <= X.end;
+  const from = new Map(); for (const t of tx) if (eq(t.type, 'Income') && inP(t)) { const who = X.txns.get(t._k).party || 'Not named'; from.set(who, r2((from.get(who) || 0) + (+t.amt || 0))); }
+  const fromL = [...from].sort((a, b) => b[1] - a[1]), fromT = fromL.reduce((a, x) => a + x[1], 0);
+  const cats = X.cats.slice(0, 6); if (X.cats.length > 6) cats.push(['Everything else', r2(X.cats.slice(6).reduce((a, c) => a + c[1], 0))]);
+  const bars = (rows, tot, cls) => rows.length ? `<div class="bars">${rows.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><b>${cedi(v)} <small>${pc(v, tot)}</small></b><div><i class="${cls}" style="width:${(v / Math.max(1, rows[0][1]) * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>` : '<p class="note">Nothing in this period.</p>';
+
+  /* owed to us / by us */
+  const owedTo = list('docs').filter(x => eq(x.kind, 'Client invoice') && X.docs.get(x._k).out > 0);
+  const owedBy = [...list('docs').filter(x => eq(x.kind, 'Supplier bill') && X.docs.get(x._k).out > 0).map(x => [esc(x.party), X.docs.get(x._k).out, `bill due ${fdate(x.due)}${X.docs.get(x._k).days > 0 ? ' · <span class="neg">late</span>' : ''}`]),
+    ...fOpen.map(o => [`${esc(o.x.name)} (artist funding)`, o.x.out, `${esc(o.f.id)} · approved ${fdate(o.f.date)}, not yet given`]),
+    ...co.rows.filter(r => typeof r.unpaid === 'number' && r.unpaid > 0).map(r => [`${esc(r.name)} (royalties)`, r.unpaid, 'cash royalties still payable'])];
+
+  /* people and recent activity */
+  const ents = entries(), recent = ents.slice(0, 8), wk = new Date(Date.now() - 7 * 864e5).toISOString();
+  const team = [...members].filter(([id]) => id !== uid).map(([id, m]) => ({ id, ...m })).sort((a, b) => (b.last || '').localeCompare(a.last || ''));
+  const pend = team.filter(m => roleOf(m.id) === 'pending');
+  const deleted = ents.filter(e => e.h.a === 'delete' && e.h.by !== uid && e.h.t > wk);
+
+  /* questions to ask the accounts officer */
+  const Q = [];
+  for (const x of lateIn) Q.push(`When will ${esc(x.party)} pay the ${cedi(r2(X.docs.get(x._k).out))} they still owe? It was due on ${fdate(x.due)}.`);
+  for (const o of off) Q.push(`Why does the ${esc(o.a.name)} statement differ from the books by ${cedi(Math.abs(o.x.diff))}?`);
+  if (untracked.length) Q.push(`Payments went through ${untracked.map(esc).join(', ')}, which ${untracked.length === 1 ? 'isn’t' : 'aren’t'} set up under Account Balance. What was the opening balance, and on what date, so the books can track ${untracked.length === 1 ? 'it' : 'them'}?`);
+  for (const o of fOpen) { const same = tx.filter(t => eq(t.proj, o.f.proj) && eq(t.type, 'Expense') && Math.abs((+t.amt || 0) - o.x.out) < 0.005); if (same.length) Q.push(`${esc(o.f.id)} shows ${cedi(r2(o.x.out))} approved for ${esc(o.x.name)} as not yet given, but ${esc(same[0].id)} paid exactly that amount on the same project (${esc(o.f.proj)}) as an expense to ${esc(X.txns.get(same[0]._k).party)}. Was the funding paid through that payment? If so, it shouldn’t be counted as money still owed to ${esc(o.x.name)}.`); }
+  for (const o of fOver) Q.push(`${esc(o.x.name)} was given ${cedi(r2(-o.x.out))} more than the approved funding on ${esc(o.f.id)}. Was the extra approved?`);
+  for (const r of rev) Q.push(`${esc(r.name)}’s royalties can’t be worked out yet (${esc(lc(r.review))}). Can the contract or recoupment details be completed?`);
+  if (deleted.length) Q.push(`${deleted.length} record${deleted.length === 1 ? ' was' : 's were'} deleted in the last 7 days. What was the reason? (See Activity.)`);
+  const bad = COLS.reduce((a, c) => a + list(c).filter(r => { const x = X[c].get(r._k); return x && x.check && !['OK', 'Within contract dates', 'Balances match - check evidence'].includes(x.check) && c !== 'contracts' && c !== 'accounts'; }).length, 0);
+  if (bad) Q.push(`${bad} record${bad === 1 ? ' is' : 's are'} incomplete. Can ${bad === 1 ? 'it' : 'they'} be finished?`);
+
+  return `${pend.length && role === 'ceo' ? `<div class="banner">${pend.map(m => `<b>${esc(nameOf(m.id))}</b> is waiting for your approval to open the books.`).join(' ')} <a href="#team">Review in Team &amp; access</a></div>` : ''}
+  <p class="hello">${greet}${me ? ', ' + esc(me) : ''}. Here’s what’s happening in Ulta Dharma’s books.</p>
+  <h1 class="ceo">${head}</h1><p class="lead">${lead}</p>
+  <h2>Quick health check</h2>
+  <div class="health">${H.map(h => `<a href="#${h.v}" class="${h.lv}" data-flag="${h.f || ''}"><span class="ic">${h.lv === 'good' ? '✓' : '!'}</span><b>${h.q}</b><p>${h.a}${h.s ? ` <small>${h.s}</small>` : ''}</p></a>`).join('')}</div>
+  <section><h2>Artists at a glance, ${esc(P.year)}</h2>
+  <div class="scroll"><table class="ledger plainrows"><thead><tr><th>Artist</th><th class="m">Money earned for the label</th><th class="m">Spent on their projects</th><th class="m">Royalties owed to them</th><th class="m">Investment still to win back</th><th>Result</th></tr></thead><tbody>
+  ${arts.map(({ r, left }) => `<tr data-col="crrows" data-k="${esc(r.id)}" tabindex="0"><td><b>${esc(r.name)}</b><small class="blk">${esc(r.id)}</small></td><td class="m">${cedi(r2(r.inc))}</td><td class="m">${cedi(r2(r.costs))}</td><td class="m">${typeof r.unpaid === 'number' ? cedi(r2(r.unpaid)) : esc(r.unpaid)}</td><td class="m">${left === null ? '—' : cedi(r2(left))}</td><td>${chip(r.result)}</td></tr>`).join('') || '<tr><td colspan="6">No artists yet.</td></tr>'}</tbody></table></div>
+  <p class="note">Money earned is income received for the artist’s music, licensing and bookings. Spent on their projects is money given to the artist plus project costs. Royalties owed is cash the artist is due after their share has first repaid the label’s investment. Click an artist for their full report.</p></section>
+  <div class="grid2">
+    <section><h2>Money in and money out, month by month</h2><p class="note">Green is money received. Brown is money paid out. Hover over a month to see the amounts.</p>
+      <div class="legend"><span><i style="background:var(--inc)"></i>Money in</span><span><i style="background:var(--exp)"></i>Money out</span></div>
+      <div class="fig" id="chart"><svg role="img" aria-label="Money in and money out each month"></svg><div class="tip"></div></div></section>
+    <section><h2>Questions to ask your accounts officer</h2>${Q.length ? `<ol class="qs">${Q.map(q => `<li>${q}</li>`).join('')}</ol>` : '<p class="note">Nothing needs following up right now.</p>'}</section>
+  </div>
+  <div class="grid3">
+    <section><h2>Where the money went</h2>${bars(cats, spent, 'exp')}</section>
+    <section><h2>Where the money came from</h2>${bars(fromL.slice(0, 7), fromT, 'inc')}</section>
+    <section><h2>Cash and bank</h2>${accX.length ? `<dl class="lines">${accX.map(o => `<div><dt>${esc(o.a.name)}<small>${esc(o.x.check)}</small></dt><dd>${typeof o.x.book === 'number' ? cedi(r2(o.x.book)) : '—'}</dd></div>`).join('')}</dl>` : ''}
+      <p class="note">${accX.length ? `What the books say is in each account on ${fdate(X.asat)}.` : 'No accounts are set up yet.'}${untracked.length ? ` Money moved through ${untracked.map(esc).join(', ')}, which ${untracked.length === 1 ? 'isn’t' : 'aren’t'} tracked here yet.` : ''}</p></section>
+  </div>
+  <div class="grid3">
+    <section><h2>Money owed to Ulta Dharma</h2>${owedTo.length ? `<dl class="lines">${owedTo.map(x => `<div><dt>${esc(x.party)}<small>invoice due ${fdate(x.due)}${X.docs.get(x._k).days > 0 ? ' · <span class="neg">late</span>' : ''}</small></dt><dd>${cedi(r2(X.docs.get(x._k).out))}</dd></div>`).join('')}</dl>` : '<p class="note">No client owes anything right now.</p>'}</section>
+    <section><h2>Money Ulta Dharma owes</h2>${owedBy.length ? `<dl class="lines">${owedBy.map(([a, v, n]) => `<div><dt>${a}<small>${n}</small></dt><dd>${cedi(r2(v))}</dd></div>`).join('')}</dl>` : '<p class="note">Nothing owed right now.</p>'}</section>
+    <section><h2>Who’s been in the books</h2>${team.length ? `<dl class="lines">${team.map(m => `<div><dt>${esc(nameOf(m.id))}<small>${ROLE_LABEL[roleOf(m.id)]} · ${ents.filter(e => e.h.by === m.id && e.h.t > wk).length} changes this week</small></dt><dd class="plain">${esc(when(m.last))}</dd></div>`).join('')}</dl>` : (SELF ? '<p class="note">Nobody else has signed in yet. Add your accounts officer in Team &amp; access.</p>' : '<p class="note">Nobody else has signed in yet.</p>')}</section>
+  </div>
+  <section><h2>Latest changes</h2>${recent.length ? `<ul class="feed">${recent.map(e => `<li><time>${esc(when(e.h.t))}</time><div>${sentence(e)}</div></li>`).join('')}</ul><p><a href="#activity">See every change</a></p>` : '<p class="note">No changes since the books were moved online on 16 Dec 2026.</p>'}</section>
+  <details class="section gloss"><summary>What these words mean</summary><dl class="guide">
+    <dt>Money in (income received)</dt><dd>Cash actually received: streaming and music sales, licensing, bookings, management commission and merchandise.</dd>
+    <dt>External funding</dt><dd>Money received from outside Ulta Dharma. It adds to the cash but isn’t income from the music.</dd>
+    <dt>Money given to artists</dt><dd>Cash handed to an artist for an approved project, for example to pay for playlist pitching. It counts as a cost the moment it’s paid.</dd>
+    <dt>Label share and artist share</dt><dd>Each income receipt is split: ${pctTxt(X.lshare)} is the label’s, ${pctTxt(X.ashare)} is the artist’s royalty.</dd>
+    <dt>Recoupment</dt><dd>When the label has invested in an artist, the artist’s royalties first pay that investment back. Only what’s left after that is paid to the artist in cash. No money moves when royalties are recouped.</dd>
+    <dt>Royalties owed</dt><dd>The artist’s cash royalties not yet paid to them.</dd>
+    <dt>Advance agreed</dt><dd>An amount written into the contract. It isn’t a payment until it’s actually paid and recorded.</dd>
+    <dt>Transfer</dt><dd>Moving the label’s own money between its accounts, for example from the bank to MoMo. It isn’t spending.</dd>
+    <dt>Matching the books (reconciliation)</dt><dd>Checking a bank or MoMo statement against what the books say should be there. A difference means something wasn’t recorded, or was recorded wrongly.</dd>
+    <dt>Record check</dt><dd>The app’s automatic check that each entry is complete and not duplicated.</dd></dl></details>`;
+};
+
+/* ---------- Team & access (CEO only) ---------- */
+V.team = () => SELF ? teamSelf() : teamClaude();
+const teamClaude = () => {
+  const all = [...members].map(([id, m]) => ({ id, ...m })).sort((a, b) => (b.last || '').localeCompare(a.last || ''));
+  const pend = all.filter(m => m.id !== uid && roleOf(m.id) === 'pending'), rest = all.filter(m => !pend.includes(m));
+  const ents = entries(), cnt = id => ents.filter(e => e.h.by === id).length;
+  const btns = id => `<button class="btn pri" data-grant="officer" data-id="${esc(id)}">Approve as accounts officer</button><button class="btn" data-grant="viewer" data-id="${esc(id)}">View only</button><button class="btn danger" data-grant="blocked" data-id="${esc(id)}">Refuse</button>`;
+  return `<h1>Team and access</h1><p class="sub">Everyone signs in with their own Claude account, so every change in the books carries their name. You decide who gets in and what they can do.</p>
+  ${pend.length ? `<section class="pendbox"><h2>Waiting for your approval</h2>${pend.map(m => `<div class="req"><p><b>${esc(nameOf(m.id))}</b> signed in and asked to open the books ${esc(when(m.first))}.</p><div class="row">${btns(m.id)}</div></div>`).join('')}</section>` : ''}
+  <h2>Everyone who has signed in</h2>
+  <div class="scroll"><table class="ledger plainrows"><thead><tr><th>Person</th><th>Access</th><th>First signed in</th><th>Last opened the books</th><th class="m">Changes made</th></tr></thead><tbody>
+  ${rest.map(m => `<tr><td><b>${esc(nameOf(m.id))}</b></td><td>${m.id === uid && owner ? 'CEO (owner)' : `<select data-role="${esc(m.id)}" aria-label="Access for ${esc(nameOf(m.id))}">${['officer', 'viewer', 'blocked'].map(x => `<option value="${x}"${roleOf(m.id) === x ? ' selected' : ''}>${ROLE_LABEL[x]}</option>`).join('')}</select>`}</td><td>${esc(when(m.first))}</td><td>${esc(when(m.last))}</td><td class="m">${cnt(m.id)}</td></tr>`).join('') || '<tr><td colspan="5">Nobody yet.</td></tr>'}</tbody></table></div>
+  <section class="section"><h2>How to let your accounts officer in</h2><ol class="steps">
+    <li><b>Invite them.</b> Click Share on this page, type your accounts officer’s email, choose “Can edit”, then Invite. People given “Can view” or “Commenter” access can’t open the books at all. Don’t use “Anyone with the link”.</li>
+    <li><b>They sign in.</b> They open the invitation and sign in to Claude with that same email (if they don’t have a Claude account, they create one with it). They’ll see a screen saying they’re waiting for you.</li>
+    <li><b>Approve them here.</b> Their name appears at the top of this page. Choose “Approve as accounts officer” and the books open for them straight away.</li>
+    <li><b>To remove someone,</b> set their access to “No access” here, and remove them from the Share menu too. The Share menu is what fully locks them out.</li></ol>
+  <p class="note">Accounts officer: can add, change and delete records. View only: can read everything but change nothing. Every change anyone makes is listed in Activity, with their name and the time.</p></section>`;
+};
+
+
+/* ---------- self-hosted: sign-in, passwords and people ---------- */
+async function syncUsers() {
+  if (!SELF) return;
+  try { const us = await PB_SELF.loadUsers(); members = new Map(us.map(u => [u.id, { first: u.first, last: u.last }])); roles = Object.fromEntries(us.map(u => [u.id, u.active ? u.role : 'blocked'])); for (const u of us) names.set(u.id, u.name); } catch (e) {}
+}
+function gateShell(inner) { document.body.classList.add('gated'); $('.period').hidden = true; $('#sync').hidden = true; $('.tabs').hidden = true; $('#main').innerHTML = `<section class="gate">${inner}</section>`; }
+function showLogin(s) {
+  if (s.setup) { gateShell(`<div class="card">${LOGO}<h1>Almost ready</h1><p>This copy of the books has no accounts yet. In your hosting settings, add <b>CEO_NAME</b>, <b>CEO_USERNAME</b> and <b>CEO_PASSWORD</b>, then restart the app.</p></div>`); return; }
+  if (s.offline) { gateShell(`<div class="card">${LOGO}<h1>Can’t reach the books</h1><p>${esc(s.error || 'Check your internet connection and reload the page.')}</p></div>`); return; }
+  gateShell(`<form class="card" id="loginf" novalidate>${LOGO}<h1>Sign in to the books</h1><p>One sign-in for Pixel Bloom and Ulta Dharma. Use the username and password the CEO gave you.</p>
+  <div class="fg one"><label><span>Username</span><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label><span>Password</span><input id="lp" type="password" autocomplete="current-password"></label></div>
+  <p class="err" id="lerr" role="alert"></p><button class="btn pri big">Sign in</button><p class="note">Forgot your password? Ask the CEO to set a new temporary one for you.</p></form>`);
+  $('#lu').focus();
+  $('#loginf').onsubmit = async e => {
+    e.preventDefault(); const b = e.target.querySelector('button'), u = $('#lu').value.trim(), pw = $('#lp').value;
+    if (!u || !pw) { $('#lerr').textContent = 'Enter your username and password.'; return; }
+    b.disabled = true; b.textContent = 'Signing in…';
+    try { await PB_SELF.login(u, pw); try { sessionStorage.removeItem('pb-co'); } catch (z) {} location.reload(); } catch (x) { $('#lerr').textContent = x.message || 'Wrong username or password.'; b.disabled = false; b.textContent = 'Sign in'; $('#lp').select(); }
+  };
+}
+function pwForm(forced) {
+  return `<form class="${forced ? 'card' : ''}" id="pwf" novalidate>${forced ? LOGO + '<h1>Choose your own password</h1><p>You signed in with a temporary password. Choose a new one that only you know.</p>' : ''}
+  <div class="fg one"><label><span>${forced ? 'Temporary password' : 'Current password'}</span><input id="pc" type="password" autocomplete="current-password"></label>
+  <label><span>New password (at least 8 characters)</span><input id="pn" type="password" autocomplete="new-password"></label><label><span>New password again</span><input id="pn2" type="password" autocomplete="new-password"></label></div>
+  <p class="err" id="perr2" role="alert"></p><button class="btn pri${forced ? ' big' : ''}">Save new password</button></form>`;
+}
+function bindPw(done) {
+  $('#pwf').onsubmit = async e => {
+    e.preventDefault(); const b = e.target.querySelector('button'), c = $('#pc').value, n = $('#pn').value;
+    if (n.length < 8) { $('#perr2').textContent = 'Use at least 8 characters.'; return; }
+    if (n !== $('#pn2').value) { $('#perr2').textContent = 'The two new passwords don’t match.'; return; }
+    b.disabled = true;
+    try { await PB_SELF.changePassword(c, n); done(); } catch (x) { $('#perr2').textContent = x.message || 'Couldn’t change the password.'; b.disabled = false; }
+  };
+}
+function showPwChange() { gateShell(pwForm(true)); $('#pc').focus(); bindPw(() => location.reload()); }
+function openPwDialog() {
+  form = null;
+  dlg.innerHTML = `<div class="dh"><div><h2>Change your password</h2><p>You’ll stay signed in here; other devices will be signed out.</p></div><span class="sp"></span><button type="button" class="btn sm" id="pwclose">Close</button></div><div class="db">${pwForm(false)}</div>`;
+  if (!dlg.open) dlg.showModal(); $('#pwclose').onclick = () => dlg.close(); $('#pc').focus();
+  bindPw(() => { dlg.close(); toast('Password changed'); });
+}
+function tempPw() { const a = new Uint8Array(10); crypto.getRandomValues(a); return Array.from(a, b => 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 54]).join(''); }
+function openResetDialog(id) {
+  form = null; const nm = esc(names.get(id) || 'this person'), t = tempPw();
+  dlg.innerHTML = `<form id="rf2" novalidate><div class="dh"><div><h2>New temporary password for ${nm}</h2><p>They’ll be signed out everywhere and asked to choose their own password when they next sign in.</p></div><span class="sp"></span><button type="button" class="btn sm" id="rclose">Close</button></div>
+  <div class="db"><div class="fg one"><label><span>Temporary password</span><input id="rp" value="${t}" autocomplete="off"></label></div><p class="note">Give it to them in person or by phone, not in a group chat.</p><p class="err" id="rerr" role="alert"></p></div>
+  <div class="df"><button class="btn pri">Set temporary password</button></div></form>`;
+  if (!dlg.open) dlg.showModal(); $('#rclose').onclick = () => dlg.close();
+  $('#rf2').onsubmit = async e => { e.preventDefault(); try { await PB_SELF.updateUser(id, { password: $('#rp').value }); dlg.close(); toast('Temporary password set'); } catch (x) { $('#rerr').textContent = x.message; } };
+}
+function teamSelf() {
+  const us = [...PB_SELF.users().values()], ents = entries(), cnt = id => ents.filter(e => e.h.by === id).length;
+  return `<h1>Team and access</h1><p class="sub">Each person signs in with their own username and password, so every change in the books carries their name. One sign-in works for both companies; tick the books each person can open. Only you can add people or change their access.</p>
+  <section class="pendbox addbox"><h2>Add a person</h2><form id="addf" novalidate><div class="fg">
+    <label><span>Full name</span><input id="an" placeholder="e.g. Fredrick Oppong" autocomplete="off"></label>
+    <label><span>Username they’ll sign in with</span><input id="au" placeholder="e.g. fredrick" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+    <label><span>Access</span><select id="ar"><option value="officer">Accounts officer: keeps the books</option><option value="viewer">View only: can read, can’t change</option></select></label>
+    <label><span>Temporary password</span><input id="ap" value="${tempPw()}" autocomplete="off"></label></div>
+    <fieldset class="cos"><legend>Books they can open</legend>${Object.keys(COS).map(c => `<label class="cochk"><input type="checkbox" name="aco" value="${c}" checked> ${esc(COS[c].name)}</label>`).join('')}</fieldset>
+    <p class="err" id="aerr" role="alert"></p><button class="btn pri">Add person</button>
+    <p class="note">Give them the web address of the books (<b>${esc(location.origin)}</b>), their username and the temporary password. They’ll choose their own password the first time they sign in.</p></form></section>
+  <h2>Everyone with an account</h2>
+  <div class="scroll"><table class="ledger plainrows"><thead><tr><th>Person</th><th>Username</th><th>Access</th><th>Books</th><th>Last active</th><th class="m">Changes made</th><th></th></tr></thead><tbody>
+  ${us.map(u => `<tr><td><b>${esc(u.name)}</b>${u.id === uid ? ' (you)' : ''}${u.active ? '' : ' <span class="chip">Switched off</span>'}</td><td>${esc(u.username || '')}</td>
+    <td>${u.role === 'ceo' ? 'CEO' : `<select data-urole="${esc(u.id)}" aria-label="Access for ${esc(u.name)}"><option value="officer"${u.role === 'officer' ? ' selected' : ''}>Accounts officer</option><option value="viewer"${u.role === 'viewer' ? ' selected' : ''}>View only</option></select>`}</td>
+    <td>${u.role === 'ceo' ? 'Both companies' : Object.keys(COS).map(c => `<label class="cochk"><input type="checkbox" data-ucos="${esc(u.id)}" value="${c}"${!Array.isArray(u.cos) || u.cos.includes(c) ? ' checked' : ''}> ${esc(COS[c].name)}</label>`).join('')}</td>
+    <td>${esc(u.last ? when(u.last) : 'never signed in')}</td><td class="m">${cnt(u.id)}</td>
+    <td>${u.id === uid ? '' : `<span class="row"><button class="btn sm" data-reset="${esc(u.id)}">New password</button><button class="btn sm${u.active ? ' danger' : ''}" data-active="${esc(u.id)}" data-on="${u.active ? 0 : 1}">${u.active ? 'Switch off' : 'Switch on'}</button></span>`}</td></tr>`).join('')}</tbody></table></div>
+  <section class="section"><h2>Backups</h2><p>The server saves a full copy of the books every day and keeps the last 30 days. To keep your own copy somewhere else, download one now and then (for example, every Friday) and store it safely.</p>
+  <p><a class="btn" href="/api/backup">Download a backup of the database</a> <span class="note">Download Excel at the top of the page also gives you a readable copy.</span></p></section>`;
+}
+
+
+/* ---------- your own categories and list choices ---------- */
+let custom = {}, listsDoc = null;
+const LIST_DEFS = [
+  { k: 'cat', label: 'Transaction categories', one: 'category', base: () => L.cat, note: 'The Category dropdown on transactions.' },
+  { k: 'method', label: 'Payment methods', one: 'payment method', base: () => L.method, note: 'The Payment method dropdown on transactions and transfers.' },
+  { k: 'conType', label: 'Agreement types', one: 'agreement type', base: () => L.conType, note: 'The Agreement type dropdown on artist contracts.' },
+  { k: 'prjType', label: 'Project types', one: 'project type', base: () => L.prjType, note: 'The Project type dropdown on artist projects.' },
+  { k: 'dept', label: 'Staff departments', one: 'department', base: () => L.dept, note: 'The Department dropdown on the staff register.' }];
+const LDEF = k => LIST_DEFS.find(x => x.k === k);
+const extra = k => { const o = custom[k] || {}; return Object.keys(o).filter(x => o[x] === true); };
+const listFor = k => uniq([...LDEF(k).base(), ...extra(k)]);
+const listText = h => { const def = LDEF(h.k); return `${h.a === 'list-add' ? 'added' : 'removed'} the ${esc(def ? def.one : 'choice')} <b>“${esc(h.v)}”</b> ${h.a === 'list-add' ? 'to' : 'from'} <a href="#lists">Categories &amp; lists</a>`; };
+async function listChange(k, divs, name, on) {
+  const t = now(), h = { t, by: uid, a: on ? 'list-add' : 'list-remove', k, d: '', v: name };
+  const ref = db.doc('lists/custom'), val = { [name]: on };
+  if (!listsDoc) return write(() => ref.set({ [k]: val, _u: t, _ub: uid, _h: [h] }));
+  return write(() => ref.update({ [k]: val, _u: t, _ub: uid, _h: [...(listsDoc._h || []), h].slice(-300) }));
+}
+V.lists = () => {
+  const can = !ro();
+  const chipsFor = k => { const base = LDEF(k).base(), ex = extra(k).filter(x => !base.some(b => eq(b, x)));
+    return `<div class="chips">${base.map(x => `<span class="chip">${esc(x)}</span>`).join('')}${ex.map(x => `<span class="chip mine">${esc(x)}${can ? `<button class="x" data-lrem="${k}" data-d="" data-v="${esc(x)}" aria-label="Remove ${esc(x)}" title="Remove">×</button>` : ''}</span>`).join('')}</div>`; };
+  const addForm = def => can ? `<form class="row addl" data-ladd="${def.k}" novalidate><input name="v" maxlength="60" placeholder="New ${esc(def.one)}" aria-label="New ${esc(def.one)}" autocomplete="off"><button class="btn">Add</button><span class="err" role="alert"></span></form>` : '';
+  const miss = new Map(), note = (k, v) => { if (bl(v) || listFor(k).some(x => eq(x, v))) return; const key = k + '|' + lc(v); const o = miss.get(key) || { k, v, n: 0 }; o.n++; miss.set(key, o); };
+  for (const t of list('txns')) { note('cat', t.cat); note('method', t.method); }
+  for (const c of list('contracts')) note('conType', c.type);
+  for (const p of list('projects')) note('prjType', p.type);
+  for (const s of list('staff')) note('dept', s.dept);
+  const ms = [...miss.values()];
+  return `<h1>Categories and lists</h1><p class="sub">Add your own choices to the dropdowns. The choices from the Excel workbook always stay; the ones you add are shown in green and can be removed. Removing a choice doesn’t change records that already use it.</p>
+  ${ms.length ? `<section class="pendbox"><h2>Already used, but not in the lists</h2><p>These were typed into records but aren’t in the dropdown yet.</p><ul class="plain">${ms.map(m => `<li><span><b>${esc(m.v)}</b> · ${esc(LDEF(m.k).one)} · used ${m.n} time${m.n === 1 ? '' : 's'}</span>${can ? `<button class="btn sm" data-luse="${m.k}" data-d="" data-v="${esc(m.v)}">Add to list</button>` : ''}</li>`).join('')}</ul></section>` : ''}
+  ${LIST_DEFS.map(def => `<section class="section"><h2>${esc(def.label)}</h2><p class="note">${esc(def.note)}</p>${addForm(def)}${chipsFor(def.k)}</section>`).join('')}`;
+};
+
+/* ---------- chart ---------- */
+let chartRO = null;
+function drawChart() {
+  const fig = $('#chart'); if (!fig) return; const svg = fig.querySelector('svg'), tip = fig.querySelector('.tip');
+  const mo = model().monthly, W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const small = W < 520, pl = small ? 44 : 64, pr = 8, pt = 10, pb = 28, iw = W - pl - pr, ih = H - pt - pb;
+  const mx = Math.max(1, ...mo.map(m => Math.max(m.inc, m.exp)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * 10 ** Math.floor(Math.log10(mx / 4))).find(s => mx / s <= 4.5) || mx / 4, top = Math.ceil(mx / step) * step;
+  const y = v => pt + ih - v / top * ih, bw = iw / 12, w = Math.max(2, Math.min(18, (bw - 10) / 2));
+  const k = v => v >= 1000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'k' : String(v);
+  let g = '';
+  for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${k(v)}</text>`;
+  const bar = (x, v, c) => { if (!(v > 0)) return ''; const h = y(0) - y(v), r = Math.min(4, h, w / 2); return `<path d="M${x},${y(0)}V${y(v) + r}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}V${y(0)}Z" fill="${c}"/>`; };
+  mo.forEach((m, i) => { const cx = pl + bw * i + bw / 2; g += bar(cx - w - 1, m.inc, 'var(--inc)') + bar(cx + 1, m.exp, 'var(--exp)') + `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${small ? MON[i][0] : MON[i]}</text><rect class="hit" data-i="${i}" x="${pl + bw * i}" y="${pt}" width="${bw}" height="${ih}" fill="transparent"/>`; });
+  svg.innerHTML = g + `<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  svg.onpointermove = e => { const r = e.target.closest('.hit'); if (!r) { tip.style.display = 'none'; return; } const i = +r.dataset.i, m = mo[i]; tip.innerHTML = `<b>${MONTHS[i]} ${esc(P.year)}</b><br>Income ${cedi(r2(m.inc))}<br>Cash paid out ${cedi(r2(m.exp))}<br>Net cash movement ${cedi(r2(m.net))}`; tip.style.display = 'block'; const x = pl + bw * i + bw / 2; tip.style.left = Math.min(Math.max(0, x - tip.offsetWidth / 2), W - tip.offsetWidth) + 'px'; tip.style.top = '0px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+/* ---------- render ---------- */
+let rq = 0;
+function render() {
+  rq = 0; M = null;
+  const gate = gateOpen || !canUse();
+  document.body.classList.toggle('gated', gate); $('.period').hidden = gate; $('#sync').hidden = gate; $('#xlsx').hidden = gate || !dl; $('#switch').hidden = gate || myCos.length < 2; if (!gate && !SELF) setSwitch();
+  if (!gate && !tabsFor().some(t => t[0] === view)) view = homeView();
+  tabs();
+  const main = $('#main');
+  if (!db) return;
+  if (gate) { main.innerHTML = gateHtml(); return; }
+  const ae = document.activeElement, aid = ae && ae.id, sel = ae && ae.selectionStart;
+  const banner = ro() ? '<div class="banner">You have view-only access to these books. Ask the owner for edit access to make changes.</div>' : stalled ? '<div class="banner">The books can’t be reached right now. What you see may be out of date.</div>' : '';
+  main.innerHTML = banner + (firstData || stalled ? V[view]() : '<p class="sub">Opening the books…</p>');
+  if (aid) { const el = document.getElementById(aid); if (el && el !== document.body) { el.focus(); try { if (sel != null) el.setSelectionRange(sel, sel); } catch (e) {} } }
+  if (chartRO) { chartRO.disconnect(); chartRO = null; } const cf = $('#chart'); if (cf) { chartRO = new ResizeObserver(drawChart); chartRO.observe(cf); }
+  if (['activity', 'team', 'ceo'].includes(view)) resolveNames();
+}
+const schedule = () => { M = null; if (!rq) rq = requestAnimationFrame(render); };
+async function resolveNames() {
+  if (!user) return; const ids = uniq([uid, ...members.keys(), ...entries().map(e => e.h.by), ...COLS.flatMap(c => list(c, true).map(r => r._ub))]).filter(i => i && !names.has(i));
+  if (!ids.length) return;
+  try { const ps = await user.profiles(ids); let ch = false; for (const i of ids) { const nm = (ps && ps[i] && ps[i].name) || ''; names.set(i, nm || 'Someone'); ch = true; } if (ch) { showMe(); schedule(); } } catch (e) { for (const i of ids) names.set(i, 'Someone'); }
+}
+
+/* ---------- writes ---------- */
+async function write(fn) {
+  try { await fn(); return true; } catch (e) {
+    if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); try { await fn(); return true; } catch (e2) { e = e2; } }
+    if (e && e.code === 'invalid_argument' && canWrite !== true) { canWrite = false; schedule(); toast('Your access is view-only, so changes can’t be saved.'); }
+    else if (e && e.code === 'quota_exceeded') toast('The books are full: ' + (e.message || 'storage limit reached.'));
+    else toast('Couldn’t save. Check your connection and try again.');
+    return false;
+  }
+}
+const now = () => new Date().toISOString();
+const histAdd = (prev, h) => [...(prev._h || []), h].slice(-30);
+async function createRec(col, body) {
+  const t = now(), ref = db.collection(col).doc();
+  const ok = await write(() => ref.set({ ...body, _seq: Date.now(), _c: t, _cb: uid, _u: t, _ub: uid, _h: [{ t, by: uid, a: 'create' }] }));
+  return ok ? ref.id : null;
+}
+async function editRec(col, k, patch) {
+  const prev = raw[col].get(k); const ch = {};
+  for (const f of Object.keys(patch)) if ((prev[f] ?? '') !== (patch[f] ?? '')) ch[f] = [prev[f] ?? '', patch[f] ?? ''];
+  if (!Object.keys(ch).length) return 'same';
+  const t = now(); const p = {}; for (const f of Object.keys(ch)) p[f] = patch[f];
+  return write(() => db.doc(col + '/' + k).update({ ...p, _u: t, _ub: uid, _h: histAdd(prev, { t, by: uid, a: 'edit', ch }) }));
+}
+async function flagRec(col, k, del) { const prev = raw[col].get(k), t = now(); return write(() => db.doc(col + '/' + k).update({ _del: del, _u: t, _ub: uid, _h: histAdd(prev, { t, by: uid, a: del ? 'delete' : 'restore' }) })); }
+
+/* ---------- record form ---------- */
+const dlg = $('#dlg');
+const optHtml = (lst, v) => { const o = lst.map(x => typeof x === 'string' ? [x, x] : x); if (!bl(v) && !o.some(x => x[0] === v)) o.push([v, v]); return '<option value=""></option>' + o.map(([a, b]) => `<option value="${esc(a)}"${a === v ? ' selected' : ''}>${esc(b)}</option>`).join(''); };
+function control(d, v, rec) {
+  const id = 'f-' + d.f, a = `id="${id}" data-f="${d.f}"${ro() ? ' disabled' : ''}`;
+  if (d.t === 'date') return `<input type="date" ${a} value="${esc(v)}">`;
+  if (d.t === 'num') return `<input type="number" step="any" inputmode="decimal" ${a} value="${esc(v)}">`;
+  if (d.t === 'pct') return `<span class="pctw"><input type="number" step="any" inputmode="decimal" ${a} value="${typeof v === 'number' ? +(v * 100).toFixed(6) : esc(v ?? '')}"><i>%</i></span>`;
+  if (d.t === 'area') return `<textarea ${a} rows="2">${esc(v)}</textarea>`;
+  if (d.t === 'sel') return `<select ${a}>${optHtml(d.o(rec), v ?? '')}</select>`;
+  if (d.t === 'combo') return `<input ${a} list="dl-${d.f}" value="${esc(v)}" autocomplete="off"><datalist id="dl-${d.f}">${d.o(rec).map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist>`;
+  return `<input ${a} value="${esc(v)}" autocomplete="off">`;
+}
+let form = null;
+function openForm(col, k, preset) {
+  const prev = k ? raw[col].get(k) : null, defs = F[col];
+  const draft = {}; for (const d of defs) draft[d.f] = prev ? (prev[d.f] ?? '') : '';
+  if (!prev) {
+    Object.assign(draft, { txns: { date: TODAY, type: 'Expense', by: P.by, id: nextId('UD-TXN-', list('txns').map(t => t.id)) }, docs: { kind: 'Supplier bill', issue: TODAY, id: nextId('UD-DOC-', list('docs').map(d => d.id)) }, projects: { status: 'Planned', start: TODAY, id: nextId('UD-PR-', list('projects').map(p => p.id)) }, artists: { status: 'Active', joined: TODAY, id: nextId('UD-ART-', list('artists').map(a => a.id)) }, contracts: { signing: 'Draft', start: TODAY, basis: 'Gross revenue', ashare: 0.3, lshare: 0.7, id: nextId('UD-CON-', list('contracts').map(c => c.id)) }, funding: { date: TODAY, id: nextId('UD-FR-', list('funding').map(f => f.id)) }, recoup: { start: TODAY }, staff: { status: 'Active', joined: TODAY, id: nextId('UD-STF-', list('staff').map(x => x.id)) }, recon: { asat: P.asat, recv: TODAY, ev: 'Bank statement', cmp: 'Pending' }, accounts: { open: TODAY, type: 'Bank' } }[col] || {}, preset || {});
+  }
+  form = { col, k, prev, draft, autoId: !prev && col === 'txns' && !(preset && preset.id), confirmDel: false, err: '' };
+  drawForm(); if (!dlg.open) dlg.showModal();
+}
+function drawForm() {
+  const { col, k, prev, draft } = form, defs = F[col], rec = { ...draft, _k: k || '__new' };
+  const title = prev ? `${SEC[col][0].toUpperCase() + SEC[col].slice(1)} ${label(col, prev)}` : `New ${SEC[col]}`;
+  const hist = prev ? (prev._h || []).slice().reverse().map(h => `<li><b>${h.a === 'import' ? 'Imported from the Excel workbook' + (h.row ? ` (row ${h.row})` : '') : esc(who(h.by)) + ' ' + (VERB[h.a] || h.a) + ' this'}</b> <small>${esc(new Date(h.t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}</small>${h.ch ? '<br><small>' + Object.entries(h.ch).map(([f, [o, nn]]) => `${esc(fieldLabel(col, f))}: ${esc(fval(col, f, o))} → ${esc(fval(col, f, nn))}`).join(' · ') + '</small>' : ''}</li>`).join('') : '';
+  const extra = [];
+  if (prev && !ro()) {
+    const X = model();
+    if (col === 'artists') extra.push('<button type="button" class="btn" data-act="artist-report">Open artist report</button>');
+    if (col === 'docs') { const x = X.docs.get(k); if (typeof x.out === 'number' && x.out > 0) extra.push(`<button type="button" class="btn" data-act="pay-doc">Record a payment of ${money(x.out)}</button>`); }
+    if (col === 'funding') { const x = X.funding.get(k); if (typeof x.out === 'number' && x.out > 0) extra.push(`<button type="button" class="btn" data-act="give-fund">Record money given: ${money(x.out)}</button>`); }
+  }
+  dlg.innerHTML = `<form method="dialog" id="rf" novalidate><div class="dh"><div><h2>${esc(title)}</h2><p>${prev ? 'Changes are saved for everyone and recorded in Activity.' : 'Fill the fields marked * and save.'}</p></div><span class="sp"></span><button type="button" class="btn sm" data-act="close" aria-label="Close">Close</button></div>
+  <div class="db"><div class="fg">${defs.map(d => `<label class="${d.t === 'area' ? 'wide' : ''}" id="w-${d.f}"><span>${esc(d.l)}${d.req ? ' <em>*</em>' : ''}${d.lst && !ro() ? ` <button type="button" class="linkbtn" data-act="addopt" data-for="${d.f}">+ New</button>` : ''}</span>${control(d, draft[d.f], rec)}</label>`).join('')}</div>
+  <div class="calc" id="calcbox"></div><p class="err" id="ferr" role="alert"></p>
+  ${hist ? `<h3>History</h3><ul class="hist">${hist}</ul>` : ''}</div>
+  <div class="df">${ro() ? '' : `<button type="submit" class="btn pri" id="fsave">${prev ? 'Save changes' : 'Save'}</button>`}${extra.join('')}<span class="sp"></span>${prev && !ro() ? `<button type="button" class="btn danger" data-act="del">${form.confirmDel ? 'Confirm delete' : 'Delete'}</button>` : ''}</div></form>`;
+  drawCalc();
+}
+function drawCalc() {
+  if (!form || !$('#calcbox')) return;
+  const { col, k, draft } = form, rec = { ...draft, _k: k || '__new' };
+  const X = calcWith(col, rec), x = X[col].get(rec._k);
+  $('#calcbox').innerHTML = CALC[col](x).map(([l, v]) => `<div>${esc(l)}<b>${v === '' || v == null ? '—' : v}</b></div>`).join('');
+}
+function readField(d, el) { const v = el.value; if (d.t === 'num') return v === '' ? '' : (isFinite(+v) ? +v : v); if (d.t === 'pct') return v === '' ? '' : (isFinite(+v) ? +(+v / 100).toFixed(10) : v); return v; }
+dlg.addEventListener('input', e => {
+  if (!form) return; const el = e.target.closest('[data-f]'); if (!el) return;
+  const d = F[form.col].find(x => x.f === el.dataset.f); form.draft[d.f] = readField(d, el);
+  if (d.f === 'id') form.autoId = false;
+  for (const dd of F[form.col]) if (dd.dep === d.f) { const w = $('#w-' + dd.f); w.querySelectorAll('[data-f],datalist').forEach(n => n.remove()); w.insertAdjacentHTML('beforeend', control(dd, form.draft[dd.f], { ...form.draft })); }
+  clearTimeout(drawCalc.h); drawCalc.h = setTimeout(drawCalc, 120);
+});
+dlg.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || !form) return; const a = b.dataset.act;
+  if (a === 'close') { dlg.close(); return; }
+  if (a === 'addopt') { const f = b.dataset.for, w = $('#w-' + f); if (!w.querySelector('.addrow')) { w.insertAdjacentHTML('beforeend', `<span class="addrow"><input id="newopt" maxlength="60" placeholder="New ${esc(LDEF(F[form.col].find(x => x.f === f).lst).one)}" autocomplete="off"><button type="button" class="btn sm" data-act="addopt-save" data-for="${f}">Add</button></span>`); } $('#newopt').focus(); return; }
+  if (a === 'addopt-save') {
+    const f = b.dataset.for, fd = F[form.col].find(x => x.f === f), def = LDEF(fd.lst), name = ($('#newopt').value || '').trim(), err = $('#ferr');
+    if (!name) { err.textContent = `Type the new ${def.one} first.`; return; }
+    if (/^_/.test(name)) { err.textContent = 'A choice can’t start with “_”.'; return; }
+    if (def.perDiv && !form.draft.div) { err.textContent = 'Choose the division first, then add the ' + def.one + '.'; return; }
+    const cur = listFor(fd.lst, form.draft.div), hit = cur.find(x => eq(x, name));
+    b.disabled = true;
+    if (!hit && !(await listChange(fd.lst, def.perDiv ? [form.draft.div] : [], name, true))) { b.disabled = false; return; }
+    err.textContent = ''; form.draft[f] = hit || name;
+    const w = $('#w-' + f); w.querySelectorAll('[data-f],datalist,.addrow').forEach(n => n.remove()); w.insertAdjacentHTML('beforeend', control(fd, form.draft[f], { ...form.draft }));
+    toast(hit ? `“${hit}” was already in the list` : `Added “${name}” to the ${def.label.toLowerCase()}`); drawCalc(); return;
+  }
+  if (a === 'del') { if (!form.confirmDel) { form.confirmDel = true; b.textContent = 'Confirm delete'; return; } b.disabled = true; if (await flagRec(form.col, form.k, true)) { dlg.close(); toast('Deleted. It can be restored from Activity.'); } else b.disabled = false; return; }
+  if (a === 'pay-doc') { const d = form.prev, x = model().docs.get(form.k), cli = eq(d.kind, 'Client invoice'); dlg.close(); openForm('txns', null, { type: cli ? 'Income' : 'Expense', payee: d.party, proj: d.proj, link: d.id, desc: d.desc, amt: x.out, date: TODAY, cat: '' }); return; }
+  if (a === 'give-fund') { const f = form.prev, x = model().funding.get(form.k); dlg.close(); openForm('txns', null, { type: 'Money given to artists', link: f.id, proj: f.proj, cat: 'Artist project funding', desc: f.purpose ? `${f.purpose} (${x.name})` : '', amt: x.out, date: TODAY, payee: '' }); return; }
+  if (a === 'artist-report') { P.arArtist = form.prev.id; saveP(); dlg.close(); if (view !== 'artists') location.hash = 'artists'; else render(); return; }
+});
+dlg.addEventListener('submit', async e => {
+  e.preventDefault(); if (!form || ro()) return;
+  const { col, k, draft } = form, defs = F[col];
+  const miss = defs.filter(d => d.req && bl(draft[d.f]));
+  defs.forEach(d => $('#w-' + d.f).classList.toggle('miss', miss.includes(d)));
+  const errEl = $('#ferr');
+  if (miss.length) { errEl.textContent = 'Please fill: ' + miss.map(d => d.l).join(', '); return; }
+  const bad = defs.filter(d => (d.t === 'num' || d.t === 'pct') && !bl(draft[d.f]) && typeof draft[d.f] !== 'number'); if (bad.length) { errEl.textContent = 'Enter a number for: ' + bad.map(d => d.l).join(', '); return; }
+  const kf = KEYF[col]; if (kf && list(col).some(r => r._k !== k && eq(r[kf], draft[kf]))) { errEl.textContent = `${fieldLabel(col, kf)} “${draft[kf]}” is already used. Each must be unique.`; return; }
+  if (col === 'txns' && eq(draft.type, 'Money given to artists') && bl(draft.link)) { errEl.textContent = 'Choose the Funding ID: money given to an artist is always linked to an approved funding request.'; return; }
+  if (col === 'txns' && !eq(draft.type, 'Money given to artists') && bl(draft.payee)) { errEl.textContent = 'Please fill: Artist / Client / Payee'; return; }
+  if (col === 'artists' && list('artists').some(r => r._k !== k && eq(r.name, draft.name))) { errEl.textContent = `Stage name “${draft.name}” is already used. Each artist needs a unique stage name.`; return; }
+  if (col === 'contracts' && typeof draft.ashare === 'number' && typeof draft.lshare === 'number' && Math.abs(draft.ashare + draft.lshare - 1) > 0.00001) { errEl.textContent = 'The artist share and label share must add up to 100%.'; return; }
+  if (col === 'settings' && Math.abs((+draft.lshare || 0) + (+draft.ashare || 0) - 1) > 0.00001) { errEl.textContent = 'The label and artist shares must add up to 100%.'; return; }
+  if (col === 'txns' && !bl(draft.amt) && draft.amt <= 0) { errEl.textContent = 'Use a positive amount. Record refunds or corrections with the right Type instead of a negative figure.'; return; }
+  const btn = $('#fsave'); btn.disabled = true;
+  const body = {}; for (const d of defs) body[d.f] = draft[d.f] ?? '';
+  if (col === 'txns' && body.by) { P.by = body.by; saveP(); }
+  const r = k ? await editRec(col, k, body) : await createRec(col, body);
+  btn.disabled = false;
+  if (r === 'same') { dlg.close(); return; }
+  if (r) { dlg.close(); toast(k ? 'Changes saved' : 'Saved'); }
+});
+dlg.addEventListener('close', () => { if (!dlg.open) form = null; });
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newopt') { e.preventDefault(); const sv = dlg.querySelector('[data-act="addopt-save"]'); if (sv) sv.click(); } });
+
+/* ---------- transfer helper ---------- */
+function openTransfer() {
+  form = null; const accs = accNames(), sn = staffNames();
+  dlg.innerHTML = `<form id="tf" novalidate><div class="dh"><div><h2>Record a transfer</h2><p>Moving Ulta Dharma’s own money between its accounts. Writes the Transfer out row for the sending account and the Transfer in row for the receiving account.</p></div><span class="sp"></span><button type="button" class="btn sm" id="tclose">Close</button></div>
+  <div class="db"><div class="fg">
+  <label><span>Date <em>*</em></span><input type="date" name="date" value="${TODAY}"></label><label><span>Amount (GHS) <em>*</em></span><input type="number" step="any" name="amt"></label>
+  <label><span>From account <em>*</em></span><input name="from" list="tacc" autocomplete="off"></label><label>Sent by<select name="m1">${optHtml(listFor('method'), 'Bank transfer')}</select></label>
+  <label><span>To account <em>*</em></span><input name="to" list="tacc" autocomplete="off"></label><label>Received as<select name="m2">${optHtml(listFor('method'), 'Mobile money')}</select></label>
+  <label>Recorded by<input name="by" list="tby" value="${esc(P.by)}" autocomplete="off"></label>
+  <label class="wide">Description<input name="desc" placeholder="e.g. Transfer from bank to MoMo"></label><label class="wide">Notes / reference<input name="ref"></label></div>
+  <datalist id="tacc">${accs.map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist><datalist id="tby">${sn.map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist>
+  <p class="err" id="terr" role="alert"></p></div><div class="df"><button class="btn pri" id="tsave">Save both rows</button></div></form>`;
+  if (!dlg.open) dlg.showModal();
+  $('#tclose').onclick = () => dlg.close();
+  $('#tf').onsubmit = async e => {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const amt = +f.amt;
+    if (!f.date || !f.from || !f.to || !(amt > 0)) { $('#terr').textContent = 'Fill the date, both accounts and a positive amount.'; return; }
+    if (eq(f.from, f.to)) { $('#terr').textContent = 'The two accounts must be different.'; return; }
+    $('#tsave').disabled = true;
+    const ids = list('txns').map(t => t.id), id1 = nextId('UD-TXN-', ids), id2 = nextId('UD-TXN-', [...ids, id1]);
+    const base = { date: f.date, link: '', cat: 'Transfer', payee: 'Internal transfer', proj: '', desc: f.desc || `Transfer from ${f.from} to ${f.to}`, amt, by: f.by, notes: f.ref };
+    const ok1 = await createRec('txns', { ...base, id: id1, type: 'Transfer out', acct: f.from, method: f.m1 });
+    const ok2 = ok1 && await createRec('txns', { ...base, id: id2, type: 'Transfer in', acct: f.to, method: f.m2 });
+    if (f.by) { P.by = f.by; saveP(); }
+    if (ok2) { dlg.close(); toast(`Saved ${id1} (out) and ${id2} (in)`); } else $('#tsave').disabled = false;
+  };
+}
+
+/* ---------- Excel export ---------- */
+const loadXLSX = () => window.XLSX ? Promise.resolve() : (loadXLSX.p || (loadXLSX.p = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = () => { loadXLSX.p = null; rej(); }; document.head.appendChild(s); })));
+async function exportXlsx() {
+  const btn = $('#xlsx'); btn.disabled = true; btn.textContent = 'Preparing…';
+  try {
+    await loadXLSX(); const X = model(), XL = window.XLSX, wb = XL.utils.book_new();
+    const dt = s => bl(s) || typeof s !== 'string' || s.length < 10 ? (s ?? '') : new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+    const add = (name, head, rows) => { const ws = XL.utils.aoa_to_sheet([head, ...rows], { cellDates: true, dateNF: 'dd-mmm-yyyy' }); ws['!cols'] = head.map(h => ({ wch: Math.max(12, Math.min(40, String(h).length + 2)) })); XL.utils.book_append_sheet(wb, ws, name); };
+    const d = X.dash, sh = d.share, co = X.company;
+    add('Dashboard', ['ULTA DHARMA COMPANY RECORD LABEL | FINANCIAL DASHBOARD (GHS)', ''], [['Report year', +P.year], ['Report start', dt(X.start)], ['Report end', dt(X.end)], [],
+      ['Income received', d.inc], ['External funding received', d.fund], ['Supplier / Other expenses paid', d.exp], ['Money given to artists', d.given], ['Total cash paid out', d.paid], ['Transfer in', d.tin], ['Transfer out', d.tout], ['Net cash movement', d.net], ['Unpaid client invoices', d.cliDue], ['Unpaid supplier bills', d.supDue], ['Artist funding still to pay', d.fundDue], [],
+      ['Income sharing', sh.title], ['Total income received', sh.inc], ['Label share', sh.label], ['Artist royalties earned', sh.artist], ['Royalty cash still payable', sh.payable], ['Total income allocated', sh.total], ['Company profit / loss', sh.profit], ['Allocation check (must be zero)', sh.check], ['Label share of income', d.lshare], ['Artist share of income', d.ashare], [],
+      ['Month', 'Income received', 'External funding', 'Cash paid out', 'Net transfers', 'Net cash movement'], ...X.monthly.map((m, i) => [MONTHS[i], m.inc, m.fund, m.exp, m.tr, m.net]), [],
+      ['Year', 'Income received', 'Total payments', 'Income less payments'], ...X.annual.map(a => [a.year, a.inc, a.paid, a.diff])]);
+    add('Company Report', ['Artist ID', 'Artist name', 'Income collected (GHS)', 'Project money given (GHS)', 'Other project expenses (GHS)', 'Artist royalties paid (GHS)', 'Total project costs (GHS)', 'Artist share (%)', 'Artist royalty calculated (GHS)', 'Cash royalty still unpaid (GHS)', 'Company profit / loss (GHS)', 'Result', 'Revenue basis', 'Review'],
+      [...co.rows.map(r => [r.id, r.name, r.inc, r.given, r.other, r.roy, r.costs, r.share, r.calc, r.unpaid, r.profit, r.result, r.basis, r.review]), [], ['Whole company'], ['Income collected', co.inc], ['Project expenses attributed to artists', co.proj], ['Royalty expense after recoupment', co.roy], ['Shared / unassigned expenses', co.shared], ['Company profit / loss before tax', co.profit], ['Unassigned income included above', co.unassigned]]);
+    add('Artists', ['Artist ID', 'Stage name', 'Legal name', 'Phone', 'Email', 'Manager / Contact', 'Date joined', 'Status', 'Notes', 'Label income received', 'Project money given', 'Other artist payouts', 'Unpaid funding', 'Record check'], list('artists').map(r => { const x = X.artists.get(r._k); return [r.id, r.name, r.legal, r.phone, r.email, r.manager, dt(r.joined), r.status, r.notes, x.inc, x.given, x.payouts, x.unpaid, x.check]; }));
+    add('Artist Contracts', ['Contract ID', 'Artist ID', 'Artist name', 'Agreement type', 'Start date', 'End date', 'Signing status', 'Signed date', 'Revenue basis', 'Artist share (%)', 'Label share (%)', 'Advance agreed (GHS)', 'Notes', 'Timing / Review'], list('contracts').map(r => { const x = X.contracts.get(r._k); return [r.id, r.artist, x.name, r.type, dt(r.start), dt(r.end), r.signing, dt(r.signed), r.basis, r.ashare, r.lshare, r.advance, r.notes, x.check]; }));
+    add('Artist Projects', ['Project / Job ID', 'Artist ID', 'Artist name', 'Project title', 'Project type', 'Start date', 'Target date', 'Status', 'Budget (GHS)', 'Income received', 'Supplier payments', 'Money given to artist', 'Cash surplus', 'Budget remaining', 'Record check'], list('projects').map(r => { const x = X.projects.get(r._k); return [r.id, r.artist, x.name, r.title, r.type, dt(r.start), dt(r.target), r.status, r.budget, x.inc, x.sup, x.given, x.surplus, x.left, x.check]; }));
+    add('Artist Funding', ['Funding / Request ID', 'Artist ID', 'Artist name', 'Project ID', 'Purpose', 'Approval date', 'Approved amount', 'Amount paid', 'Outstanding to pay', 'Payment status', 'Notes', 'Record check'], list('funding').map(r => { const x = X.funding.get(r._k); return [r.id, r.artist, x.name, r.proj, r.purpose, dt(r.date), r.amt, x.paid, x.out, x.status, r.notes, x.check]; }));
+    add('Artist Recoupment', ['Artist ID', 'Artist name', 'Recoupment start', 'Approved investment (GHS)', 'Royalties earned to date', 'Recouped to date', 'Investment left to recover', 'Cash entitlement after recoup', 'Royalties paid to date', 'Cash royalties still payable', 'Recouped this report period', 'Net royalty earned this period', 'Record check', 'Agreement notes'], list('recoup').map(r => { const x = X.recoup.get(r._k); return [r.artist, x.name, dt(r.start), r.invest, x.earned, x.recouped, x.left, x.entitle, x.paid, x.payable, x.recThis, x.netThis, x.check, r.notes]; }));
+    add('Invoices and Bills', ['Document ID', 'Document type', 'Client / Supplier', 'Project / Job ID', 'Issue date', 'Due date', 'Description', 'Total due (GHS)', 'Total paid (GHS)', 'Outstanding (GHS)', 'Payment status', 'Days overdue', 'Record check'], list('docs').map(r => { const x = X.docs.get(r._k); return [r.id, r.kind, r.party, r.proj, dt(r.issue), dt(r.due), r.desc, r.total, x.paid, x.out, x.status, x.days, x.check]; }));
+    add('Transactions', ['Transaction ID', 'Payment date', 'Type', 'Invoice / Funding ID', 'Category', 'Artist / Client / Payee', 'Project / Job ID', 'Description', 'Amount (GHS)', 'Account', 'Payment method', 'Recorded by', 'Notes', 'Record check', 'Document total paid', 'Document outstanding', 'Payment status', 'Other payee'], list('txns').map(t => { const x = X.txns.get(t._k); return [t.id, dt(t.date), t.type, t.link, t.cat, x.party, t.proj, t.desc, t.amt, t.acct, t.method, t.by, t.notes, x.check, x.docPaid, x.docOut, x.status, t.payee]; }));
+    add('Account Balance', ['Account name', 'Account type', 'Opening date', 'Opening balance (GHS)', 'Money in (GHS)', 'Money out (GHS)', 'Book balance (GHS)', 'Reported balance (GHS)', 'Difference (GHS)', 'Record check', 'Notes', 'Balance as at'], list('accounts').map(r => { const x = X.accounts.get(r._k); return [r.name, r.type, dt(r.open), r.opening, x.inc, x.out, x.book, x.reported, x.diff, x.check, r.notes, dt(x.asat)]; }));
+    add('Bank Reconciliation', ['Balance as at', 'Update received', 'Account name', 'Reported balance (GHS)', 'Workbook balance (GHS)', 'Difference (GHS)', 'Evidence type', 'Evidence reference', 'Transactions compared?', 'Reviewed by', 'Status', 'Notes / explanation', 'Record check'], list('recon').map(r => { const x = X.recon.get(r._k); return [dt(r.asat), dt(r.recv), r.acct, r.reported, x.wb, x.diff, r.ev, r.evref, r.cmp, r.rev, x.status, r.notes, x.check]; }));
+    add('Staff Register', ['Staff ID', 'Staff name', 'Role / Position', 'Department', 'Phone number', 'Email address', 'Date joined', 'Staff status', 'Payment method', 'Bank / MoMo provider', 'Account / MoMo number', 'Monthly salary (GHS)', 'Notes', 'Record check'], list('staff').map(r => [r.id, r.name, r.role, r.dept, r.phone, r.email, dt(r.joined), r.status, r.method, r.provider, r.acctno, r.salary, r.notes, X.staff.get(r._k).check]));
+    const buf = XL.write(wb, { bookType: 'xlsx', type: 'array' });
+    await dl.save({ filename: `Ulta Dharma Books ${TODAY}.xlsx`, data: new Blob([buf]) });
+  } catch (e) {
+    if (!e || e.code !== 'declined') toast(e && e.code === 'host_unavailable' ? 'This app can’t save files here. Open the books in a browser to download.' : 'The Excel file couldn’t be prepared. Try again.');
+    if (e && (e.code === 'unavailable' || e.code === 'host_unavailable')) $('#xlsx').hidden = true;
+  }
+  btn.disabled = false; btn.textContent = 'Download Excel';
+}
+
+/* ---------- events ---------- */
+function syncPeriod() {
+  const ys = uniq([...list('txns').map(t => (t.date || '').slice(0, 4)), String(P.year), String(td.getFullYear())]).filter(y => /^\d{4}$/.test(y)).sort();
+  $('#pYear').innerHTML = ys.map(y => `<option${String(P.year) === y ? ' selected' : ''}>${y}</option>`).join('');
+}
+$('#pYear').onchange = e => { P.year = +e.target.value; saveP(); syncPeriod(); schedule(); };
+function openRow(tr) { const c = tr.dataset.col; if (c === 'crrows') { P.arArtist = tr.dataset.k; saveP(); if (view !== 'artists') location.hash = 'artists'; else render(); window.scrollTo(0, 0); return; } if (raw[c]) openForm(c, tr.dataset.k); }
+$('#xlsx').onclick = exportXlsx; $('#xlsx').onpointerenter = () => loadXLSX().catch(() => {});
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (gateOpen) return; if (!tabsFor().some(t => t[0] === h)) { if (h !== view) location.hash = view; return; } if (h !== view) { view = h; window.scrollTo(0, 0); onView(); render(); } });
+function onView() { if (view === 'activity' && db && uid) { prevSeen = lastSeen; const t = now(); lastSeen = t; db.doc(`data/users/${uid}/udstate`).set({ lastSeen: t }).catch(() => {}); } }
+const main = $('#main');
+main.addEventListener('click', e => {
+  const coB = e.target.closest('[data-co]'); if (coB) { goCompany(coB.dataset.co); return; }
+  if (e.target.closest('#enter')) { try { sessionStorage.setItem('pb-in', uid + ':' + role); } catch (x) {} gateOpen = false; if (!tabsFor().some(t => t[0] === view)) view = homeView(); window.scrollTo(0, 0); if (location.hash.slice(1) !== view) location.hash = view; onView(); render(); return; }
+  const rs2 = e.target.closest('[data-reset]'); if (rs2) { openResetDialog(rs2.dataset.reset); return; }
+  const ac = e.target.closest('[data-active]'); if (ac) { ac.disabled = true; PB_SELF.updateUser(ac.dataset.active, { active: ac.dataset.on === '1' }).then(() => toast(ac.dataset.on === '1' ? 'Switched on' : 'Switched off: they can’t sign in any more')).catch(x => { toast(x.message); ac.disabled = false; }); return; }
+  const gr = e.target.closest('[data-grant]'); if (gr) { gr.disabled = true; setRole(gr.dataset.id, gr.dataset.grant); return; }
+  const nb = e.target.closest('[data-new]'); if (nb) { openForm(nb.dataset.new); return; }
+  const th = e.target.closest('th[data-sort]'); if (th) { const c = th.closest('table').dataset.tcol, i = +th.dataset.sort, s = ui.sort[c]; ui.sort[c] = s && s.i === i ? { i, dir: -s.dir } : { i, dir: 1 }; render(); return; }
+  const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); const c = op.dataset.open; if (raw[c].get(op.dataset.k)?._del) return; openForm(c, op.dataset.k); return; }
+  const rs = e.target.closest('[data-restore]'); if (rs) { rs.disabled = true; flagRec(rs.dataset.restore, rs.dataset.k, false).then(ok => ok && toast('Restored')); return; }
+  const fl = e.target.closest('a[data-flag]'); if (fl) { ui.tf = fl.dataset.flag || ''; if (fl.getAttribute('href') === '#' + view) render(); return; }
+  if (e.target.closest('#trf')) { openTransfer(); return; }
+  const lr = e.target.closest('[data-lrem]'); if (lr) { lr.disabled = true; listChange(lr.dataset.lrem, lr.dataset.d ? [lr.dataset.d] : [], lr.dataset.v, false).then(ok => ok && toast(`Removed “${lr.dataset.v}”`)); return; }
+  const lu = e.target.closest('[data-luse]'); if (lu) { lu.disabled = true; listChange(lu.dataset.luse, [lu.dataset.d], lu.dataset.v, true).then(ok => ok && toast(`Added “${lu.dataset.v}”`)); return; }
+  const tr = e.target.closest('tr[data-k]'); if (tr) openRow(tr);
+});
+main.addEventListener('submit', async e => {
+  if (e.target.id !== 'addf') return; e.preventDefault();
+  const b = e.target.querySelector('button'); b.disabled = true;
+  const cos = [...e.target.querySelectorAll('input[name=aco]:checked')].map(x => x.value); if (!cos.length) { $('#aerr').textContent = 'Tick at least one company.'; b.disabled = false; return; }
+  try { await PB_SELF.createUser({ name: $('#an').value.trim(), username: $('#au').value.trim(), role: $('#ar').value, password: $('#ap').value, cos }); toast('Added. Give them their username and temporary password.'); await syncUsers(); render(); }
+  catch (x) { $('#aerr').textContent = x.message || 'Couldn’t add them.'; b.disabled = false; }
+});
+main.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-ladd]'); if (!f) return; e.preventDefault();
+  const k = f.dataset.ladd, def = LDEF(k), name = f.v.value.trim(), divs = [], err = f.querySelector('.err');
+  if (!name) { err.textContent = `Type the new ${def.one}.`; return; }
+  if (/^_/.test(name)) { err.textContent = 'A choice can’t start with “_”.'; return; }
+  const todo = def.perDiv ? divs.filter(d => !listFor(k, d).some(x => eq(x, name))) : (listFor(k).some(x => eq(x, name)) ? [] : ['-']);
+  if (!todo.length) { err.textContent = `“${name}” is already in this list.`; return; }
+  f.querySelector('button').disabled = true;
+  if (await listChange(k, def.perDiv ? todo : [], name, true)) toast(`Added “${name}”`); else f.querySelector('button').disabled = false;
+});
+main.addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-k]'); if (tr) openRow(tr); } });
+main.addEventListener('input', e => {
+  const t = e.target, q = { qT: 't', qI: 'i', qP: 'p', qS: 's', qAr: 'ar', qCo: 'co', qFu: 'fu' }[t.id];
+  if (q) { ui.q[q] = t.value; clearTimeout(main.h); main.h = setTimeout(render, 150); return; }
+  if (['tType', 'tMonth', 'tArtist', 'aWho'].includes(t.id)) { ui.f[t.id] = t.value; render(); return; }
+  if (['pArtist', 'crArtist', 'arArtist', 'arShow'].includes(t.id)) { P[{ pArtist: 'artist', crArtist: 'crArtist', arArtist: 'arArtist', arShow: 'arShow' }[t.id]] = t.value; saveP(); render(); return; }
+  if (t.id === 'pAsat') { if (t.value) { P.asat = t.value; saveP(); render(); } return; }
+  if (t.id === 'tFlag') { ui.tf = t.value; render(); return; }
+  if (t.id === 'pMonth') { P.month = +t.value; saveP(); render(); return; }
+  if (t.dataset.role) { setRole(t.dataset.role, t.value); return; }
+  if (t.dataset.ucos) { const id = t.dataset.ucos, cos = [...main.querySelectorAll('input[data-ucos]')].filter(x => x.dataset.ucos === id && x.checked).map(x => x.value); if (!cos.length) { t.checked = true; toast('Each person needs at least one company.'); return; } PB_SELF.updateUser(id, { cos }).then(() => toast('Access updated')).catch(x => toast(x.message)); return; }
+  if (t.dataset.urole) { PB_SELF.updateUser(t.dataset.urole, { role: t.value }).then(() => toast('Access updated')).catch(x => toast(x.message)); return; }
+});
+
+/* ---------- start ---------- */
+(async () => {
+  tabs(); syncPeriod();
+  if (SELF) {
+    const ss = await PB_SELF.session; if (!ss.user) { showLogin(ss); return; } if (ss.user.mustChange) { showPwChange(); return; }
+    myCos = ss.user.role === 'ceo' || !Array.isArray(ss.user.cos) ? ['pb', 'ud'] : ss.user.cos.filter(c => COS[c]);
+    if (!myCos.includes(CO)) { if (myCos.length) { location.replace(COS[myCos[0]].path); return; } gateShell(`<div class="card">${LOGO}<h1>No books to open</h1><p>Your account doesn’t have access to either company’s books. Speak to the CEO.</p></div>`); return; }
+    let picked = ''; try { picked = sessionStorage.getItem('pb-co') || ''; } catch (e) {}
+    if (myCos.length > 1 && !picked) { showPicker(); return; }
+    if (picked !== CO) { try { sessionStorage.setItem('pb-co', CO); } catch (e) {} }
+  }
+  const use = window.claude && window.claude.use;
+  if (!use) { $('#main').innerHTML = '<h1>The books can’t be opened here</h1><p class="sub">Open this page on claude.ai while signed in.</p>'; return; }
+  db = await use('db').catch(() => null);
+  if (db) { const UDC = new Set([...COLS, 'lists']), d0 = db; db = { collection: c => d0.collection(UDC.has(c) ? 'ud.' + c : c), doc: p => { const i = p.indexOf('/'), c = i < 0 ? p : p.slice(0, i); return d0.doc(UDC.has(c) ? 'ud.' + p : p); } }; }
+  if (!db) { $('#main').innerHTML = '<h1>The books can’t be opened here</h1><p class="sub">Open this page on claude.ai while signed in to see and keep the books.</p>'; $('#sync').className = 'pill bad'; $('#sync span').textContent = 'Offline'; return; }
+  user = await use('user').catch(() => null);
+  if (user) { try { uid = await user.id(); } catch (e) {} try { canWrite = await user.can('data.write'); } catch (e) {} try { owner = !!(await user.isOwner()); } catch (e) {} }
+  dl = await use('downloads').catch(() => null);
+  if (SELF) {
+    const ss = await PB_SELF.session; role = ss.user.role; owner = role === 'ceo'; rolesReady = true; gateOpen = false; canWrite = role === 'ceo' || role === 'officer';
+    await syncUsers();
+    try { const st = await db.doc(`data/users/${uid}/udstate`).get(); lastSeen = st.exists ? st.data().lastSeen : null; } catch (e) {}
+    if (!lastSeen) { lastSeen = now(); db.doc(`data/users/${uid}/udstate`).set({ lastSeen }).catch(() => {}); }
+    window.addEventListener('pb-users', () => syncUsers().then(schedule));
+    window.addEventListener('pb-offline', () => { $('#sync').className = 'pill bad'; $('#sync span').textContent = 'Reconnecting'; });
+    window.addEventListener('pb-online', () => { if (firstData) { $('#sync').className = 'pill live'; $('#sync span').textContent = 'Live'; } });
+    $('#pw').hidden = false; $('#out').hidden = false; setSwitch();
+    $('#pw').onclick = openPwDialog; $('#out').onclick = async () => { try { await PB_SELF.logout(); } catch (e) {} try { sessionStorage.removeItem('pb-co'); } catch (e) {} location.reload(); };
+    if (!tabsFor().some(t => t[0] === view)) view = homeView();
+    startData(); showMe(); onView(); render(); return;
+  }
+  if (!uid) { rolesReady = true; accessErr = 'We couldn’t confirm who you are. Reload the page, or open it on claude.ai while signed in.'; render(); return; }
+  render(); resolveNames();
+  try { const ref = db.doc('members/' + uid), m = await ref.get(), t = now(); await ref.set({ first: (m.exists && m.data().first) || t, last: t }); presenceOk = true; }
+  catch (e) { if (!owner && e && e.code === 'invalid_argument') accessErr = 'The CEO needs to invite you to these books with “Can edit” access before you can sign in. Ask them to invite your email from the Share menu.'; }
+  try { const st = await db.doc(`data/users/${uid}/udstate`).get(); lastSeen = st.exists ? st.data().lastSeen : null; } catch (e) {}
+  if (!lastSeen) { lastSeen = now(); db.doc(`data/users/${uid}/udstate`).set({ lastSeen }).catch(() => {}); }
+  db.doc('config/roles').onSnapshot(sn => { roles = (sn.exists && sn.data().r) || {}; if (!sn.metadata.fromCache) rolesReady = true; updateRole(); }, () => { rolesReady = true; updateRole(); });
+  db.collection('members').onSnapshot(sn => { const m = new Map(); for (const d of sn.docs) m.set(d.id, d.data()); members = m; resolveNames(); schedule(); }, () => {});
+  setTimeout(() => { if (!rolesReady) { rolesReady = true; updateRole(); } }, 10000);
+})();
+function showMe() { const me = $('#me'); if (!role) return; me.hidden = false; me.textContent = `${(names.get(uid) && names.get(uid) !== 'Someone') ? names.get(uid) : 'Signed in'} · ${ROLE_LABEL[role]}`; }
+function updateRole() {
+  if (!rolesReady) return;
+  role = owner ? 'ceo' : (accessErr ? 'pending' : (roles[uid] || 'pending'));
+  let k = ''; try { k = sessionStorage.getItem('pb-in') || ''; } catch (e) {}
+  gateOpen = !(canUse() && k === uid + ':' + role);
+  if (canUse() && !dataStarted) startData();
+  showMe(); schedule();
+}
+async function setRole(id, val) {
+  const r = { ...roles }; if (val) r[id] = val; else delete r[id];
+  const ok = await write(() => db.doc('config/roles').set({ r, _u: now() }));
+  if (ok) toast(val === 'officer' ? 'Approved as accounts officer' : val === 'viewer' ? 'Given view-only access' : val === 'blocked' ? 'Access removed' : 'Updated');
+}
+function startData() {
+  dataStarted = true;
+  db.collection('lists').onSnapshot(sn => { const d = sn.docs.find(x => x.id === 'custom'); listsDoc = d ? d.data() : null; custom = listsDoc || {}; M = null; schedule(); }, () => {});
+  const timer = setTimeout(() => { if (COLS.some(c => !ready[c])) { stalled = true; $('#sync').className = 'pill bad'; $('#sync span').textContent = 'Not reachable'; schedule(); } }, 10000);
+  for (const c of COLS) db.collection(c).onSnapshot(snap => {
+    const m = new Map(); for (const d of snap.docs) m.set(d.id, d.data()); raw[c] = m; M = null;
+    if (!snap.metadata.fromCache) ready[c] = true;
+    if (COLS.every(x => ready[x])) { clearTimeout(timer); stalled = false; firstData = true; $('#sync').className = 'pill live'; $('#sync span').textContent = 'Live'; }
+    syncPeriod(); schedule();
+  }, () => { ready[c] = true; stalled = true; $('#sync').className = 'pill bad'; $('#sync span').textContent = 'Connection lost'; schedule(); });
+}
+}
+</script>
+</body>
+</html>

@@ -7,6 +7,8 @@ This folder is the complete bookkeeping app, with its own database and its own l
 - **View-only** people can read everything but change nothing.
 - Every change syncs live to everyone who has the books open, and Activity shows who changed what, and when.
 
+**Two companies, one sign-in.** The app holds the books of **Pixel Bloom** and **Ulta Dharma** (the record label, loaded from `ud-seed.json` the first time this version starts; its pages are at `/ud`). After signing in, anyone who can open both chooses which books to work on, and a button at the top switches between them. In Team & access the CEO ticks which company's books each person can open.
+
 There's nothing to install for the app itself: it only needs Node.js 22.13 or newer, which the hosting service provides.
 
 ---

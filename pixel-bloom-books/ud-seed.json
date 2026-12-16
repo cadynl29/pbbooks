@@ -1,0 +1,307 @@
+{
+ "artists": {
+  "art6": {
+   "id": "UD-ART-001",
+   "name": "Cowl",
+   "legal": "McBright Cowl Boadi",
+   "phone": "0241489733",
+   "email": "mcbrightpro@yahoo.com",
+   "manager": "Nicholas Boadi-0272729549",
+   "joined": "2026-06-18",
+   "status": "Active",
+   "notes": "",
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "art7": {
+   "id": "UD-ART-002",
+   "name": "DanEva",
+   "legal": "Daniel Handle",
+   "phone": "0504387694",
+   "email": "danever2927@gmail.com",
+   "manager": "Nicholas Boadi-0272729549",
+   "joined": "2026-06-18",
+   "status": "Active",
+   "notes": "",
+   "_seq": 7,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  }
+ },
+ "contracts": {
+  "art6": {
+   "id": "UD-CON-001",
+   "artist": "UD-ART-001",
+   "type": "Management",
+   "start": "2026-06-18",
+   "end": "2031-06-19",
+   "signing": "Signed",
+   "signed": "2026-06-18",
+   "basis": "Gross revenue",
+   "ashare": 0.3,
+   "lshare": 0.7,
+   "advance": 50000,
+   "notes": "label receives 70% of gross income and artist receives 30% directly. Recoupment applies to the artist percentage",
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "art7": {
+   "id": "UD-CON-002",
+   "artist": "UD-ART-002",
+   "type": "Management",
+   "start": "2026-06-18",
+   "end": "2031-06-19",
+   "signing": "Signed",
+   "signed": "2026-06-18",
+   "basis": "Gross revenue",
+   "ashare": 0.3,
+   "lshare": 0.7,
+   "advance": 50000,
+   "notes": "label receives 70% of gross income and artist receives 30% directly. Recoupment applies to the artist percentage",
+   "_seq": 7,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  }
+ },
+ "projects": {
+  "art6": {
+   "id": "UD-PR-001",
+   "artist": "UD-ART-002",
+   "title": "Playlist Pitching",
+   "type": "Single",
+   "start": "2026-11-06",
+   "target": "",
+   "status": "In progress",
+   "budget": 17640,
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "art7": {
+   "id": "UD-PR-002",
+   "artist": "UD-ART-001",
+   "title": "Playlist Pitching",
+   "type": "Single",
+   "start": "",
+   "target": "",
+   "status": "Planned",
+   "budget": "",
+   "_seq": 7,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  }
+ },
+ "funding": {
+  "art6": {
+   "id": "UD-FR-001",
+   "artist": "UD-ART-002",
+   "proj": "UD-PR-001",
+   "purpose": "Playlist Pitching",
+   "date": "2026-10-06",
+   "amt": 17640,
+   "notes": "$1500 at a rate of 11.76",
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  }
+ },
+ "docs": {
+  "inv6": {
+   "id": "UD-DOC-001",
+   "kind": "Supplier bill",
+   "party": "Rain Labs Ltd",
+   "proj": "UD-PR-001",
+   "issue": "2026-09-28",
+   "due": "2026-10-01",
+   "desc": "Funds given to DanEva for playlist pitching of [city of promise]",
+   "total": 17640,
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  }
+ },
+ "txns": {
+  "tra6": {
+   "id": "UD-TXN-001",
+   "date": "2026-10-07",
+   "type": "Expense",
+   "link": "UD-DOC-001",
+   "cat": "Artist project funding",
+   "proj": "UD-PR-001",
+   "desc": "Funds given to DanEva for playlist pitching of [city of promise]",
+   "amt": 17640,
+   "acct": "Absa",
+   "method": "Bank transfer",
+   "by": "Fredrick .D. Oppong",
+   "notes": "($1,500 @11.76) 17640",
+   "payee": "DanEva",
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  }
+ },
+ "accounts": {},
+ "recon": {},
+ "staff": {
+  "sta6": {
+   "id": "UD-STF-001",
+   "name": "Samuel Mawuko Denyo",
+   "role": "Head of Music/A&R",
+   "dept": "A&R / Artist Relations",
+   "phone": "",
+   "email": "",
+   "joined": "",
+   "status": "Active",
+   "method": "",
+   "provider": "",
+   "acctno": "",
+   "salary": "",
+   "notes": "",
+   "_seq": 6,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 6
+    }
+   ]
+  },
+  "sta7": {
+   "id": "UD-STF-002",
+   "name": "Stephen Kofi Appiah",
+   "role": "Music Producer",
+   "dept": "Production",
+   "phone": "",
+   "email": "",
+   "joined": "",
+   "status": "Active",
+   "method": "",
+   "provider": "",
+   "acctno": "",
+   "salary": "",
+   "notes": "",
+   "_seq": 7,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 7
+    }
+   ]
+  },
+  "sta8": {
+   "id": "UD-STF-003",
+   "name": "Abraham Adjetey Lomoh",
+   "role": "Music Producer",
+   "dept": "Production",
+   "phone": "",
+   "email": "",
+   "joined": "",
+   "status": "Active",
+   "method": "",
+   "provider": "",
+   "acctno": "",
+   "salary": "",
+   "notes": "",
+   "_seq": 8,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  }
+ },
+ "recoup": {
+  "art8": {
+   "artist": "UD-ART-002",
+   "start": "2026-10-06",
+   "invest": 17640,
+   "notes": "Updated: DanEva receives 30% of gross income. That share first recoups the agreed GHc17,640 investment. No initial company deduction.",
+   "_seq": 8,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 8
+    }
+   ]
+  }
+ },
+ "settings": {
+  "main": {
+   "lshare": 0.7,
+   "ashare": 0.3,
+   "_seq": 1,
+   "_c": "2026-12-16T13:30:00Z",
+   "_h": [
+    {
+     "t": "2026-12-16T13:30:00Z",
+     "a": "import",
+     "row": 18
+    }
+   ]
+  }
+ }
+}

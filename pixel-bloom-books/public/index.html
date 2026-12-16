@@ -188,6 +188,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .addbox .note b{word-break:break-all}
 @media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}dialog{width:100vw;max-height:100vh;height:100vh;border-radius:0}.ledger{font-size:14px}.period label{flex:1 1 40%}.period select,.period input{width:100%}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.dual{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gate .dual .lgc{height:48px}.dual .udl{height:72px;width:auto}
+.udl{display:block;width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .udl{filter:invert(1)}}
+:root[data-theme=dark] .udl{filter:invert(1)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:20px 0 4px}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;min-height:168px;font:inherit;color:inherit}
+.pick button:hover,.pick button:focus-visible{border-color:var(--brand)}
+.pick .lgc{height:44px;width:auto}.pick .udl{height:76px}
+.pick b{font-size:19px}.pick small{color:var(--mute);font-size:14px}
+.cochk{display:inline-flex;align-items:center;gap:6px;margin-right:12px;white-space:nowrap;font-size:15px}.cochk input{width:18px;height:18px}
+fieldset.cos{border:0;padding:0;margin:4px 0 12px}fieldset.cos legend{font-size:14px;font-weight:600;margin-bottom:6px}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -205,7 +217,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     <label>To<input type="date" id="pEnd"></label>
     <label>Division<select id="pDiv"><option>All Divisions</option><option>Marketing Agency</option><option>Media &amp; Studio</option><option>Shared / Both Divisions</option></select></label>
   </div>
-  <div class="row"><span class="pill" id="me" hidden></span><span class="pill" id="sync"><i></i><span>Connecting</span></span><button class="btn sm" id="xlsx" hidden>Download Excel</button><button class="btn sm" id="pw" hidden>Change password</button><button class="btn sm" id="out" hidden>Sign out</button></div>
+  <div class="row"><span class="pill" id="me" hidden></span><span class="pill" id="sync"><i></i><span>Connecting</span></span><button class="btn sm" id="switch" hidden></button><button class="btn sm" id="xlsx" hidden>Download Excel</button><button class="btn sm" id="pw" hidden>Change password</button><button class="btn sm" id="out" hidden>Sign out</button></div>
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="main"><p class="sub">Opening the books…</p></main>
@@ -393,6 +405,15 @@ function PBCalc(D, S) {
 {
 const $ = s => document.querySelector(s);
 const SELF = !!window.PB_SELF;
+const CO = 'pb';
+const COS = { pb: { name: 'Pixel Bloom', sub: 'Marketing agency & media production', path: SELF ? '/' : 'index.html' }, ud: { name: 'Ulta Dharma', sub: 'Record label', path: SELF ? '/ud' : 'ud.html' } };
+let myCos = SELF ? ['pb', 'ud'] : [CO];
+const PB_MARK = '<svg class="lgc" viewBox="0 0 2123 814" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Pixel Bloom"><use href="#pbLogo"/></svg>';
+const UD_MARK = '<img class="udl" src="ud-logo.webp" alt="Ulta Dharma Records" width="400" height="383">';
+const coLogo = c => c === 'pb' ? PB_MARK : UD_MARK;
+function goCompany(c) { try { sessionStorage.setItem('pb-co', c); } catch (e) {} if (c === CO) location.reload(); else location.href = COS[c].path; }
+function showPicker() { gateShell(`<div class="card"><h1>Which books?</h1><p>Choose the company you want to work on. You can switch at any time from the top of the page.</p><div class="pick">${myCos.map(c => `<button type="button" data-co="${c}">${coLogo(c)}<span><b>${esc(COS[c].name)}</b><br><small>${esc(COS[c].sub)}</small></span></button>`).join('')}</div></div>`); const b = document.querySelector('[data-co]'); if (b) b.focus(); }
+function setSwitch() { const o = myCos.find(c => c !== CO), b = $('#switch'); if (!o) { b.hidden = true; return; } b.textContent = 'Switch to ' + COS[o].name; b.onclick = () => goCompany(o); }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lc = s => (s == null ? '' : String(s)).toLowerCase(), eq = (a, b) => lc(a) === lc(b), bl = v => v === '' || v == null;
 const nf = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -745,7 +766,7 @@ V.guide = () => `<h1>How to keep the books</h1><p class="sub">The rules from the
   <section class="section"><h2>Workbook guide</h2><dl class="guide">${GUIDE.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`;
 
 /* ---------- sign-in screen ---------- */
-const LOGO = '<svg class="lgc" viewBox="0 0 2123 814" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Pixel Bloom"><use href="#pbLogo"/></svg>';
+const LOGO = SELF ? '<div class="dual">' + PB_MARK + UD_MARK + '</div>' : coLogo(CO);
 function gateHtml() {
   const full = names.get(uid) && names.get(uid) !== 'Someone' ? names.get(uid) : '', nm = full ? esc(full.split(' ')[0]) : '';
   let t, b, btn = '';
@@ -916,7 +937,7 @@ function gateShell(inner) { document.body.classList.add('gated'); $('.period').h
 function showLogin(s) {
   if (s.setup) { gateShell(`<div class="card">${LOGO}<h1>Almost ready</h1><p>This copy of the books has no accounts yet. In your hosting settings, add <b>CEO_NAME</b>, <b>CEO_USERNAME</b> and <b>CEO_PASSWORD</b>, then restart the app.</p></div>`); return; }
   if (s.offline) { gateShell(`<div class="card">${LOGO}<h1>Can’t reach the books</h1><p>${esc(s.error || 'Check your internet connection and reload the page.')}</p></div>`); return; }
-  gateShell(`<form class="card" id="loginf" novalidate>${LOGO}<h1>Sign in to the books</h1><p>Use the username and password the CEO gave you.</p>
+  gateShell(`<form class="card" id="loginf" novalidate>${LOGO}<h1>Sign in to the books</h1><p>One sign-in for Pixel Bloom and Ulta Dharma. Use the username and password the CEO gave you.</p>
   <div class="fg one"><label><span>Username</span><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label><span>Password</span><input id="lp" type="password" autocomplete="current-password"></label></div>
   <p class="err" id="lerr" role="alert"></p><button class="btn pri big">Sign in</button><p class="note">Forgot your password? Ask the CEO to set a new temporary one for you.</p></form>`);
   $('#lu').focus();
@@ -924,7 +945,7 @@ function showLogin(s) {
     e.preventDefault(); const b = e.target.querySelector('button'), u = $('#lu').value.trim(), pw = $('#lp').value;
     if (!u || !pw) { $('#lerr').textContent = 'Enter your username and password.'; return; }
     b.disabled = true; b.textContent = 'Signing in…';
-    try { await PB_SELF.login(u, pw); location.reload(); } catch (x) { $('#lerr').textContent = x.message || 'Wrong username or password.'; b.disabled = false; b.textContent = 'Sign in'; $('#lp').select(); }
+    try { await PB_SELF.login(u, pw); try { sessionStorage.removeItem('pb-co'); } catch (z) {} location.reload(); } catch (x) { $('#lerr').textContent = x.message || 'Wrong username or password.'; b.disabled = false; b.textContent = 'Sign in'; $('#lp').select(); }
   };
 }
 function pwForm(forced) {
@@ -960,18 +981,20 @@ function openResetDialog(id) {
 }
 function teamSelf() {
   const us = [...PB_SELF.users().values()], ents = entries(), cnt = id => ents.filter(e => e.h.by === id).length;
-  return `<h1>Team and access</h1><p class="sub">Each person signs in with their own username and password, so every change in the books carries their name. Only you can add people or change their access.</p>
+  return `<h1>Team and access</h1><p class="sub">Each person signs in with their own username and password, so every change in the books carries their name. One sign-in works for both companies; tick the books each person can open. Only you can add people or change their access.</p>
   <section class="pendbox addbox"><h2>Add a person</h2><form id="addf" novalidate><div class="fg">
     <label><span>Full name</span><input id="an" placeholder="e.g. Fredrick Oppong" autocomplete="off"></label>
     <label><span>Username they’ll sign in with</span><input id="au" placeholder="e.g. fredrick" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
     <label><span>Access</span><select id="ar"><option value="officer">Accounts officer: keeps the books</option><option value="viewer">View only: can read, can’t change</option></select></label>
     <label><span>Temporary password</span><input id="ap" value="${tempPw()}" autocomplete="off"></label></div>
+    <fieldset class="cos"><legend>Books they can open</legend>${Object.keys(COS).map(c => `<label class="cochk"><input type="checkbox" name="aco" value="${c}" checked> ${esc(COS[c].name)}</label>`).join('')}</fieldset>
     <p class="err" id="aerr" role="alert"></p><button class="btn pri">Add person</button>
     <p class="note">Give them the web address of the books (<b>${esc(location.origin)}</b>), their username and the temporary password. They’ll choose their own password the first time they sign in.</p></form></section>
   <h2>Everyone with an account</h2>
-  <div class="scroll"><table class="ledger plainrows"><thead><tr><th>Person</th><th>Username</th><th>Access</th><th>Last active</th><th class="m">Changes made</th><th></th></tr></thead><tbody>
+  <div class="scroll"><table class="ledger plainrows"><thead><tr><th>Person</th><th>Username</th><th>Access</th><th>Books</th><th>Last active</th><th class="m">Changes made</th><th></th></tr></thead><tbody>
   ${us.map(u => `<tr><td><b>${esc(u.name)}</b>${u.id === uid ? ' (you)' : ''}${u.active ? '' : ' <span class="chip">Switched off</span>'}</td><td>${esc(u.username || '')}</td>
     <td>${u.role === 'ceo' ? 'CEO' : `<select data-urole="${esc(u.id)}" aria-label="Access for ${esc(u.name)}"><option value="officer"${u.role === 'officer' ? ' selected' : ''}>Accounts officer</option><option value="viewer"${u.role === 'viewer' ? ' selected' : ''}>View only</option></select>`}</td>
+    <td>${u.role === 'ceo' ? 'Both companies' : Object.keys(COS).map(c => `<label class="cochk"><input type="checkbox" data-ucos="${esc(u.id)}" value="${c}"${!Array.isArray(u.cos) || u.cos.includes(c) ? ' checked' : ''}> ${esc(COS[c].name)}</label>`).join('')}</td>
     <td>${esc(u.last ? when(u.last) : 'never signed in')}</td><td class="m">${cnt(u.id)}</td>
     <td>${u.id === uid ? '' : `<span class="row"><button class="btn sm" data-reset="${esc(u.id)}">New password</button><button class="btn sm${u.active ? ' danger' : ''}" data-active="${esc(u.id)}" data-on="${u.active ? 0 : 1}">${u.active ? 'Switch off' : 'Switch on'}</button></span>`}</td></tr>`).join('')}</tbody></table></div>
   <section class="section"><h2>Backups</h2><p>The server saves a full copy of the books every day and keeps the last 30 days. To keep your own copy somewhere else, download one now and then (for example, every Friday) and store it safely.</p>
@@ -1170,7 +1193,7 @@ let rq = 0;
 function render() {
   rq = 0; M = null;
   const gate = gateOpen || !canUse();
-  document.body.classList.toggle('gated', gate); $('.period').hidden = gate; $('#sync').hidden = gate; $('#xlsx').hidden = gate || !dl;
+  document.body.classList.toggle('gated', gate); $('.period').hidden = gate; $('#sync').hidden = gate; $('#xlsx').hidden = gate || !dl; $('#switch').hidden = gate || myCos.length < 2; if (!gate && !SELF) setSwitch();
   if (!gate && !tabsFor().some(t => t[0] === view)) view = homeView();
   tabs();
   const main = $('#main');
@@ -1308,7 +1331,7 @@ dlg.addEventListener('submit', async e => {
   if (r === 'same') { dlg.close(); return; }
   if (r) { dlg.close(); toast(k ? 'Changes saved' : 'Saved'); }
 });
-dlg.addEventListener('close', () => { form = null; });
+dlg.addEventListener('close', () => { if (!dlg.open) form = null; });
 dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newopt') { e.preventDefault(); const sv = dlg.querySelector('[data-act="addopt-save"]'); if (sv) sv.click(); } });
 
 /* ---------- transfer and payroll helpers ---------- */
@@ -1407,6 +1430,7 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
 function onView() { if (view === 'activity' && db && uid) { prevSeen = lastSeen; const t = now(); lastSeen = t; db.doc(`data/users/${uid}/state`).set({ lastSeen: t }).catch(() => {}); } }
 const main = $('#main');
 main.addEventListener('click', e => {
+  const coB = e.target.closest('[data-co]'); if (coB) { goCompany(coB.dataset.co); return; }
   if (e.target.closest('#enter')) { try { sessionStorage.setItem('pb-in', uid + ':' + role); } catch (x) {} gateOpen = false; if (!tabsFor().some(t => t[0] === view)) view = homeView(); window.scrollTo(0, 0); if (location.hash.slice(1) !== view) location.hash = view; onView(); render(); return; }
   const rs2 = e.target.closest('[data-reset]'); if (rs2) { openResetDialog(rs2.dataset.reset); return; }
   const ac = e.target.closest('[data-active]'); if (ac) { ac.disabled = true; PB_SELF.updateUser(ac.dataset.active, { active: ac.dataset.on === '1' }).then(() => toast(ac.dataset.on === '1' ? 'Switched on' : 'Switched off: they can’t sign in any more')).catch(x => { toast(x.message); ac.disabled = false; }); return; }
@@ -1427,7 +1451,8 @@ main.addEventListener('click', e => {
 main.addEventListener('submit', async e => {
   if (e.target.id !== 'addf') return; e.preventDefault();
   const b = e.target.querySelector('button'); b.disabled = true;
-  try { await PB_SELF.createUser({ name: $('#an').value.trim(), username: $('#au').value.trim(), role: $('#ar').value, password: $('#ap').value }); toast('Added. Give them their username and temporary password.'); await syncUsers(); render(); }
+  const cos = [...e.target.querySelectorAll('input[name=aco]:checked')].map(x => x.value); if (!cos.length) { $('#aerr').textContent = 'Tick at least one company.'; b.disabled = false; return; }
+  try { await PB_SELF.createUser({ name: $('#an').value.trim(), username: $('#au').value.trim(), role: $('#ar').value, password: $('#ap').value, cos }); toast('Added. Give them their username and temporary password.'); await syncUsers(); render(); }
   catch (x) { $('#aerr').textContent = x.message || 'Couldn’t add them.'; b.disabled = false; }
 });
 main.addEventListener('submit', async e => {
@@ -1449,13 +1474,21 @@ main.addEventListener('input', e => {
   if (t.id === 'pMonth') { P.month = +t.value; saveP(); render(); return; }
   if (t.id === 'pBatch') { P.batch = t.value; saveP(); render(); return; }
   if (t.dataset.role) { setRole(t.dataset.role, t.value); return; }
+  if (t.dataset.ucos) { const id = t.dataset.ucos, cos = [...main.querySelectorAll('input[data-ucos]')].filter(x => x.dataset.ucos === id && x.checked).map(x => x.value); if (!cos.length) { t.checked = true; toast('Each person needs at least one company.'); return; } PB_SELF.updateUser(id, { cos }).then(() => toast('Access updated')).catch(x => toast(x.message)); return; }
   if (t.dataset.urole) { PB_SELF.updateUser(t.dataset.urole, { role: t.value }).then(() => toast('Access updated')).catch(x => toast(x.message)); return; }
 });
 
 /* ---------- start ---------- */
 (async () => {
   tabs(); syncPeriod();
-  if (SELF) { const ss = await PB_SELF.session; if (!ss.user) { showLogin(ss); return; } if (ss.user.mustChange) { showPwChange(); return; } }
+  if (SELF) {
+    const ss = await PB_SELF.session; if (!ss.user) { showLogin(ss); return; } if (ss.user.mustChange) { showPwChange(); return; }
+    myCos = ss.user.role === 'ceo' || !Array.isArray(ss.user.cos) ? ['pb', 'ud'] : ss.user.cos.filter(c => COS[c]);
+    if (!myCos.includes(CO)) { if (myCos.length) { location.replace(COS[myCos[0]].path); return; } gateShell(`<div class="card">${LOGO}<h1>No books to open</h1><p>Your account doesn’t have access to either company’s books. Speak to the CEO.</p></div>`); return; }
+    let picked = ''; try { picked = sessionStorage.getItem('pb-co') || ''; } catch (e) {}
+    if (myCos.length > 1 && !picked) { showPicker(); return; }
+    if (picked !== CO) { try { sessionStorage.setItem('pb-co', CO); } catch (e) {} }
+  }
   const use = window.claude && window.claude.use;
   if (!use) { $('#main').innerHTML = '<h1>The books can’t be opened here</h1><p class="sub">Open this page on claude.ai while signed in.</p>'; return; }
   db = await use('db').catch(() => null);
@@ -1471,8 +1504,8 @@ main.addEventListener('input', e => {
     window.addEventListener('pb-users', () => syncUsers().then(schedule));
     window.addEventListener('pb-offline', () => { $('#sync').className = 'pill bad'; $('#sync span').textContent = 'Reconnecting'; });
     window.addEventListener('pb-online', () => { if (firstData) { $('#sync').className = 'pill live'; $('#sync span').textContent = 'Live'; } });
-    $('#pw').hidden = false; $('#out').hidden = false;
-    $('#pw').onclick = openPwDialog; $('#out').onclick = async () => { try { await PB_SELF.logout(); } catch (e) {} location.reload(); };
+    $('#pw').hidden = false; $('#out').hidden = false; setSwitch();
+    $('#pw').onclick = openPwDialog; $('#out').onclick = async () => { try { await PB_SELF.logout(); } catch (e) {} try { sessionStorage.removeItem('pb-co'); } catch (e) {} location.reload(); };
     if (!tabsFor().some(t => t[0] === view)) view = homeView();
     startData(); showMe(); onView(); render(); return;
   }
