@@ -1436,6 +1436,113 @@ function openTransfer() {
 
 /* ---------- Excel export ---------- */
 const loadXLSX = () => window.XLSX ? Promise.resolve() : (loadXLSX.p || (loadXLSX.p = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = () => { loadXLSX.p = null; rej(); }; document.head.appendChild(s); })));
+/* ---------- Excel download: the company's own workbook, formulas and all ----------
+   Starts from the original Excel file, writes today's records into its input cells (clearing the rest of each register),
+   keeps every formula, dropdown, colour, table and chart, and tells Excel to recalculate when the file is opened. */
+const loadZip = () => window.JSZip ? Promise.resolve() : (loadZip.p || (loadZip.p = new Promise((res, rej) => { const s = document.createElement('script'); s.src = SELF ? '/jszip.min.js' : 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; s.onload = res; s.onerror = () => { loadZip.p = null; rej(new Error('zip')); }; document.head.appendChild(s); })));
+const XNS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', XRNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const xesc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const colNum = c => [...c].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+const isoDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const serialOf = s => Math.round((Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) - Date.UTC(1899, 11, 30)) / 864e5);
+async function fillWorkbook(buf, spec) {
+  await loadZip(); const zip = await window.JSZip.loadAsync(buf), dp = new DOMParser(), xs = new XMLSerializer();
+  const readX = async p => dp.parseFromString(await zip.file(p).async('string'), 'application/xml');
+  const writeX = (p, doc) => { let t = xs.serializeToString(doc); if (!t.startsWith('<?xml')) t = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + t; zip.file(p, t); };
+  /* sheet name -> part */
+  const wb = await readX('xl/workbook.xml'), rels = await readX('xl/_rels/workbook.xml.rels'), tgt = {}, part = {};
+  for (const r of rels.getElementsByTagName('Relationship')) tgt[r.getAttribute('Id')] = r.getAttribute('Target');
+  for (const sh of wb.getElementsByTagNameNS(XNS, 'sheet')) part[sh.getAttribute('name')] = 'xl/' + tgt[sh.getAttributeNS(XRNS, 'id')].replace(/^\/?(xl\/)?/, '');
+  /* shared strings: rebuilt from scratch, so nothing left over from the original file stays inside */
+  const oldSi = zip.file('xl/sharedStrings.xml') ? [...(await zip.file('xl/sharedStrings.xml').async('string')).matchAll(/<si>([\s\S]*?)<\/si>|<si\/>/g)].map(m => m[1] || '') : [];
+  const sst = [], sstIx = new Map(); let refs = 0;
+  const si = inner => { refs++; let i = sstIx.get(inner); if (i === undefined) { i = sst.length; sst.push(inner); sstIx.set(inner, i); } return i; };
+  const strXml = s => `<t xml:space="preserve">${xesc(s)}</t>`;
+  /* what to write, per sheet */
+  const writes = {}, over = [];
+  const put = (sheet, ref, v) => { (writes[sheet] = writes[sheet] || new Map()).set(ref, v); };
+  for (const [sheet, ref, v] of spec.scalars) put(sheet, ref, v);
+  for (const t of spec.tables) {
+    const [sheet, recs, first, last, cols, types] = t, n = recs.length, cap = last - first + 1;
+    if (n > cap) over.push(`${sheet}: ${n - cap} row${n - cap === 1 ? '' : 's'} past the workbook’s ${cap}`);
+    for (let i = 0; i < Math.max(n, cap); i++) for (const [f, c] of Object.entries(cols)) { const v = i < n ? recs[i][f] : ''; put(sheet, c + (first + i), types[f] === 'date' && isoDate(v) ? serialOf(v) : (bl(v) ? '' : v)); }
+  }
+  for (const [name, p] of Object.entries(part)) {
+    if (!zip.file(p)) continue;
+    const doc = await readX(p), sd = doc.getElementsByTagNameNS(XNS, 'sheetData')[0]; if (!sd) continue;
+    const done = new Set(), w = writes[name];
+    if (w) {
+      const rows = new Map([...sd.getElementsByTagNameNS(XNS, 'row')].map(r => [+r.getAttribute('r'), r]));
+      for (const [ref, val] of w) {
+        const [, col, rs] = ref.match(/^([A-Z]+)(\d+)$/), rn = +rs, blank = val === '' || val == null;
+        let row = rows.get(rn);
+        if (!row) { if (blank) continue; row = doc.createElementNS(XNS, 'row'); row.setAttribute('r', rn); const after = [...rows.keys()].filter(k => k > rn).sort((a, b) => a - b)[0]; sd.insertBefore(row, after ? rows.get(after) : null); rows.set(rn, row); }
+        let cell = [...row.children].find(x => x.getAttribute('r') === ref);
+        if (!cell) { if (blank) continue; cell = doc.createElementNS(XNS, 'c'); cell.setAttribute('r', ref); const nx = [...row.children].find(x => colNum(x.getAttribute('r').replace(/\d+/g, '')) > colNum(col)); row.insertBefore(cell, nx || null); }
+        row.removeAttribute('spans'); done.add(cell);
+        while (cell.firstChild) cell.removeChild(cell.firstChild); cell.removeAttribute('t');
+        if (blank) continue;
+        const vEl = doc.createElementNS(XNS, 'v');
+        if (typeof val === 'number' && isFinite(val)) vEl.textContent = String(val);
+        else { cell.setAttribute('t', 's'); vEl.textContent = si(strXml(val)); }
+        cell.appendChild(vEl);
+      }
+    }
+    /* formulas keep their text but lose cached results; constant strings move to the new string table */
+    for (const c of [...doc.getElementsByTagNameNS(XNS, 'c')]) {
+      if (done.has(c)) continue;
+      const f = c.getElementsByTagNameNS(XNS, 'f')[0], v = c.getElementsByTagNameNS(XNS, 'v')[0];
+      if (f) { if (v) c.removeChild(v); c.removeAttribute('t'); }
+      else if (c.getAttribute('t') === 's' && v) v.textContent = si(oldSi[+v.textContent] || '');
+    }
+    writeX(p, doc);
+  }
+  zip.file('xl/sharedStrings.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<sst xmlns="${XNS}" count="${refs}" uniqueCount="${sst.length}">${sst.map(x => `<si>${x}</si>`).join('')}</sst>`);
+  /* recalculate everything when Excel opens it; the old calculation chain goes */
+  let calc = wb.getElementsByTagNameNS(XNS, 'calcPr')[0];
+  if (!calc) { calc = wb.createElementNS(XNS, 'calcPr'); const dn = wb.getElementsByTagNameNS(XNS, 'definedNames')[0] || wb.getElementsByTagNameNS(XNS, 'sheets')[0]; dn.parentNode.insertBefore(calc, dn.nextSibling); }
+  calc.setAttribute('fullCalcOnLoad', '1'); writeX('xl/workbook.xml', wb);
+  if (zip.file('xl/calcChain.xml')) {
+    zip.remove('xl/calcChain.xml');
+    for (const r of [...rels.getElementsByTagName('Relationship')]) if (/calcChain$/.test(r.getAttribute('Type'))) r.parentNode.removeChild(r);
+    writeX('xl/_rels/workbook.xml.rels', rels);
+    const ct = await readX('[Content_Types].xml'); for (const o of [...ct.getElementsByTagName('Override')]) if (o.getAttribute('PartName') === '/xl/calcChain.xml') o.parentNode.removeChild(o); writeX('[Content_Types].xml', ct);
+  }
+  const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  return { blob, over };
+}
+const typesOf = col => Object.fromEntries((F[col] || []).map(d => [d.f, d.t || '']));
+const xTable = (sheet, col, first, last, cols) => [sheet, list(col), first, last, cols, typesOf(col)];
+async function exportWorkbook() {
+  if (!SELF) return exportXlsx();
+  const btn = $('#xlsx'); btn.disabled = true; btn.textContent = 'Preparing…';
+  try {
+    const r = await fetch('/api/template?co=' + CO, { credentials: 'same-origin', cache: 'no-store' }); if (!r.ok) throw new Error('template ' + r.status);
+    const { blob, over } = await fillWorkbook(await r.arrayBuffer(), xlsxSpec());
+    await dl.save({ filename: `${COS[CO].name} Books ${TODAY}.xlsx`, data: blob });
+    toast(over.length ? `Saved. More records than the workbook has rows for: ${over.join('; ')}. Those rows have no formulas.` : 'Saved your workbook with today’s records. Excel recalculates it when you open it.');
+    btn.disabled = false; btn.textContent = 'Download Excel';
+  } catch (e) { btn.disabled = false; btn.textContent = 'Download Excel'; toast('Couldn’t build the workbook copy, so here’s a plain one instead.'); exportXlsx(); }
+}
+/* xlsx-spec */
+function xlsxSpec() {
+  const st = list('settings')[0] || {};
+  return { scalars: [['Dashboard', 'B4', +P.year], ['Dashboard', 'F6', P.artist || 'All Artists'], ['Dashboard', 'F18', typeof st.lshare === 'number' ? st.lshare : 0.7], ['Dashboard', 'F19', typeof st.ashare === 'number' ? st.ashare : 0.3],
+      ['Company Report', 'B5', P.crArtist || ''], ['Artist Report', 'B5', P.arArtist || ''], ['Artist Report', 'B32', { projects: 'Projects', funding: 'Funding', contracts: 'Contracts', txns: 'Transactions', docs: 'Invoices and bills' }[P.arShow] || 'Transactions'],
+      ['Account Balance', 'B4', isoDate(P.asat) ? serialOf(P.asat) : '']],
+    tables: [
+      xTable('Artists', 'artists', 6, 205, { id: 'A', name: 'B', legal: 'C', phone: 'D', email: 'E', manager: 'F', joined: 'G', status: 'H', notes: 'I' }),
+      xTable('Artist Contracts', 'contracts', 6, 205, { id: 'A', artist: 'B', type: 'D', start: 'E', end: 'F', signing: 'G', signed: 'H', basis: 'I', ashare: 'J', lshare: 'K', advance: 'L', notes: 'M' }),
+      xTable('Artist Projects', 'projects', 6, 205, { id: 'A', artist: 'B', title: 'D', type: 'E', start: 'F', target: 'G', status: 'H', budget: 'I' }),
+      xTable('Artist Funding', 'funding', 6, 205, { id: 'A', artist: 'B', proj: 'D', purpose: 'E', date: 'F', amt: 'G', notes: 'K' }),
+      xTable('Invoices and Bills', 'docs', 6, 205, { id: 'A', kind: 'B', party: 'C', proj: 'D', issue: 'E', due: 'F', desc: 'G', total: 'H' }),
+      xTable('Transactions', 'txns', 6, 205, { id: 'A', date: 'B', type: 'C', link: 'D', cat: 'E', proj: 'G', desc: 'H', amt: 'I', acct: 'J', method: 'K', by: 'L', notes: 'M', payee: 'R' }),
+      xTable('Account Balance', 'accounts', 8, 37, { name: 'A', type: 'B', open: 'C', opening: 'D', notes: 'K' }),
+      xTable('Bank Reconciliation', 'recon', 8, 207, { asat: 'A', recv: 'B', acct: 'C', reported: 'D', ev: 'G', evref: 'H', cmp: 'I', rev: 'J', notes: 'L' }),
+      xTable('Staff Register', 'staff', 6, 205, { id: 'A', name: 'B', role: 'C', dept: 'D', phone: 'E', email: 'F', joined: 'G', status: 'H', method: 'I', provider: 'J', acctno: 'K', salary: 'L', notes: 'M' }),
+      xTable('Artist Recoupment', 'recoup', 8, 207, { artist: 'A', start: 'C', invest: 'D', notes: 'N' })] };
+}
+/* /xlsx-spec */
 async function exportXlsx() {
   const btn = $('#xlsx'); btn.disabled = true; btn.textContent = 'Preparing…';
   try {
@@ -1476,7 +1583,7 @@ function syncPeriod() {
 }
 $('#pYear').onchange = e => { P.year = +e.target.value; saveP(); syncPeriod(); schedule(); };
 function openRow(tr) { const c = tr.dataset.col; if (c === 'crrows') { P.arArtist = tr.dataset.k; saveP(); if (view !== 'artists') location.hash = 'artists'; else render(); window.scrollTo(0, 0); return; } if (raw[c]) openForm(c, tr.dataset.k); }
-$('#xlsx').onclick = exportXlsx; $('#xlsx').onpointerenter = () => loadXLSX().catch(() => {});
+$('#xlsx').onclick = exportWorkbook; $('#xlsx').onpointerenter = () => (SELF ? loadZip() : loadXLSX()).catch(() => {});
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (gateOpen) return; if (!tabsFor().some(t => t[0] === h)) { if (h !== view) location.hash = view; return; } if (h !== view) { view = h; window.scrollTo(0, 0); onView(); render(); } });
 function onView() { if (view === 'activity' && db && uid) { prevSeen = lastSeen; const t = now(); lastSeen = t; db.doc(`data/users/${uid}/udstate`).set({ lastSeen: t }).catch(() => {}); } }
 const main = $('#main');
