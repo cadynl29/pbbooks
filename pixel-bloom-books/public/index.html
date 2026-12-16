@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Bloom Books</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-103 0 814 814'%3E%3Cpath fill='%23844F75' d='M206 0H608V407L405 615H206V407H0V202ZM0 615H206V814H0Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,11 +15,11 @@
    COLOUR and TYPE: Pixel Bloom plum band, the workbook's lilac input fields, teal for money in, violet for money out, coral only for trouble; Schibsted Grotesk with tabular figures
    LAYOUT: plum header with the report period, one tab per workbook sheet, each tab a full-width page of figures then its ledger */
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#141019);--ink:light-dark(#1c1424,#ece7f2);--mute:light-dark(#655a71,#a99fb5);--line:light-dark(#e6dfee,#2e2737);
---soft:light-dark(#f7f3fb,#1b1622);--field:light-dark(#f4effb,#201a29);--fline:light-dark(#d3c5e8,#43354f);
---band:#2b1638;--bandink:#f5effb;--lilac:#c9b3ea;--inc:light-dark(#0e8f7b,#2ea893);--exp:light-dark(#7a4bb2,#9d74d6);
+--bg:light-dark(#fff,#151014);--ink:light-dark(#22161f,#f1e9ee);--mute:light-dark(#6a5d66,#b3a5ae);--line:light-dark(#ece2e8,#33262f);
+--soft:light-dark(#f9f4f7,#1e151b);--field:light-dark(#f7f0f4,#231920);--fline:light-dark(#dcc6d4,#4d3746);
+--band:#24141f;--bandink:#f8f0f5;--lilac:#e1c1d8;--inc:light-dark(#0e8f7b,#2ea893);--exp:light-dark(#85356e,#a5458a);--brand:light-dark(#844F75,#d39cc2);--onbrand:light-dark(#fff,#24141f);--logotext:light-dark(#6a6a6a,#efe6ec);
 --bad:light-dark(#c4263a,#ff7076);--badbg:light-dark(#fdecee,#3b1a21);--warn:light-dark(#8f5400,#f2b75e);--warnbg:light-dark(#fff3dd,#33260f);
---good:light-dark(#0f6f5c,#55cfae);--goodbg:light-dark(#e3f4ef,#11302a);--focus:light-dark(#7a4bb2,#c9b3ea)}
+--good:light-dark(#0f6f5c,#55cfae);--goodbg:light-dark(#e3f4ef,#11302a);--focus:light-dark(#844F75,#e1c1d8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -30,18 +31,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .brand b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
 .brand small{display:block;font-size:13px;opacity:.75}
+.brand .lg{height:40px;width:auto;aspect-ratio:2123/814;display:block;flex:none;--lt:#fff}
+.brand .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.28);margin:2px 4px}
+@media(max-width:600px){.brand .lg{height:32px}.brand b{font-size:18px}}
 .period{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.period label{display:grid;font-size:13px;gap:2px;color:#d9cdea}
-.period select,.period input{background:#3b2350;border:1px solid #5b3b75;color:#fff;border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px;color-scheme:dark}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;background:#3b2350;white-space:nowrap}
-.pill i{width:8px;height:8px;border-radius:50%;background:#8a7a9a}.pill.live i{background:#4cd9b4}.pill.bad i{background:#ff7076}
+.period label{display:grid;font-size:13px;gap:2px;color:#e6d3df}
+.period select,.period input{background:#402638;border:1px solid #64405a;color:#fff;border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px;color-scheme:dark}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;background:#402638;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#8f7d8a}.pill.live i{background:#4cd9b4}.pill.bad i{background:#ff7076}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
 .tabs a{flex:none;padding:12px 12px 10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs a[aria-current=page]{color:var(--ink);border-color:var(--exp)}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--brand)}
 .tabs a em{font-style:normal;font-size:12px;background:var(--bad);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px}
 main.wrap{padding-top:36px;padding-bottom:64px}
-.top .btn{background:#3b2350;border-color:#5b3b75;color:#fff}
+.top .btn{background:#402638;border-color:#64405a;color:#fff}
 h1{font-size:clamp(28px,4.2vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;font-weight:800}
 h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:700}
 h3{font-size:17px;margin:0 0 8px}
@@ -49,7 +53,7 @@ h3{font-size:17px;margin:0 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sp{margin-left:auto}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--fline);background:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.pri{background:var(--exp);border-color:var(--exp);color:#fff}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
 .btn.danger{color:var(--bad);border-color:currentColor}
 .btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -102,8 +106,8 @@ details>summary{cursor:pointer;font-size:22px;font-weight:700;margin:0 0 12px;li
 .empty{padding:32px;text-align:center;color:var(--mute);border:1px dashed var(--fline);border-radius:12px}
 .banner{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:15px}
 .section{margin-top:40px}
-dialog{overflow:auto;border:0;border-radius:16px;padding:0;width:min(860px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 24px 64px rgba(20,8,30,.35)}
-dialog::backdrop{background:rgba(20,10,30,.55)}
+dialog{overflow:auto;border:0;border-radius:16px;padding:0;width:min(860px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 24px 64px rgba(30,10,24,.35)}
+dialog::backdrop{background:rgba(30,12,26,.55)}
 .dh{position:sticky;top:0;background:var(--bg);display:flex;gap:12px;align-items:start;padding:18px 22px 12px;border-bottom:1px solid var(--line);z-index:1}
 .dh h2{margin:0}.dh p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .db{padding:16px 22px}
@@ -137,7 +141,8 @@ body.gated{background:var(--band)}
 body.gated main.wrap{padding-top:clamp(24px,6vh,72px)}
 .gate{display:grid;place-items:center}
 .gate .card{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(28px,5vw,44px);width:min(540px,100%);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.gate h1{font-size:clamp(28px,4vw,38px);margin-top:16px}
+.gate h1{font-size:clamp(28px,4vw,38px);margin-top:20px}
+.gate .lgc{height:56px;width:auto;aspect-ratio:2123/814;display:block;--lt:var(--logotext)}
 .gate .card>p{font-size:17px}
 .gate .big{width:100%;min-height:52px;font-size:17px;margin:8px 0 16px}
 .gate .who{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
@@ -171,7 +176,7 @@ h1.ceo{font-size:clamp(28px,3.6vw,40px);max-width:26ch}
 .chip.mine{background:var(--goodbg);color:var(--good);font-weight:600}
 .chip .x{border:0;background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 4px;min-height:24px}
 .addl{margin:8px 0 12px}.addl input,.addl select{min-height:44px;border:1px solid var(--fline);background:var(--field);border-radius:10px;padding:8px 12px;font-size:16px}.addl input{flex:1 1 220px}
-.linkbtn{border:0;background:none;color:var(--exp);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 4px;min-height:24px}
+.linkbtn{border:0;background:none;color:var(--brand);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 4px;min-height:24px}
 .addrow{display:flex;gap:6px;margin-top:6px}.addrow input{flex:1}
 ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bpamt{width:120px;min-height:40px;border:1px solid var(--fline);background:var(--field);border-radius:8px;padding:6px 8px;text-align:right;font-size:15px}
@@ -187,10 +192,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <style id="pageSize"></style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="pbLogo" viewBox="0 0 2123 814"><path fill="#844F75" d="M206 0H608V407L405 615H206V407H0V202ZM0 615H206V814H0Z"/><path style="fill:var(--lt,#6a6a6a)" d="M1243.2 814.2C1235.9 813.6 1229.4 812.8 1223.8 811.7C1203.7 807.8 1186.1 800 1169.9 787.9C1162.6 782.4 1151 771.2 1145.5 764.4C1138 755.1 1132.1 745.4 1127.8 735.2C1121.7 721.2 1118.6 707.6 1117.5 690.5C1116.6 677.7 1117.6 663.7 1120.3 650.8C1123 637.7 1129.4 622 1136.4 610.9C1145 597.2 1156.9 584.3 1170.2 574.3C1177.4 568.9 1183.6 565.1 1192.2 560.9C1204 555.3 1215.7 551.7 1230.2 549.4C1236.5 548.4 1239 548.2 1253.2 548.2C1270.4 548.2 1274.1 548.6 1286.5 551.3C1299.8 554.2 1315.8 560.8 1327.1 567.9C1340.9 576.6 1354.1 588.8 1364 601.9C1375 616.5 1382.9 634.1 1386.5 652C1388.5 662 1389.2 668.9 1389.2 681C1389.2 695.9 1388.2 704.1 1385 717.1C1379.1 740.6 1365.4 762.9 1346.2 780C1339.1 786.3 1332.5 791.2 1324.8 795.8C1307.3 806.3 1288 812.2 1265.3 814C1259.4 814.5 1248.1 814.6 1243.2 814.2ZM1542.2 814.2C1534.9 813.6 1528.4 812.8 1522.8 811.7C1502.7 807.8 1485.1 800 1468.9 787.9C1461.6 782.4 1450 771.2 1444.5 764.4C1437 755.1 1431.1 745.4 1426.8 735.2C1420.7 721.2 1417.6 707.6 1416.5 690.5C1415.6 677.7 1416.6 663.7 1419.3 650.8C1422 637.7 1428.4 622 1435.4 610.9C1444 597.2 1455.9 584.3 1469.2 574.3C1476.4 568.9 1482.6 565.1 1491.2 560.9C1503 555.3 1514.7 551.7 1529.2 549.4C1535.5 548.4 1538 548.2 1552.2 548.2C1569.4 548.2 1573.1 548.6 1585.5 551.3C1598.8 554.2 1614.8 560.8 1626.1 567.9C1639.9 576.6 1653.1 588.8 1663 601.9C1674 616.5 1681.9 634.1 1685.5 652C1687.5 662 1688.2 668.9 1688.2 681C1688.2 695.9 1687.2 704.1 1684 717.1C1678.1 740.6 1664.4 762.9 1645.2 780C1638.1 786.3 1631.5 791.2 1623.8 795.8C1606.3 806.3 1587 812.2 1564.3 814C1558.4 814.5 1547.1 814.6 1542.2 814.2ZM717 633.7L717 458L798.1 458.1L879.2 458.3L884.5 459.2C892 460.5 902.1 463.1 907.5 465.3C923.1 471.4 936.6 481 946.8 493.1C956.4 504.6 962.6 517.3 965.5 531.2C966 534 966.7 539.4 967 543.3C968.3 560 964.9 576.8 957.4 589.8C953.9 595.9 950.1 600.9 945 606C937.2 613.7 927.8 620 916.9 624.7C911.2 627.1 902.3 630.1 897.8 631C896.3 631.3 895 631.7 895 631.9C895 632.1 897.6 632.7 900.9 633.2C918.4 635.8 933.9 641.4 946.2 649.7C952.9 654.2 958.5 659 963.1 664.3C974.5 677.4 980.5 691.9 982.1 710.3C982.5 715.9 982.5 719.1 982.1 724.8C981 738.1 978.6 747 973.2 757.8C971.5 761.3 968.6 766.3 966.8 768.8C958.6 780.1 947.2 790.1 934.5 796.9C925.8 801.6 912.6 805.9 901.5 807.7C898.9 808.1 893.8 808.7 890.3 809C886.3 809.3 852.7 809.5 800.4 809.5L717 809.5L717 633.7ZM1025.1 623.6L1025.2 437.8L1051.6 437.6L1078 437.5L1078 623.5L1078 809.5L1051.5 809.5L1025 809.5L1025.1 623.6ZM1727.5 681.2L1727.5 553L1754 553L1780.5 553L1780.6 583.9L1780.8 614.8L1782.4 610.2C1784.4 604.5 1789.6 594 1792.9 588.6C1802.2 573.7 1815.3 561.5 1829.2 555C1839.6 550.1 1849.6 548 1862.2 548C1874.5 548 1884.4 549.8 1894.3 554C1909.6 560.4 1924.4 573.4 1933.9 589.1C1938.2 596.2 1943 606.9 1945.5 614.9C1946.1 617 1946.6 618.5 1946.7 618.4C1946.8 618.3 1947.8 615.8 1948.8 612.7C1952.4 601.7 1957.5 591.7 1963.6 583.4C1970.4 574.2 1978.4 566.5 1987.4 560.6C1992.8 557.1 2000.5 553.5 2006.8 551.6C2014.9 549 2022.3 548 2032.2 548C2044.8 548 2053.5 549.5 2063.8 553.5C2074.1 557.6 2083.3 563.9 2092 572.8C2094.9 575.8 2098.7 580.2 2100.4 582.5C2112.7 599 2120 619.3 2122 642.8C2122.3 646.6 2122.5 678.2 2122.5 729.1L2122.5 809.5L2096.3 809.5L2070 809.5L2069.9 731.6L2069.7 653.8L2068.6 648.2C2066.5 637.4 2063.3 629.3 2057.7 620.9C2054 615.4 2047.8 608.8 2043 605.4C2033.8 598.9 2024.5 596 2012.8 596C2003.6 596 1996.1 597.5 1988.5 600.7C1982.2 603.4 1976.3 607.5 1971 612.9C1961.1 622.9 1955.2 634.4 1952.4 649.2L1951.3 654.8L1951.1 732.1L1951 809.5L1924.7 809.5L1898.5 809.5L1898.5 733.9C1898.5 685.4 1898.3 656.6 1898 653.8C1897.2 647.4 1896.2 642.5 1894.2 636.7C1892.2 630.4 1890 626.1 1886 620.1C1880.3 611.6 1870.8 603.4 1862.5 599.9C1856.3 597.3 1851.9 596.4 1844 596.2C1838.7 596 1835.4 596.1 1831.9 596.7C1817.8 599 1806.1 605.5 1797.1 616C1789.3 625.2 1784.7 634.6 1781.9 647.4L1780.8 652.2L1780.6 730.9L1780.5 809.5L1754 809.5L1727.5 809.5L1727.5 681.2ZM1269 764.5C1275.7 763.3 1284.7 760.4 1290.3 757.6C1308.3 748.6 1323.3 731.5 1329.9 712.8C1333.7 702.3 1335 694 1335 681.2C1335 671.4 1334.3 664.9 1332.3 657.1C1328.4 641.9 1320.7 628.8 1309.1 617.9C1303.5 612.7 1298 608.7 1291.8 605.5C1286 602.4 1280.4 600.3 1273.8 598.7C1265.7 596.8 1259.8 596.3 1250.1 596.7C1240.1 597 1234.5 598 1226.3 600.7C1215.8 604.2 1206.7 609.8 1197.8 618.1C1188.7 626.6 1181.2 637.8 1176.8 649.3C1174.8 654.5 1172.7 663.5 1172 669.6C1171.1 677.4 1171.6 692.7 1173 699.7C1175.9 714.4 1182.1 727.2 1191.7 738.1C1198.4 745.8 1206.6 752.3 1215 756.7C1217.9 758.2 1221.8 760 1223.7 760.7C1230.1 763.1 1238.8 765 1247 765.7C1251.5 766.1 1263.4 765.4 1269 764.5ZM1568 764.5C1574.7 763.3 1583.7 760.4 1589.3 757.6C1607.3 748.6 1622.3 731.5 1628.9 712.8C1632.7 702.3 1634 694 1634 681.2C1634 671.4 1633.3 664.9 1631.3 657.1C1627.4 641.9 1619.7 628.8 1608.1 617.9C1602.5 612.7 1597 608.7 1590.8 605.5C1585 602.4 1579.4 600.3 1572.8 598.7C1564.7 596.8 1558.8 596.3 1549.1 596.7C1539.1 597 1533.5 598 1525.3 600.7C1514.8 604.2 1505.7 609.8 1496.8 618.1C1487.7 626.6 1480.2 637.8 1475.8 649.3C1473.8 654.5 1471.7 663.5 1471 669.6C1470.1 677.4 1470.6 692.7 1472 699.7C1474.9 714.4 1481.1 727.2 1490.7 738.1C1497.4 745.8 1505.6 752.3 1514 756.7C1516.9 758.2 1520.8 760 1522.7 760.7C1529.1 763.1 1537.8 765 1546 765.7C1550.5 766.1 1562.4 765.4 1568 764.5ZM884 760.1C886.6 759.5 890.4 758.5 892.4 757.8C904.9 753.5 915.8 743.9 921.5 732.2C922.9 729.5 924.5 725.3 925.1 723C926.1 719.2 926.2 717.6 926.2 709C926.2 700.3 926.1 698.8 925.1 695C922.8 686.8 919 680.1 913.3 674.1C905.5 665.9 895.6 660.6 883.2 658.2L878.8 657.3L825.1 657.1L771.5 657L771.5 709.3L771.5 761.6L825.4 761.4L879.2 761.2L884 760.1ZM870 609.3C872.6 608.9 876.4 608.1 878.5 607.5C883.2 606.2 889.4 603.3 893.5 600.5C897.7 597.7 903 592.6 906 588.5C909.2 584.2 912.6 577 914.1 571.5C915.1 567.8 915.2 566.1 915.2 557.8C915.2 549.4 915.1 547.7 914.1 544C910.3 530 901 518.7 887.8 512.1C882.5 509.5 876.8 507.7 870.4 506.8C865.9 506.1 858.2 506 818.3 506L771.5 506L771.5 558L771.5 610L818.4 610C857 610 866.1 609.9 870 609.3ZM1462.4 376.5C1434 374.4 1409.6 365.2 1388.2 348.7C1382.1 343.9 1373.8 335.9 1368.1 329.2C1359 318.7 1350.5 304.2 1345.7 291.2C1343.4 284.9 1340.4 273 1339.2 265.2C1338.4 260.4 1338.3 256.3 1338.3 243.8C1338.3 227.3 1338.6 223.2 1341.2 211.5C1343.3 202.3 1347.5 190.4 1351.6 182.3C1356.2 173.1 1364.1 161.8 1371.9 153.2C1385.6 138.1 1404 125.5 1422.2 118.8C1432.5 114.9 1444.7 112.2 1456.9 111C1464.5 110.3 1479.4 110.4 1487.8 111.3C1500.2 112.6 1512 115.3 1522.2 119.3C1527.9 121.6 1537.4 126.3 1541.9 129.1C1550.9 134.8 1558.2 140.6 1565.9 148.5C1576.2 158.9 1584.5 170.5 1590.9 183.5C1594.7 191.1 1598.5 201.3 1600.5 209.3C1602.1 215.9 1603.4 225 1604 233.9C1604.4 240.2 1604.4 244.7 1604 251.5C1603.7 256.6 1603.3 260.9 1603.1 261.1C1602.9 261.3 1555 261.6 1496.6 261.6L1390.6 261.8L1392.2 268.2C1393.2 271.8 1394.6 276.5 1395.5 278.6C1401.8 294.6 1412 307.4 1426 316.9C1434.5 322.8 1445.3 327.3 1455.7 329.5C1466.4 331.7 1479.9 332 1490.2 330.3C1502.5 328.2 1513.5 323.8 1523.6 316.9C1534.7 309.3 1543.2 299.9 1550.9 286.5C1551.2 286 1555.6 287.7 1573.2 295.5C1585.2 300.8 1595 305.3 1595 305.5C1595 306 1590 314.3 1587.5 318C1578.8 330.9 1569.1 341.1 1556.6 350.4C1537.4 364.7 1517.3 372.7 1492.6 375.7C1484.9 376.7 1469.9 377.1 1462.4 376.5ZM715.5 196.2L715.5 20.5L793.4 20.6L871.2 20.8L876.9 21.7C886.3 23.1 894.3 24.9 901.5 27.3C909.1 29.8 919.2 34.5 925.5 38.4C942.9 49.3 957.5 65.2 966 82.8C969.5 89.9 971.6 95.7 973.5 103.6C975.7 112.5 976.6 120.9 976.6 131.8C976.6 147.6 974.6 159.3 969.4 172.8C964.7 184.9 957.7 195.6 948 205.7C945.4 208.4 941.2 212.3 938.8 214.4C929.8 221.9 917.4 229.1 906.3 233.2C895.9 237.1 883.4 239.9 871.2 241C868 241.3 846.5 241.5 818.4 241.5L771 241.5L771 306.8L771 372L743.2 372L715.5 372L715.5 196.2ZM1004 243.8L1004 115.5L1030.2 115.5L1056.5 115.5L1056.5 243.8L1056.5 372L1030.2 372L1004 372L1004 243.8ZM1084.4 371.3C1084.6 370.9 1105.8 342.5 1131.5 308C1157.2 273.6 1178.3 245.3 1178.4 245.1C1178.5 244.8 1157.5 215.9 1131.7 180.7C1106 145.5 1084.7 116.5 1084.4 116.1C1084 115.6 1090.4 115.5 1116.4 115.5L1148.9 115.5L1180.1 161.2C1197.2 186.4 1211.5 206.9 1211.7 206.8C1212 206.7 1226.5 186.2 1244 161.2L1275.8 115.8L1306.5 115.6C1324.7 115.5 1337 115.7 1336.9 115.9C1336.8 116.2 1315.7 144.7 1290 179.2C1264.3 213.8 1243.3 242.5 1243.3 242.9C1243.3 243.4 1264.3 272.3 1290 307.3C1315.6 342.2 1336.9 371 1337.1 371.4C1337.5 371.9 1331.1 372 1305.4 372L1273.2 372L1241.5 326C1224.1 300.7 1209.7 280.1 1209.5 280.2C1209.3 280.4 1194.8 301 1177.2 326.2L1145.2 372L1114.6 372C1088.6 372 1084 371.9 1084.4 371.3ZM1644.5 186.2L1644.5 0.5L1670.8 0.5L1697 0.5L1697 186.2L1697 372L1670.8 372L1644.5 372L1644.5 186.2ZM1549.8 218.6C1549 214.8 1546.3 207.1 1543.7 201.5C1537.3 188.1 1527.8 177 1515.5 168.7C1507.2 163.2 1497.5 159.3 1486.8 157.2C1483.3 156.5 1479.7 156.3 1471.5 156.3C1463.3 156.3 1459.6 156.5 1456 157.1C1450 158.3 1440.8 161.3 1435.7 163.9C1427.5 168 1418.5 174.9 1412.3 181.9C1406.4 188.5 1402.4 194.6 1398.7 202.3C1396.5 206.9 1392.5 218 1392.5 219.6L1392.5 220.5L1471.3 220.5L1550.1 220.5L1549.8 218.6ZM867.9 191.2C874.7 190.2 881.5 188 887.6 184.9C893.4 181.9 898 178.5 902.8 173.7C909.2 167.3 913.7 160.1 916.5 151.6C918.6 145.2 919.5 139.4 919.5 131.3C919.5 120.4 917.7 112 913.7 103.8C907.6 91.1 896.3 80.5 883.2 75C878.3 73 871.6 71.3 865.8 70.6C862.8 70.2 845.8 70 816.1 70L771 70L771 131L771 192L816.8 192C855.9 192 863.4 191.9 867.9 191.2ZM1025.2 73.5C1018 72.4 1012.2 69.3 1006.7 63.8C1003.7 60.8 1002.2 58.7 1000.8 56C998 50.2 997.3 46.8 997.6 39.8C997.8 34.5 998 33.3 999.4 29.8C1002.2 22.7 1008.1 16.2 1015.1 12.5C1023.9 7.8 1036.7 7.9 1045.7 12.6C1050.1 14.9 1056.8 21.8 1059.1 26.2C1061.3 30.5 1061.9 32.5 1062.5 37.7C1063.5 45.7 1061.2 54.3 1056.5 60.6C1052.2 66.3 1046.7 70.3 1040.4 72.2C1036.1 73.6 1029.3 74.2 1025.2 73.5Z"/></symbol></svg>
 <header class="top"><div class="wrap">
   <div class="brand">
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="2" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="2" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="26" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="14" y="26" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2ea893"/></svg>
-    <div><b>Pixel Bloom Books</b><small>Marketing Agency &amp; Media Studio · GHS</small></div>
+    <svg class="lg" viewBox="0 0 2123 814" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Pixel Bloom"><use href="#pbLogo"/></svg>
+    <span class="sep" aria-hidden="true"></span>
+    <div><b>Books</b><small>Marketing Agency &amp; Media Production · GHS</small></div>
   </div>
   <div class="period">
     <label>Report year<select id="pYear"></select></label>
@@ -658,12 +665,14 @@ V.payroll = () => {
   const due = emp.reduce((a, s) => a + (+s.due || 0), 0), paid = emp.reduce((a, s) => a + (+X.salaries.get(s._k).paid || 0), 0);
   const xs = r => X.salaries.get(r._k);
   const owe = emp.reduce((a, s) => a + (+xs(s).out > 0 ? +xs(s).out : 0), 0);
-  return `<h1>Payroll</h1><p class="sub">Each month: generate the salary list, print it for signing, then record the payments once the money has gone out.</p>
+  const paidAny = emp.some(s => +xs(s).paid > 0);
+  return `<h1>Payroll</h1><p class="sub">Each month: generate the salary list, print the unpaid payroll for approval, record the payments, then print the paid payroll.</p>
   <div class="steps3">
     <div><b>1. Generate</b><p>Create a month’s salary list from the staff register, using each person’s agreed salary.</p>${ro() ? '' : '<button class="btn" id="prep">Generate payroll</button>'}</div>
-    <div><b>2. Print</b><p>Print the payroll sheet for signing and a payslip for each person.${SELF ? '' : ' Here the page downloads as a file: open it and it prints.'}</p><span class="row"><button class="btn" data-print="sheet"${emp.length ? '' : ' disabled'}>Print payroll sheet</button><button class="btn" data-print="slips"${emp.length ? '' : ' disabled'}>Print payslips</button></span></div>
-    <div><b>3. Pay</b><p>Record everyone’s salary payment in one go. Each one is linked to their salary record.</p>${ro() ? '' : `<button class="btn pri" id="bpay"${owe > 0 ? '' : ' disabled'}>Record salary payments</button>`}</div>
-  </div>
+    <div><b>2. Before paying</b><p>Print the unpaid payroll for approval: who is paid, how much, and to which account.</p><button class="btn" data-print="unpaid"${owe > 0 ? '' : ' disabled'}>Print unpaid payroll</button></div>
+    <div><b>3. Pay</b><p>Once the money has gone out, record everyone’s salary payment in one go.</p>${ro() ? '' : `<button class="btn pri" id="bpay"${owe > 0 ? '' : ' disabled'}>Record salary payments</button>`}</div>
+    <div><b>4. After paying</b><p>Print the paid payroll for your records, and a payslip for each person.</p><span class="row"><button class="btn" data-print="paid"${paidAny ? '' : ' disabled'}>Print paid payroll</button><button class="btn" data-print="slips"${emp.length ? '' : ' disabled'}>Print payslips</button></span></div>
+  </div>${SELF ? '' : '<p class="note" style="margin-top:-16px">Here each printout downloads as a file: open it and it prints.</p>'}
   <div class="tools row"><label class="sr" for="pBatch">Payroll month</label><select id="pBatch" aria-label="Payroll batch">${ids.map(i => `<option${i === P.batch ? ' selected' : ''}>${esc(i)}</option>`).join('')}</select></div>
   <div class="kpis">${[['Salary due', due], ['Paid', paid], ['Outstanding', due - paid]].map(([l, v]) => `<div class="kpi"><span>${l}</span><b class="${l === 'Outstanding' && v > 0 ? 'neg' : ''}">${cedi(Math.round(v * 100) / 100)}</b><small>${esc(P.batch)}</small></div>`).join('')}<div class="kpi"><span>Status</span><b style="font-size:24px">${bx ? chip(bx.status) : chip('No batch row')}</b><small>${bx ? 'Prepared by ' + esc(b.prep || '—') + ' · approved by ' + esc(b.appr || '—') : 'Add this month to the batch register below'}</small></div></div>
   <h2>Employee breakdown</h2>
@@ -730,13 +739,13 @@ V.guide = () => `<h1>How to keep the books</h1><p class="sub">The rules from the
   <dt>Every change is recorded</dt><dd>Activity lists who added, edited or deleted what, and when, with the old and new values. Deleted records can be restored.</dd>
   <dt>All formulas carried over</dt><dd>Record checks, outstanding balances, payment status, salary tracking, payroll batch totals, account balances and reconciliation differences calculate exactly as in the workbook.</dd>
   <dt>Shortcuts</dt><dd>Record a transfer writes both the Transfer out and Transfer in rows. Generate payroll creates the batch and one salary row per active staff member. Open an invoice or a salary row to record a payment against it.</dd>
-  <dt>Payroll printing</dt><dd>On the Payroll tab: generate the month, print the payroll sheet and payslips, then record everyone’s payment in one go.</dd>
+  <dt>Payroll printing</dt><dd>On the Payroll tab: generate the month, print the unpaid payroll for approval, record everyone’s payment in one go, then print the paid payroll and payslips.</dd>
   <dt>Your own categories</dt><dd>The Categories tab lets you add categories, project and client services, departments and payment methods. You can also click “+ New” beside those dropdowns while filling in a form.</dd>
   <dt>Excel copy</dt><dd>Download Excel (top of the page) saves the current books as a workbook, one sheet per register.</dd></dl></section>
   <section class="section"><h2>Workbook guide</h2><dl class="guide">${GUIDE.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`;
 
 /* ---------- sign-in screen ---------- */
-const LOGO = '<svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="2" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="2" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="26" y="14" width="12" height="12" rx="3" fill="#9d74d6"/><rect x="14" y="26" width="12" height="12" rx="3" fill="#c9b3ea"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2ea893"/></svg>';
+const LOGO = '<svg class="lgc" viewBox="0 0 2123 814" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Pixel Bloom"><use href="#pbLogo"/></svg>';
 function gateHtml() {
   const full = names.get(uid) && names.get(uid) !== 'Someone' ? names.get(uid) : '', nm = full ? esc(full.split(' ')[0]) : '';
   let t, b, btn = '';
@@ -1004,55 +1013,93 @@ V.lists = () => {
 };
 
 /* ---------- payroll: print and pay ---------- */
-const PRINT_CSS = `#printArea{font:10px/1.3 Arial,Helvetica,sans-serif;color:#000}
-#printArea h1{font-size:18px;margin:0 0 2px;letter-spacing:0}#printArea .co{font-size:10px;font-weight:700;letter-spacing:.04em}
-#printArea .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
-#printArea .meta{text-align:right;font-size:10px}
-#printArea table{width:100%;border-collapse:collapse}
-#printArea th,#printArea td{border:1px solid #777;padding:3px 4px;text-align:left;vertical-align:top}
-#printArea th{background:#eee;font-size:9.5px}#printArea td.m,#printArea th.m{text-align:right;white-space:nowrap}
-#printArea tr.tot td{font-weight:700;border-top:2px solid #000}#printArea thead{display:table-header-group}#printArea tr{page-break-inside:avoid}
-#printArea .sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}#printArea .sig div{border-top:1px solid #000;padding-top:4px;margin-top:26px}
-#printArea .slip{height:132mm;box-sizing:border-box;padding:4mm 0;border-bottom:1px dashed #999;page-break-inside:avoid;overflow:hidden}
-#printArea .slip:nth-child(2n){page-break-after:always;border-bottom:0}
-#printArea .grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 24px;margin:8px 0}
-#printArea .note{font-size:9px;color:#444;margin-top:6px}`;
+const PRINT_LOGO = '<svg class="plogo" viewBox="0 0 2123 814" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Pixel Bloom"><use href="#pbLogoP"/></svg>';
+const printDefs = () => { const y = document.getElementById('pbLogo'); return y ? '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + y.outerHTML.replace('id="pbLogo"', 'id="pbLogoP"') + '</svg>' : ''; };
+const PRINT_CSS = `#printArea{font:10.5px/1.35 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color:#22161f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea *{box-sizing:border-box}
+#printArea .pband{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 0 11px;border-bottom:3px solid #844F75}
+#printArea .brand{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+#printArea .plogo{height:44px;width:auto;aspect-ratio:2123/814;display:block}
+#printArea .brand span{display:block;font-size:9px;color:#6a6a6a;letter-spacing:.02em}
+#printArea .ttl{text-align:right}
+#printArea .pill{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#844F75;color:#fff;border-radius:99px;padding:2px 9px}
+#printArea .ttl b{display:block;font-size:20px;font-weight:800;margin-top:4px;line-height:1.1}
+#printArea .ttl small{display:block;font-size:9.5px;color:#6a6a6a;margin-top:2px}
+#printArea .sumry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 14px}
+#printArea .sumry>div{background:#f7f0f4;border-radius:8px;padding:8px 11px}
+#printArea .sumry span{display:block;font-size:9px;color:#6a6a6a}
+#printArea .sumry b{display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap}
+#printArea .stamp{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 8px;margin-top:3px}
+#printArea .stamp.ok{background:#dff2ec;color:#0f6f5c}#printArea .stamp.due{background:#fff0d6;color:#8f5400}
+#printArea table.ptab{width:100%;border-collapse:separate;border-spacing:0;border-radius:6px 6px 0 0;overflow:hidden}
+#printArea .ptab th{background:#844F75;color:#fff;font-size:9px;font-weight:700;text-align:left;padding:7px 8px}
+
+#printArea .ptab td{padding:6px 8px;border-bottom:1px solid #ece2e8;vertical-align:middle}
+#printArea .ptab tbody tr:nth-child(even) td{background:#fbf7fa}
+#printArea .ptab .m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#printArea .ptab .n{color:#7a6e77;width:22px}#printArea .ptab th.n{color:#fff}#printArea .ptab .nw{white-space:nowrap}
+#printArea .ptab b{font-weight:700}#printArea .ptab small{display:block;color:#7a6e77;font-size:8.5px;margin-top:1px}
+#printArea .ptab .none{color:#a898a3}
+#printArea .ptab tr.tot td{background:#f4e9f0!important;font-weight:800;font-size:11.5px;border-bottom:0;border-top:2px solid #844F75}
+#printArea thead{display:table-header-group}#printArea tr{page-break-inside:avoid;break-inside:avoid}
+#printArea .pnote{margin:10px 0 0;font-size:9.5px;color:#4b3f48;background:#fbf7fa;border-left:3px solid #844F75;padding:6px 10px;border-radius:0 6px 6px 0}
+#printArea .sigs{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:30px;break-inside:avoid}
+#printArea .sigs .lbl{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#844F75}
+#printArea .sigs .nm{font-size:12px;font-weight:700;margin:3px 0 30px;min-height:16px}
+#printArea .sigs .ln{border-top:1px solid #22161f;padding-top:3px;font-size:9px;color:#6a6a6a}
+#printArea .pfoot{margin-top:22px;padding-top:6px;border-top:1px solid #ece2e8;font-size:8.5px;color:#7a6e77;display:flex;justify-content:space-between;gap:12px}
+#printArea .slip{height:131mm;padding:2mm 0 4mm;border-bottom:1px dashed #d9bccf;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+#printArea .slip:nth-child(2n){page-break-after:always;break-after:page;border-bottom:0;padding-top:6mm}
+#printArea .slip .pband{padding:0 0 8px}#printArea .slip .plogo{height:34px}#printArea .slip .ttl b{font-size:16px}
+#printArea .kv{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;margin:10px 2px 10px}
+#printArea .kv>div{display:grid;grid-template-columns:78px 1fr;gap:6px}#printArea .kv span{color:#7a6e77;display:inline-block;min-width:74px}
+#printArea .slip .sigs{margin-top:18px}#printArea .slip .sigs .nm{margin-bottom:18px}`;
 function payrollData(bid) {
-  const X = model(), tx = list('txns'), staff = list('staff');
-  const rows = list('salaries').filter(s => X.salaries.get(s._k).batch === bid).map(s => ({ s, x: X.salaries.get(s._k), st: staff.find(z => eq(z.id, s.staff)) || {}, pays: tx.filter(t => eq(t.sal, s.id) && eq(t.type, 'Expense') && eq(t.cat, 'Salaries')).sort((a, b) => (a.date || '').localeCompare(b.date || '')) }));
+  const X = model(), staff = list('staff');
+  const rows = list('salaries').filter(s => X.salaries.get(s._k).batch === bid).map(s => ({ s, x: X.salaries.get(s._k), st: staff.find(z => eq(z.id, s.staff)) || {} }));
   const b = list('batches').find(z => X.batchOf(z.month) === bid), m = (b && b.month) || (rows[0] && rows[0].s.month) || '';
   return { rows, b, period: m ? `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}` : bid };
 }
-function sheetHtml(bid) {
-  const { rows, b, period } = payrollData(bid), sum = f => r2(rows.reduce((a, o) => a + (+f(o) || 0), 0));
-  const gen = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  return `<div class="head"><div><div class="co">PIXEL BLOOM LTD · MARKETING AGENCY &amp; MEDIA STUDIO</div><h1>Payroll: ${esc(period)}</h1></div><div class="meta">Batch ${esc(bid)}<br>${rows.length} employee${rows.length === 1 ? '' : 's'} · amounts in GHS<br>Printed ${esc(gen)}</div></div>
-  <table><thead><tr><th>#</th><th>Staff ID</th><th>Name</th><th>Role</th><th>Pay by</th><th>Bank / MoMo</th><th>Account no.</th><th class="m">Salary due</th><th class="m">Paid</th><th class="m">Outstanding</th><th>Date paid</th><th style="width:13%">Signature</th></tr></thead><tbody>
-  ${rows.map((o, i) => `<tr><td>${i + 1}</td><td>${esc(o.s.staff)}</td><td>${esc(o.x.name)}</td><td>${esc(o.st.role || '')}</td><td>${esc(o.x.method)}</td><td>${esc(o.x.provider)}</td><td>${esc(o.x.acctno)}</td><td class="m">${money(+o.s.due || 0)}</td><td class="m">${money(+o.x.paid || 0)}</td><td class="m">${money(+o.x.out || 0)}</td><td>${esc(fdate(o.x.latest))}</td><td></td></tr>`).join('')}
-  <tr class="tot"><td colspan="7">Total</td><td class="m">${money(sum(o => o.s.due))}</td><td class="m">${money(sum(o => o.x.paid))}</td><td class="m">${money(sum(o => o.x.out))}</td><td colspan="2"></td></tr></tbody></table>
-  ${b && b.notes ? `<p class="note">Notes: ${esc(b.notes)}</p>` : ''}
-  <div class="sig"><div>Prepared by: ${esc((b && b.prep) || '')}<br>Signature and date</div><div>Approved by: ${esc((b && b.appr) || '')}<br>Signature and date</div></div>`;
+const payTo = o => { const p = o.x.provider, m = o.x.method; return p || m ? `<b>${esc(p || m)}</b>${p && m ? `<small>${esc(m)}</small>` : ''}` : '<span class="none">Not set</span>'; };
+const who2 = o => `<b>${esc(o.x.name)}</b><small>${esc(o.st.role || '')}</small>`;
+const band = (kind, period, sub) => `<header class="pband"><div class="brand">${PRINT_LOGO}<span>Pixel Bloom Ltd · Marketing Agency &amp; Media Production</span></div><div class="ttl"><span class="pill">${esc(kind)}</span><b>${esc(period)}</b><small>${esc(sub)}</small></div></header>`;
+const sigs = b => `<section class="sigs"><div><div class="lbl">Prepared by</div><div class="nm">${esc((b && b.prep) || '')}</div><div class="ln">Signature</div></div><div><div class="lbl">Approved by</div><div class="nm">${esc((b && b.appr) || '')}</div><div class="ln">Signature</div></div></section>`;
+function payrollHtml(bid, kind) {
+  const { rows: all, b, period } = payrollData(bid), paid = kind === 'paid', g = v => +v || 0;
+  const rows = all.filter(o => paid ? g(o.x.paid) > 0 : g(o.x.out) > 0);
+  const tDue = r2(all.reduce((a, o) => a + g(o.s.due), 0)), tPaid = r2(all.reduce((a, o) => a + g(o.x.paid), 0)), tOut = r2(all.reduce((a, o) => a + Math.max(0, g(o.x.out)), 0));
+  const tRows = r2(rows.reduce((a, o) => a + (paid ? g(o.x.paid) : g(o.x.out)), 0));
+  const status = paid ? (tOut > 0 ? ['Part paid', 'due'] : ['Paid in full', 'ok']) : (tPaid > 0 ? ['Balance due', 'due'] : ['Awaiting payment', 'due']);
+  const head = paid ? '<th class="n">No.</th><th>Employee</th><th>Staff ID</th><th>Paid to</th><th>Account no.</th><th class="m">Salary</th><th class="m">Amount paid</th><th class="m">Balance</th>' : '<th class="n">No.</th><th>Employee</th><th>Staff ID</th><th>Pay to</th><th>Account no.</th><th class="m">Amount to pay (GHS)</th>';
+  const body = rows.map((o, i) => `<tr><td class="n">${i + 1}</td><td>${who2(o)}</td><td class="nw">${esc(o.s.staff)}</td><td class="nw">${payTo(o)}</td><td class="nw">${o.x.acctno ? esc(o.x.acctno) : '<span class="none">Not set</span>'}</td>${paid ? `<td class="m">${money(g(o.s.due))}</td><td class="m">${money(g(o.x.paid))}</td><td class="m">${money(Math.max(0, g(o.x.out)))}</td>` : `<td class="m">${money(g(o.x.out))}</td>`}</tr>`).join('');
+  const tot = paid ? `<tr class="tot"><td></td><td colspan="4">Total</td><td class="m">${money(r2(rows.reduce((a, o) => a + g(o.s.due), 0)))}</td><td class="m">${money(tRows)}</td><td class="m">${money(r2(rows.reduce((a, o) => a + Math.max(0, g(o.x.out)), 0)))}</td></tr>` : `<tr class="tot"><td></td><td colspan="4">Total to pay</td><td class="m">GHS ${money(tRows)}</td></tr>`;
+  return `${band(paid ? 'Paid payroll' : 'Unpaid payroll', period, `Batch ${bid}`)}
+  <section class="sumry"><div><span>${paid ? 'Employees paid' : 'Employees to pay'}</span><b>${rows.length}</b></div><div><span>${paid ? 'Total paid' : 'Total to pay'}</span><b>GHS ${money(tRows)}</b></div><div><span>${paid ? 'Still to pay' : 'Payroll total'}</span><b>GHS ${money(paid ? tOut : tDue)}</b></div><div><span>Status</span><b><span class="stamp ${status[1]}">${status[0]}</span></b></div></section>
+  <table class="ptab"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>
+  ${b && b.notes ? `<p class="pnote">${esc(b.notes)}</p>` : ''}
+  ${sigs(b)}
+  <footer class="pfoot"><span>Pixel Bloom Ltd · ${paid ? 'Paid' : 'Unpaid'} payroll · ${esc(period)}</span><span>Confidential: contains staff payment details</span></footer>`;
 }
 function slipsHtml(bid) {
-  const { rows, period } = payrollData(bid);
-  return rows.map(o => `<div class="slip"><div class="head"><div><div class="co">PIXEL BLOOM LTD</div><h1>Payslip: ${esc(period)}</h1></div><div class="meta">${esc(o.s.id)}<br>Batch ${esc(bid)}</div></div>
-  <div class="grid"><div><b>Name:</b> ${esc(o.x.name)}</div><div><b>Staff ID:</b> ${esc(o.s.staff)}</div><div><b>Role:</b> ${esc(o.st.role || '')}</div><div><b>Department:</b> ${esc(o.st.dept || '')}</div><div><b>Paid by:</b> ${esc([o.x.method, o.x.provider].filter(Boolean).join(' · '))}</div><div><b>Account no.:</b> ${esc(o.x.acctno)}</div></div>
-  <table><tbody><tr><td>Salary for ${esc(period)}</td><td class="m">GHS ${money(+o.s.due || 0)}</td></tr>
-  ${o.pays.map(t => `<tr><td>Paid on ${esc(fdate(t.date))}${t.ref ? ' · ref ' + esc(String(t.ref).slice(0, 60)) : ''}</td><td class="m">GHS ${money(+t.amt || 0)}</td></tr>`).join('') || '<tr><td>No payment recorded yet</td><td class="m">—</td></tr>'}
-  <tr class="tot"><td>Still to pay</td><td class="m">GHS ${money(+o.x.out || 0)}</td></tr></tbody></table>
-  <p class="note">Deductions such as SSNIT and PAYE are not recorded in these books.</p>
-  <div class="sig"><div>Employee signature and date</div><div>Authorised by</div></div></div>`).join('');
+  const { rows, b, period } = payrollData(bid), g = v => +v || 0;
+  return rows.map(o => `<div class="slip">${band('Payslip', period, o.s.id)}
+  <div class="kv"><div><span>Employee</span> <b>${esc(o.x.name)}</b></div><div><span>Staff ID</span> ${esc(o.s.staff)}</div><div><span>Role</span> ${esc(o.st.role || '')}</div><div><span>Department</span> ${esc(o.st.dept || '')}</div><div><span>Paid to</span> ${esc([o.x.provider, o.x.method].filter(Boolean).join(' · ') || 'Not set')}</div><div><span>Account no.</span> ${esc(o.x.acctno || 'Not set')}</div></div>
+  <table class="ptab"><thead><tr><th>Description</th><th class="m">Amount (GHS)</th></tr></thead><tbody>
+  <tr><td>Salary for ${esc(period)}</td><td class="m">${money(g(o.s.due))}</td></tr><tr><td>Amount paid</td><td class="m">${money(g(o.x.paid))}</td></tr>
+  <tr class="tot"><td>${g(o.x.out) > 0 ? 'Balance still to pay' : 'Balance'}</td><td class="m">${money(Math.max(0, g(o.x.out)))}</td></tr></tbody></table>
+  ${sigs(b)}</div>`).join('');
 }
 function printDoc(kind) {
   const bid = P.batch; if (!bid) { toast('Generate a payroll first.'); return; }
-  const inner = kind === 'slips' ? slipsHtml(bid) : sheetHtml(bid), land = kind !== 'slips', title = `${kind === 'slips' ? 'Payslips' : 'Payroll'} ${bid}`;
+  const inner = (kind === 'slips' ? slipsHtml(bid) : payrollHtml(bid, kind)) + printDefs();
+  const title = `${kind === 'slips' ? 'Payslips' : kind === 'paid' ? 'Paid payroll' : 'Unpaid payroll'} ${bid}`, page = '@page{size:A4 portrait;margin:12mm}';
   if (SELF) {
     let pa = $('#printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); const st = document.createElement('style'); st.textContent = PRINT_CSS; document.head.appendChild(st); }
-    pa.innerHTML = inner; $('#pageSize').textContent = `@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:12mm}`;
+    pa.innerHTML = inner; $('#pageSize').textContent = page;
     const t0 = document.title; document.title = title; window.print(); document.title = t0; return;
   }
   if (!dl) { toast('Printing isn’t available in this view.'); return; }
-  const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:12mm}body{margin:0}${PRINT_CSS}</style></head><body><div id="printArea">${inner}</div><script>window.onload=function(){window.print()}<\/script></body></html>`;
+  const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet"><style>${page}body{margin:0}${PRINT_CSS}</style></head><body><div id="printArea">${inner}</div><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`;
   dl.save({ filename: `${title}.html`, data: doc }).then(() => toast('Saved. Open the file and it prints.')).catch(e => { if (!e || e.code !== 'declined') toast('Couldn’t save the file.'); });
 }
 function openPayDialog() {
@@ -1321,7 +1368,7 @@ async function exportXlsx() {
     const dt = s => bl(s) || typeof s !== 'string' || s.length < 10 ? (s ?? '') : new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
     const add = (name, head, rows) => { const ws = XL.utils.aoa_to_sheet([head, ...rows], { cellDates: true, dateNF: 'dd-mmm-yyyy' }); ws['!cols'] = head.map(h => ({ wch: Math.max(12, Math.min(40, h.length + 2)) })); XL.utils.book_append_sheet(wb, ws, name); };
     const d = X.dash;
-    add('Dashboard', ['PIXEL BLOOM | MARKETING AGENCY & MEDIA STUDIO', ''], [['Report year', +P.year], ['Report start', dt(P.start)], ['Report end', dt(P.end)], ['Division', P.div], [], ['Income received', d.inc], ['Expenses paid', d.exp], ['Operating cash surplus', d.surplus], ['Transfer in', d.tin], ['Transfer out', d.tout], ['Net cash movement', d.net], ['Client balances due at report end', d.cliDue], ['Supplier balances due at report end', d.supDue], ['Overdue client balances', d.cliOver], ['Overdue supplier balances', d.supOver], ['Company funding received', d.fund], [], ['Month', 'Income received', 'Expenses paid', 'Cash surplus'], ...X.monthly.map((m, i) => [MONTHS[i], m.inc, m.exp, m.surplus])]);
+    add('Dashboard', ['PIXEL BLOOM LTD | MARKETING AGENCY & MEDIA PRODUCTION', ''], [['Report year', +P.year], ['Report start', dt(P.start)], ['Report end', dt(P.end)], ['Division', P.div], [], ['Income received', d.inc], ['Expenses paid', d.exp], ['Operating cash surplus', d.surplus], ['Transfer in', d.tin], ['Transfer out', d.tout], ['Net cash movement', d.net], ['Client balances due at report end', d.cliDue], ['Supplier balances due at report end', d.supDue], ['Overdue client balances', d.cliOver], ['Overdue supplier balances', d.supOver], ['Company funding received', d.fund], [], ['Month', 'Income received', 'Expenses paid', 'Cash surplus'], ...X.monthly.map((m, i) => [MONTHS[i], m.inc, m.exp, m.surplus])]);
     add('Transactions', ['Transaction ID / Request No.', 'Date', 'Division', 'Type', 'Category', 'Client / Supplier', 'Project / Campaign / Job ID', 'Description', 'Invoice / Bill ID', 'Amount (GHS)', 'Account', 'Payment method', 'Receipt reference', 'Entered by', 'Expense classification', 'Record check', 'Outstanding balance (GHS)', 'Payment status', 'Salary Payment ID', 'Salary Staff ID', 'Payroll Batch ID'], list('txns').map(t => { const x = X.txns.get(t._k); return [t.id, dt(t.date), t.div, t.type, t.cat, t.party, t.proj, t.desc, t.inv, t.amt, t.acct, t.method, t.ref, t.by, t.cls, x.check, x.out, x.status, t.sal, x.staffId, x.batch]; }));
     add('Invoices and Bills', ['Document ID', 'Division', 'Document type', 'Client / Supplier', 'Project / Campaign / Job ID', 'Issue date', 'Due date', 'Description', 'Total due (GHS)', 'Settled (GHS)', 'Outstanding (GHS)', 'Status', 'Days overdue', 'Record check'], list('docs').map(r => { const x = X.docs.get(r._k); return [r.id, r.div, r.kind, r.party, r.proj, dt(r.issue), dt(r.due), r.desc, r.total, x.settled, x.out, x.status, x.days, x.check]; }));
     add('Projects and Jobs', ['Project / Job ID', 'Division', 'Client ID', 'Client name', 'Project / Campaign / Job title', 'Service', 'Start date', 'Target date (optional)', 'Status', 'Budget (GHS)', 'Income received (GHS)', 'Expenses paid (GHS)', 'Cash surplus (GHS)', 'Budget remaining (GHS)', 'Notes', 'Record check'], list('projects').map(r => { const x = X.projects.get(r._k); return [r.id, r.div, r.client, x.clientName, r.title, r.service, dt(r.start), dt(r.target), r.status, r.budget, x.inc, x.exp, x.surplus, x.left, r.notes, x.check]; }));
