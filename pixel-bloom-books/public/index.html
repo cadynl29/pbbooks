@@ -1025,6 +1025,8 @@ const PRINT_CSS = `#printArea{font:10.5px/1.35 "Schibsted Grotesk","Helvetica Ne
 #printArea .pill{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#844F75;color:#fff;border-radius:99px;padding:2px 9px}
 #printArea .ttl b{display:block;font-size:20px;font-weight:800;margin-top:4px;line-height:1.1}
 #printArea .ttl small{display:block;font-size:9.5px;color:#6a6a6a;margin-top:2px}
+#printArea .ttl .pdate{font-size:10px;color:#22161f;margin-top:3px}#printArea .pband .ttl .pdate b{display:inline;font-size:10px;font-weight:700;margin:0}
+#printArea .sumry small.sdt{display:block;font-size:9px;color:#6a6a6a;margin-top:3px}
 #printArea .sumry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 14px}
 #printArea .sumry>div{background:#f7f0f4;border-radius:8px;padding:8px 11px}
 #printArea .sumry span{display:block;font-size:9px;color:#6a6a6a}
@@ -1062,19 +1064,22 @@ function payrollData(bid) {
 }
 const payTo = o => { const p = o.x.provider, m = o.x.method; return p || m ? `<b>${esc(p || m)}</b>${p && m ? `<small>${esc(m)}</small>` : ''}` : '<span class="none">Not set</span>'; };
 const who2 = o => `<b>${esc(o.x.name)}</b><small>${esc(o.st.role || '')}</small>`;
-const band = (kind, period, sub) => `<header class="pband"><div class="brand">${PRINT_LOGO}<span>Pixel Bloom Ltd · Marketing Agency &amp; Media Production</span></div><div class="ttl"><span class="pill">${esc(kind)}</span><b>${esc(period)}</b><small>${esc(sub)}</small></div></header>`;
+const band = (kind, period, sub) => `<header class="pband"><div class="brand">${PRINT_LOGO}<span>Pixel Bloom Ltd · Marketing Agency &amp; Media Production</span></div><div class="ttl"><span class="pill">${esc(kind)}</span><b>${esc(period)}</b><small>${esc(sub)}</small><small class="pdate">Date: <b>${esc(ldate(todayIso()))}</b></small></div></header>`;
+const ldate = v => { if (!v || typeof v !== 'string' || v.length < 10) return ''; const [y, m, d] = v.slice(0, 10).split('-'); return `${+d} ${MONTHS[m - 1]} ${y}`; };
+const todayIso = () => { const t = new Date(), z = n => String(n).padStart(2, '0'); return `${t.getFullYear()}-${z(t.getMonth() + 1)}-${z(t.getDate())}`; };
 const sigs = b => `<section class="sigs"><div><div class="lbl">Prepared by</div><div class="nm">${esc((b && b.prep) || '')}</div><div class="ln">Signature</div></div><div><div class="lbl">Approved by</div><div class="nm">${esc((b && b.appr) || '')}</div><div class="ln">Signature</div></div></section>`;
 function payrollHtml(bid, kind) {
   const { rows: all, b, period } = payrollData(bid), paid = kind === 'paid', g = v => +v || 0;
   const rows = all.filter(o => paid ? g(o.x.paid) > 0 : g(o.x.out) > 0);
   const tDue = r2(all.reduce((a, o) => a + g(o.s.due), 0)), tPaid = r2(all.reduce((a, o) => a + g(o.x.paid), 0)), tOut = r2(all.reduce((a, o) => a + Math.max(0, g(o.x.out)), 0));
   const tRows = r2(rows.reduce((a, o) => a + (paid ? g(o.x.paid) : g(o.x.out)), 0));
+  const pd = [...new Set(rows.map(o => o.x.latest).filter(Boolean))].sort(), paidOn = paid && pd.length ? `${pd.length > 1 ? 'Last payment' : 'Paid on'} ${ldate(pd[pd.length - 1])}` : '';
   const status = paid ? (tOut > 0 ? ['Part paid', 'due'] : ['Paid in full', 'ok']) : (tPaid > 0 ? ['Balance due', 'due'] : ['Awaiting payment', 'due']);
   const head = paid ? '<th class="n">No.</th><th>Employee</th><th>Staff ID</th><th>Paid to</th><th>Account no.</th><th class="m">Salary</th><th class="m">Amount paid</th><th class="m">Balance</th>' : '<th class="n">No.</th><th>Employee</th><th>Staff ID</th><th>Pay to</th><th>Account no.</th><th class="m">Amount to pay (GHS)</th>';
   const body = rows.map((o, i) => `<tr><td class="n">${i + 1}</td><td>${who2(o)}</td><td class="nw">${esc(o.s.staff)}</td><td class="nw">${payTo(o)}</td><td class="nw">${o.x.acctno ? esc(o.x.acctno) : '<span class="none">Not set</span>'}</td>${paid ? `<td class="m">${money(g(o.s.due))}</td><td class="m">${money(g(o.x.paid))}</td><td class="m">${money(Math.max(0, g(o.x.out)))}</td>` : `<td class="m">${money(g(o.x.out))}</td>`}</tr>`).join('');
   const tot = paid ? `<tr class="tot"><td></td><td colspan="4">Total</td><td class="m">${money(r2(rows.reduce((a, o) => a + g(o.s.due), 0)))}</td><td class="m">${money(tRows)}</td><td class="m">${money(r2(rows.reduce((a, o) => a + Math.max(0, g(o.x.out)), 0)))}</td></tr>` : `<tr class="tot"><td></td><td colspan="4">Total to pay</td><td class="m">GHS ${money(tRows)}</td></tr>`;
   return `${band(paid ? 'Paid payroll' : 'Unpaid payroll', period, `Batch ${bid}`)}
-  <section class="sumry"><div><span>${paid ? 'Employees paid' : 'Employees to pay'}</span><b>${rows.length}</b></div><div><span>${paid ? 'Total paid' : 'Total to pay'}</span><b>GHS ${money(tRows)}</b></div><div><span>${paid ? 'Still to pay' : 'Payroll total'}</span><b>GHS ${money(paid ? tOut : tDue)}</b></div><div><span>Status</span><b><span class="stamp ${status[1]}">${status[0]}</span></b></div></section>
+  <section class="sumry"><div><span>${paid ? 'Employees paid' : 'Employees to pay'}</span><b>${rows.length}</b></div><div><span>${paid ? 'Total paid' : 'Total to pay'}</span><b>GHS ${money(tRows)}</b></div><div><span>${paid ? 'Still to pay' : 'Payroll total'}</span><b>GHS ${money(paid ? tOut : tDue)}</b></div><div><span>Status</span><b><span class="stamp ${status[1]}">${status[0]}</span></b>${paidOn ? `<small class="sdt">${esc(paidOn)}</small>` : ''}</div></section>
   <table class="ptab"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>
   ${b && b.notes ? `<p class="pnote">${esc(b.notes)}</p>` : ''}
   ${sigs(b)}
@@ -1083,7 +1088,7 @@ function payrollHtml(bid, kind) {
 function slipsHtml(bid) {
   const { rows, b, period } = payrollData(bid), g = v => +v || 0;
   return rows.map(o => `<div class="slip">${band('Payslip', period, o.s.id)}
-  <div class="kv"><div><span>Employee</span> <b>${esc(o.x.name)}</b></div><div><span>Staff ID</span> ${esc(o.s.staff)}</div><div><span>Role</span> ${esc(o.st.role || '')}</div><div><span>Department</span> ${esc(o.st.dept || '')}</div><div><span>Paid to</span> ${esc([o.x.provider, o.x.method].filter(Boolean).join(' · ') || 'Not set')}</div><div><span>Account no.</span> ${esc(o.x.acctno || 'Not set')}</div></div>
+  <div class="kv"><div><span>Employee</span> <b>${esc(o.x.name)}</b></div><div><span>Staff ID</span> ${esc(o.s.staff)}</div><div><span>Role</span> ${esc(o.st.role || '')}</div><div><span>Department</span> ${esc(o.st.dept || '')}</div><div><span>Paid to</span> ${esc([o.x.provider, o.x.method].filter(Boolean).join(' · ') || 'Not set')}</div><div><span>Account no.</span> ${esc(o.x.acctno || 'Not set')}</div><div><span>Date paid</span> ${o.x.latest ? `<b>${esc(ldate(o.x.latest))}</b>` : 'Not paid yet'}</div></div>
   <table class="ptab"><thead><tr><th>Description</th><th class="m">Amount (GHS)</th></tr></thead><tbody>
   <tr><td>Salary for ${esc(period)}</td><td class="m">${money(g(o.s.due))}</td></tr><tr><td>Amount paid</td><td class="m">${money(g(o.x.paid))}</td></tr>
   <tr class="tot"><td>${g(o.x.out) > 0 ? 'Balance still to pay' : 'Balance'}</td><td class="m">${money(Math.max(0, g(o.x.out)))}</td></tr></tbody></table>
